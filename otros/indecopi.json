@@ -1,8 +1,159 @@
 {
- "actualizado": "2026-12-10",
+ "actualizado": "2026-12-11",
  "fuente": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/tipos/161-catalogo",
  "nota": "Los catálogos de INDECOPI se comunican pocos días antes de cada remate. 'proximos' lleva los remates con fecha de hoy en adelante; cada uno puede traer 'items' (inmuebles leídos del catálogo PDF) y 'pdf_local' (copia del catálogo en /remates/indecopi/catalogos/).",
- "proximos": [],
+ "proximos": [
+  {
+   "fecha_remate": "2026-12-14",
+   "fecha_comunicacion": "2026-12-10",
+   "titulo": "Catálogo Lima y Junín – tercera convocatoria (remate del 14 de diciembre)",
+   "zona": "Lima y Junín",
+   "convocatoria": "3.ª",
+   "pdf": "https://cdn.www.gob.pe/uploads/document/file/11100579/8916133-catalogo-tercera-convocatoria-lima-y-junin.pdf",
+   "url": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/8916133-remate-de-inmuebles-indecopi-14_12_2026-catalogo-tercera-convocatoria-lima-y-junin",
+   "lugar": "Remate del lunes 14 de diciembre de 2026 por la Unidad de Ejecución Coactiva del INDECOPI; la hora de cada inmueble figura en el catálogo.",
+   "items": [
+    {
+     "n": 1,
+     "titulo": "Departamento 503 (6.° y 7.° piso y aires), Jr. Neptuno N.° 230, Urb. Residencial Sol de Oro, Los Olivos, Lima · 175.10 m² · remate 08:40 h",
+     "region": "Lima",
+     "partida": "13283629",
+     "tasacion": "S/ 322,282.00",
+     "base": "S/ 155,232.50",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 2,
+     "titulo": "Local comercial, sección N.° 37 (3.er piso), Av. Palermo, Urb. Balconcillo III Zona, La Victoria, Lima · 293.04 m² · remate 08:45 h",
+     "region": "Lima",
+     "partida": "14892063",
+     "tasacion": "S/ 1,259,220.00",
+     "base": "S/ 606,524.30",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 3,
+     "titulo": "Aires del departamento N.° 402, Jr. Manuel Lecca N.° 200-206 esquina Pasaje El Descanso y Jr. Santa Rita, Barrio Alto Perú, Chorrillos, Lima · 94.95 m² · remate 08:50 h",
+     "region": "Lima",
+     "partida": "15391898",
+     "tasacion": "S/ 252,790.00",
+     "base": "S/ 121,760.52",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 4,
+     "titulo": "Terreno, Jr. Los Pescadores N.° 689, piso 1, Lurín, Lima · 30.51 m² · remate 08:55 h",
+     "region": "Lima",
+     "partida": "42254622",
+     "tasacion": "S/ 57,419.32",
+     "base": "S/ 27,656.97",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 5,
+     "titulo": "Almacén industrial, Calle 4 Mz. K Lt. 18, Urb. Los Sauces, Ate, Lima · 1,187.00 m² · remate 09:00 h",
+     "region": "Lima",
+     "partida": "44795418",
+     "tasacion": "S/ 7,309,250.00",
+     "base": "S/ 3,520,622.08",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 6,
+     "titulo": "Casa: unidad inmobiliaria N.° 02 (vivienda y tendal, 2.° piso y azotea), Calle Las Huamanripas Mz. 78 Lt. 17, Urb. Las Flores, San Juan de Lurigancho, Lima · azotea 29.00 m² y 2.° piso 71.10 m² · remate 09:05 h",
+     "region": "Lima",
+     "partida": "11948720",
+     "tasacion": "S/ 1,091,165.00",
+     "base": "S/ 525,577.81",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 7,
+     "titulo": "Estacionamiento N.° 157 (2.° sótano), Jr. Santo Cristo N.° 104, Urb. El Cóndor, Santiago de Surco, Lima · 14.68 m² · remate 09:10 h",
+     "region": "Lima",
+     "partida": "13418509",
+     "tasacion": "S/ 58,728.00",
+     "base": "S/ 28,287.32",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 8,
+     "titulo": "Clóset N.° 35 (2.° sótano), Av. Federico Villarreal N.° 349, Urb. Santa Cruz, Miraflores, Lima · 1.275 m² · remate 09:15 h",
+     "region": "Lima",
+     "partida": "12892767",
+     "tasacion": "S/ 21,890.00",
+     "base": "S/ 10,543.68",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 9,
+     "titulo": "Predio urbano, Jr. Santa Rosa N.° 285, Mz. A, sublote 1 C, Huancayo, Junín · 786.03 m² · remate 09:20 h",
+     "region": "Junín",
+     "partida": "11282602",
+     "tasacion": "S/ 2,119,137.00",
+     "base": "S/ 1,020,717.66",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 10,
+     "titulo": "Predio urbano, Jr. Santa Rosa N.° 285, Mz. A, sublote 1 A, Huancayo, Junín · 611.60 m² · remate 09:25 h",
+     "region": "Junín",
+     "partida": "11282600",
+     "tasacion": "S/ 947,978.00",
+     "base": "S/ 456,609.40",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 11,
+     "titulo": "Estacionamientos 5 y 6 (unidad inmobiliaria N.° 7, semisótano), Av. Mercedes Flores de Lercardi N.° 11, Santa María del Mar, Lima · 24.31 m² · 33.33 % de acciones y derechos · remate 09:30 h",
+     "region": "Lima",
+     "partida": "12648879",
+     "tasacion": "S/ 29,059.53",
+     "base": "S/ 13,997.07",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    }
+   ]
+  },
+  {
+   "fecha_remate": "2026-12-14",
+   "fecha_comunicacion": "2026-12-10",
+   "titulo": "Catálogo Lima – segunda convocatoria (remate del 14 de diciembre)",
+   "zona": "Lima",
+   "convocatoria": "2.ª",
+   "pdf": "https://cdn.www.gob.pe/uploads/document/file/11100563/8916122-catalogo-segunda-convocatoria-lima.pdf",
+   "url": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/8916122-remate-de-inmuebles-indecopi-14_12_2026-catalogo-segunda-convocatoria-lima",
+   "lugar": "Remate del lunes 14 de diciembre de 2026 por la Unidad de Ejecución Coactiva del INDECOPI; la hora de cada inmueble figura en el catálogo.",
+   "items": [
+    {
+     "n": 1,
+     "titulo": "Aires reservados N.° 2 (techo), Jr. Neptuno N.° 477, Urb. Chacra Ríos, Cercado de Lima · 48.03 m² · remate 09:35 h",
+     "region": "Lima",
+     "partida": "15144560",
+     "tasacion": "S/ 122,575.00",
+     "base": "S/ 69,459.17",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 2,
+     "titulo": "Casa, Mz. 4 (hoy letra H) Mz. 4, Urb. del Pueblo de San Miguel, San Miguel, Lima · 900.00 m² · 10.2998 % de acciones y derechos · remate 09:40 h",
+     "region": "Lima",
+     "partida": "49077508",
+     "tasacion": "S/ 360,317.90",
+     "base": "S/ 204,180.14",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 3,
+     "titulo": "Terreno eriazo a la altura del km 27 de la vía Huarochirí, Cieneguilla, Lima · 421,387.00 m² · 89.2987 % de acciones y derechos · remate 09:45 h",
+     "region": "Lima",
+     "partida": "45080552",
+     "tasacion": "S/ 312,620,685.49",
+     "base": "S/ 177,151,721.78",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    }
+   ]
+  }
+ ],
  "historial": [
   {
    "fecha_remate": "2026-11-30",
