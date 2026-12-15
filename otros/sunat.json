@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-15",
  "fuente": "https://rematestributarios.sunat.gob.pe/por-fecha",
  "remates": [
   {
@@ -1081,6 +1081,26 @@
    "sistema": "Postura a viva voz",
    "obs": "",
    "url": "https://rematestributarios.sunat.gob.pe/node/2448"
+  },
+  {
+   "id": "2625",
+   "fecha": "2026-12-21",
+   "hora": "10:00",
+   "dependencia": "Cusco",
+   "region": "Cusco",
+   "tipo": "Terreno rural",
+   "titulo": "12.379120% (112.65 m2) DE ACCIONES Y DERECHOS DEL BIEN INMUEBLE: CN8518166/CE835987 UBIC. RUR. VALLE VILCANOTA / SECTOR ANTAHUAYLLA BAJA/ALAMEDA C.P./PARC. 8 8358515 73733 ÁREA Ha. 0.0910 U.C. 73733/HH.CC. 8_8358515_4_3. DISTRITO DE COYA, PROVINCIA DE CAL",
+   "base": 64268.0,
+   "tasacion": 96402.22,
+   "convocatoria": "1.ª",
+   "acciones": "12.379120 %",
+   "partida": "",
+   "cargas": "Embargo de SUNAT",
+   "igv": "no incluye IGV",
+   "local": "Auditorio de la Intendencia de Tributos Internos Cusco – SUNAT ubicado en la Calle Santa Teresa N° 208 Cusco, Cusco, Cusco.",
+   "sistema": "Postura a viva voz",
+   "obs": "",
+   "url": "https://rematestributarios.sunat.gob.pe/node/2625"
   }
  ],
  "omitidos": []
