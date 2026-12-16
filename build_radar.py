@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""«Radar financiero de remates» (decisión de Víctor, 16/12/2026).
+Convierte cada edición de remates (raíz y carpetas AAAA-MM-DD/) en un radar financiero:
+  - título «Radar financiero de remates» y marca «Radar financiero» en la cabecera;
+  - panel del día con indicadores agregados (bases, ejecución de garantías, cartera cedida, acreedores, antigüedad);
+  - en cada ficha: etiquetas y los indicadores «garantía por cada 100 de hipoteca», «recupero a precio base»,
+    duración del proceso y acreedor principal;
+  - llamados por público (deudor, acreedor, inversionista) y aviso de información referencial.
+Es idempotente: todo va entre marcadores <!--rx-->, <!--radar-panel--> y <!--radar-cta--> y se regenera en cada ejecución.
+Lo ejecuta build_indice.py al final (no hace falta llamarlo aparte). Uso manual: python3 build_radar.py (desde la raíz del repo).
+Las cifras se calculan SOLO con los datos publicados en REMAJU; cuando no son comparables (otra moneda, hipoteca compartida
+o prorrateada, remate de derechos y acciones, montos ambiguos) se muestra «no calculable» en lugar de inventar.
+"""
+import re, os, glob, html
+from collections import Counter
+
+WA = 'https://wa.me/51927995630?text='
+def q(t):
+    from urllib.parse import quote
+    return WA + quote(t)
+
+def cl(t):
+    return html.unescape(re.sub(r'<.*?>', '', t or '')).strip()
+
+MONEY = re.compile(r'(US\$|S/)\s*([\d,]+(?:\.\d+)?)')
+def money(t):
+    m = MONEY.search(t or '')
+    return (m.group(1), float(m.group(2).replace(',', ''))) if m else (None, None)
+
+def fmt(cur, v):
+    return f'{cur} {v:,.0f}'
+
+NUM = {'dos': 2, 'tres': 3, 'cuatro': 4, 'cinco': 5}
+
+def hipotecas(cargas, cur_tas):
+    """Suma de los topes de hipoteca en la moneda de la tasación; None si no es comparable."""
+    low = cargas.lower()
+    if 'ipoteca' not in low or any(k in low for k in ('la misma', 'prorrat', 'porcentaje', 'junto con', 'también grava', 'conjuntamente', 'en conjunto')):
+        return None
+    total, found = 0.0, False
+    for seg in re.split(r';', cargas):
+        sl = seg.lower()
+        if 'ipoteca' not in sl or sl.strip().startswith('anotación'):
+            continue
+        # solo la parte de la hipoteca (antes de «embargo», si lo hubiera en el mismo segmento)
+        seg_h = re.split(r'embargo', seg, flags=re.I)[0]
+        ams = MONEY.findall(seg_h)
+        if not ams:
+            continue
+        curs = {c for c, _ in ams}
+        if curs != {cur_tas}:
+            return None
+        vals = [float(v.replace(',', '')) for _, v in ams]
+        if 'ampliad' in sl:
+            if len(vals) > 2:
+                return None
+            total += vals[-1]
+        elif 'cada una' in sl:
+            m = re.search(r'\b(dos|tres|cuatro|cinco)\s+hipotecas', sl)
+            if not m or len(vals) != 1:
+                return None
+            total += vals[0] * NUM[m.group(1)]
+        else:
+            total += sum(vals)
+        found = True
+    return total if found and total > 0 else None
+
+ACREEDORES = [
+    (r'BBVA', 'BBVA'), (r'Banco de Cr[eé]dito|\bBCP\b', 'BCP'), (r'Interbank', 'Interbank'), (r'Scotiabank', 'Scotiabank'),
+    (r'BanBif|Interamericano', 'BanBif'), (r'Pichincha', 'Banco Pichincha'), (r'Mibanco', 'Mibanco'), (r'GNB', 'Banco GNB'),
+    (r'Hipotecaria Sura', 'Hipotecaria Sura'), (r'Edpyme\s+([A-ZÁÉÍÓÚ][\wáéíóú]+)', None), (r'Banco de Comercio', 'Banco de Comercio'), (r'\bSAT\b', 'SAT'), (r'Banco de Materiales', 'Banco de Materiales'),
+    (r'Caja\s+(?:Municipal\s+(?:de\s+)?)?([A-ZÁÉÍÓÚ][\wáéíóú]+)', None), (r'Financiera\s+([A-ZÁÉÍÓÚ][\wáéíóú]+)', None),
+    (r'[Cc]ooperativa|COOPAC|Coopac', 'Cooperativa'), (r'SUNAT', 'SUNAT'), (r'fideicomiso', 'Fideicomiso'),
+    (r'particular', 'Particulares'), (r'caja municipal', 'Caja municipal'), (r'otro banco|una financiera|una empresa', None),
+]
+def acreedores(cargas):
+    hits = []
+    for rx, name in ACREEDORES:
+        for m in re.finditer(rx, cargas):
+            if name is None:
+                if rx.startswith('Caja'):
+                    nm = 'Caja ' + m.group(1)
+                elif rx.startswith('Financiera'):
+                    nm = 'Financiera ' + m.group(1)
+                elif rx.startswith('Edpyme'):
+                    nm = 'Edpyme ' + m.group(1)
+                else:
+                    nm = m.group(0).capitalize()
+            else:
+                nm = name
+            hits.append((m.start(), nm))
+    seen, out = set(), []
+    for _, nm in sorted(hits):
+        if nm not in seen:
+            seen.add(nm); out.append(nm)
+    return out
+
+def principal(acr):
+    # el acreedor principal es el primero que no es un vehículo de cesión
+    for a in acr:
+        if a not in ('Fideicomiso',):
+            return a
+    return acr[0] if acr else ''
+
+def analiza(art, year_ed):
+    num = cl((re.search(r'<span class="cn">(.*?)</span>', art) or [None, ''])[1])
+    tipo = cl((re.search(r'<h3>(.*?)</h3>', art, re.S) or [None, ''])[1])
+    tas_t = cl((re.search(r'<span>(Tasación[^<]*)</span>', art) or [None, ''])[1])
+    base_t = cl((re.search(r'<b>(Base[^<]*)</b>', art) or [None, ''])[1])
+    cx = cl((re.search(r'<p class="cx">(.*?)</p>', art, re.S) or [None, ''])[1])
+    cargas = cl((re.search(r'<p class="cg">(.*?)</p>', art, re.S) or [None, ''])[1]).replace('Cargas:', '').strip()
+    cur, tas = money(tas_t); curb, base = money(base_t)
+    exp = re.search(r'Exp\.\s+\d+-(\d{4})-', cx)
+    anio = int(exp.group(1)) if exp else None
+    materia = cx.split('·')[-1].strip() if '·' in cx else ''
+    ejec = 'garant' in materia.lower()
+    parcial = '%' in tipo or 'derechos y acciones' in (tipo + cargas).lower()
+    hip = hipotecas(cargas, cur) if (cur and tas and not parcial) else None
+    acr = acreedores(cargas)
+    d = dict(num=num, cur=cur, tas=tas, base=base, anio=anio, dur=(year_ed - anio) if anio else None, ejec=ejec,
+             parcial=parcial, hip=hip, acr=acr, princ=principal(acr), cedida='cedid' in cargas.lower(),
+             sin_cargas=(not cargas) or bool(re.search(r'sin cargas|no registra', cargas, re.I)),
+             n_embargos=len(re.findall(r'embargo', cargas, re.I)))
+    d['cob'] = round(tas / hip * 100) if hip and tas else None
+    d['rec'] = round(base / hip * 100) if hip and base and curb == cur else None
+    d['hip_mayor'] = bool(hip and tas and hip > tas)
+    d['varios'] = len([a for a in acr if a != 'Fideicomiso']) >= 3
+    return d
+
+RX_CSS = ('<style>.rx{margin:12px 0 10px;padding:12px 14px;background:#F2F5FB;border:1px solid #DFE3EA;border-left:3px solid #2A4A9C}'
+          '.rx .tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.rx .tg span{font:600 11.5px Inter,system-ui,sans-serif;padding:3px 9px;border-radius:12px;background:#fff;border:1px solid #C9D3EC;color:#20397A}'
+          '.rx .tg .r{background:#FDECEC;border-color:#F3B6B6;color:#9B1C1C}.rx .tg .a{background:#FFF4E0;border-color:#F5CD8A;color:#8A4B00}.rx .tg .v{background:#E7F6EC;border-color:#A9DDB9;color:#17643A}'
+          '.rx .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.rx .kp div{min-width:0}.rx .kp small{display:block;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#5A6470}'
+          '.rx .kp b{display:block;font:500 22px Newsreader,Georgia,serif;color:#0E1216;line-height:1.15}.rx .kp i{font-style:normal;font:500 12px Inter,system-ui,sans-serif;color:#5A6470}'
+          '.rx .bar{height:6px;background:#DFE3EA;border-radius:3px;margin-top:4px;overflow:hidden}.rx .bar u{display:block;height:100%;background:#2A4A9C}.rx .bar u.lo{background:#C0392B}.rx .bar u.md{background:#E08A00}'
+          '.rx .nt{margin:8px 0 0;font:12px Inter,system-ui,sans-serif;color:#5A6470}@media print{.rx{break-inside:avoid}}</style>')
+
+def bar(v):
+    w = max(2, min(100, v)); c = 'lo' if v < 40 else 'md' if v < 75 else ''
+    return f'<div class="bar"><u class="{c}" style="width:{w}%"></u></div>'
+
+def ficha(d):
+    tags = []
+    if d['ejec']: tags.append(('', 'Ejecución de garantías'))
+    if d['princ']: tags.append(('', 'Acreedor: ' + d['princ']))
+    if d['cedida']: tags.append(('a', 'Cartera cedida'))
+    if d['hip_mayor']: tags.append(('r', 'Hipoteca mayor que la tasación'))
+    if d['dur'] is not None and d['dur'] >= 5: tags.append(('a', f'Proceso de {d["dur"]} años'))
+    if d['varios']: tags.append(('r', 'Varios acreedores'))
+    if d['n_embargos'] and not d['varios']: tags.append(('a', 'Con embargo' + ('s' if d['n_embargos'] > 1 else '')))
+    if d['parcial']: tags.append(('a', 'Solo derechos y acciones'))
+    if d['sin_cargas']: tags.append(('v', 'Sin cargas declaradas'))
+    kp = []
+    if d['cob'] is not None:
+        kp.append(f'<div><small>Garantía por cada 100 de hipoteca</small><b>{d["cob"]}<i> / 100</i></b>{bar(d["cob"])}</div>')
+        kp.append(f'<div><small>Recupero a precio base</small><b>{d["rec"]}<i> de cada 100</i></b>{bar(d["rec"])}</div>')
+    else:
+        kp.append('<div><small>Garantía por cada 100 de hipoteca</small><b style="font-size:15px">No calculable</b><i>revisa las cargas</i></div>')
+    if d['tas'] and d['base']:
+        kp.append(f'<div><small>Castigo del remate</small><b>{fmt(d["cur"], d["tas"] - d["base"])}</b><i>tasación menos base</i></div>')
+    if d['dur'] is not None:
+        kp.append(f'<div><small>Duración del proceso</small><b>{d["dur"]}<i> {"año" if d["dur"] == 1 else "años"}</i></b><i>expediente de {d["anio"]}</i></div>')
+    nota = ''
+    if d['cob'] is not None:
+        nota = '<p class="nt">La hipoteca «hasta» es el tope del gravamen, no necesariamente la deuda. Indicadores calculados con datos de REMAJU.</p>'
+    return ('<!--rx--><div class="rx"><div class="tg">' + ''.join(f'<span class="{c}">{html.escape(t)}</span>' for c, t in tags) +
+            '</div><div class="kp">' + ''.join(kp) + '</div>' + nota + '</div><!--/rx-->')
+
+PANEL_CSS = ('<style>.rdp{margin:26px 0 6px;padding:22px 24px;background:#0E1216;color:#F4F5F7;border-radius:4px}.rdp .k{font:600 11px Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8FA4D8}'
+             '.rdp h2{font:500 clamp(24px,3.6vw,32px)/1.1 Newsreader,Georgia,serif;margin:4px 0 4px;color:#fff;border:0;padding:0}.rdp>p{margin:0 0 16px;color:#C3C9D4;font-size:14.5px;max-width:720px}'
+             '.rdp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#2A3340;border:1px solid #2A3340}.rdp .g div{background:#0E1216;padding:12px 14px}'
+             '.rdp small{display:block;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#8FA4D8}.rdp b{display:block;font:500 26px Newsreader,Georgia,serif;color:#fff;line-height:1.15;margin-top:2px}'
+             '.rdp i{font-style:normal;font:12.5px Inter,system-ui,sans-serif;color:#AEB6C4}.rdp .ac{margin-top:14px;font:13.5px Inter,system-ui,sans-serif;color:#DCE1EA}.rdp .ac b{display:inline;font:600 13.5px Inter,system-ui,sans-serif;color:#fff}'
+             '@media(max-width:860px){.rdp .g{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.rdp{padding:18px 16px}.rdp b{font-size:22px}.rdp .g{grid-template-columns:1fr}}@media print{.rdp{background:#fff;color:#000;border:1px solid #000}.rdp h2,.rdp b{color:#000}}</style>')
+
+def panel(ds, fecha_txt):
+    n = len(ds)
+    bases = Counter()
+    for d in ds:
+        if d['cur'] and d['base']: bases[d['cur']] += d['base']
+    ejec = sum(d['ejec'] for d in ds); ced = sum(d['cedida'] for d in ds); hm = sum(d['hip_mayor'] for d in ds)
+    durs = [d['dur'] for d in ds if d['dur'] is not None]
+    cobs = [d['cob'] for d in ds if d['cob'] is not None]
+    acr = Counter(d['princ'] for d in ds if d['princ'])
+    bt = '<br>'.join(fmt(c, v) for c, v in sorted(bases.items(), key=lambda x: x[0] != 'S/'))
+    cel = [
+        ('Inmuebles en el radar', str(n), fecha_txt),
+        ('Bases que salen a remate', bt or '—', 'suma de precios base por moneda'),
+        ('Ejecución de garantías', f'{ejec} de {n}', 'créditos con hipoteca que se cobran en remate'),
+        ('Cartera cedida', str(ced), 'el acreedor original vendió o cedió la deuda'),
+        ('Hipoteca mayor que la tasación', str(hm), 'la garantía ya no cubre el tope'),
+        ('Duración promedio del proceso', f'{sum(durs) / len(durs):.0f} años' if durs else '—', f'el más antiguo: {max(durs)} años' if durs else ''),
+    ]
+    cel.append(('Procesos de 5 años o más', f'{sum(1 for x in durs if x >= 5)} de {n}', 'cobrar por la vía judicial toma tiempo'))
+    cel.append(('Garantía mediana por cada 100', f'{sorted(cobs)[len(cobs) // 2]} / 100' if cobs else '—', f'en {len(cobs)} remates comparables' if cobs else 'sin remates comparables'))
+    top = ' · '.join(f'<b>{html.escape(a)}</b> {c}' for a, c in acr.most_common(5))
+    return ('<!--radar-panel-->' + PANEL_CSS + '<section class="rdp" aria-label="Panel del Radar financiero"><div class="k">Radar financiero · panel del día</div>'
+            '<h2>Qué garantía respalda cada remate y cuánto recupera el acreedor</h2>'
+            '<p>Leemos cada remate como una operación financiera: la hipoteca, la tasación, el precio base, el acreedor y el tiempo que tomó cobrar. Cada ficha trae sus propios indicadores.</p>'
+            '<div class="g">' + ''.join(f'<div><small>{a}</small><b>{b}</b><i>{c}</i></div>' for a, b, c in cel) + '</div>'
+            + (f'<div class="ac">Acreedores principales del día: {top}</div>' if top else '') + '</section><!--/radar-panel-->')
+
+CTA_CSS = ('<style>.rdc{margin:34px 0 10px}.rdc h2{font:500 24px Newsreader,Georgia,serif;margin:0 0 12px;border-top:2px solid #0E1216;padding-top:12px}'
+           '.rdc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.rdc .g div{border:1px solid #DFE3EA;border-top:3px solid #2A4A9C;padding:14px 16px;background:#fff}'
+           '.rdc .g div:nth-child(2){border-top-color:#5C78C0}.rdc .g div:nth-child(3){border-top-color:#0E1216}.rdc h3{margin:0 0 6px;font:600 15px Inter,system-ui,sans-serif;color:#0E1216}'
+           '.rdc p{margin:0 0 10px;font-size:14px;color:#444C55}.rdc a{font:600 13.5px Inter,system-ui,sans-serif;color:#2A4A9C;text-decoration:none}.rdc a:hover{text-decoration:underline}'
+           '.rdc .av{margin-top:12px;font-size:12.5px;color:#5A6470}@media print{.rdc{display:none}}</style>')
+CTA = ('<!--radar-cta-->' + CTA_CSS + '<section class="rdc"><h2>¿Qué decisión financiera te toca?</h2><div class="g">'
+       f'<div><h3>Si te están ejecutando una hipoteca</h3><p>Esperar el remate suele ser la peor opción: el bien se vende con descuento y la deuda puede seguir. Negocia antes con el cálculo en la mano.</p><a href="{q("Hola Víctor, me están ejecutando una hipoteca y quiero evaluar opciones antes del remate")}">Escríbeme</a></div>'
+       f'<div><h3>Si tienes cartera por recuperar</h3><p>Cajas, financieras, fintech y prestamistas: medimos la cobertura de tus garantías y evaluamos acuerdo, venta de cartera o ejecución.</p><a href="{q("Hola Víctor, tengo cartera por recuperar y quiero evaluarla")}">Escríbeme</a></div>'
+       f'<div><h3>Si vas a ofertar en un remate</h3><p>Antes de depositar el oblaje revisamos expediente, partida, cargas y ocupación con Remate Seguro.</p><a href="{q("Hola Víctor, quiero revisar un remate antes de ofertar (Remate Seguro)")}">Escríbeme</a></div>'
+       '</div><p class="av">Indicadores calculados con los datos publicados en REMAJU. Información referencial: no constituye recomendación de inversión. Verifica siempre la partida, la posesión y las bases del remate.</p></section><!--/radar-cta-->')
+
+def procesa(p, year_ed, fecha_txt):
+    s = open(p, encoding='utf-8').read(); s0 = s
+    s = re.sub(r'<!--rx-->.*?<!--/rx-->', '', s, flags=re.S)
+    s = re.sub(r'<!--radar-panel-->.*?<!--/radar-panel-->', '', s, flags=re.S)
+    s = re.sub(r'<!--radar-cta-->.*?<!--/radar-cta-->', '', s, flags=re.S)
+    s = re.sub(r'<!--rxcss-->.*?<!--/rxcss-->', '', s, flags=re.S)
+    ds = []
+    def rep(m):
+        art = m.group(0); d = analiza(art, year_ed); ds.append(d)
+        return art.replace('</dl>', '</dl>' + ficha(d), 1) if '</dl>' in art else art.replace('<p class="cx">', ficha(d) + '<p class="cx">', 1)
+    s = re.sub(r'<article class="card" id="r\w+".*?</article>', rep, s, flags=re.S)
+    if not ds:
+        return 0
+    s = s.replace('</head>', '<!--rxcss-->' + RX_CSS + '<!--/rxcss-->\n</head>', 1)
+    s = s.replace('<h1>Remates del día</h1>', '<h1>Radar financiero de remates</h1>', 1)
+    s = re.sub(r'<title>[^<]*</title>', '<title>Radar financiero de remates · Ventura Legal</title>', s, count=1)
+    # panel: antes de la portada de Robotín (o después de las fechas)
+    if '<!--rb-hero-->' in s:
+        s = s.replace('<!--rb-hero-->', panel(ds, fecha_txt) + '<!--rb-hero-->', 1)
+    else:
+        s = s.replace('<h2 class="s">', panel(ds, fecha_txt) + '<h2 class="s">', 1)
+    s = s.replace('</main>', CTA + '</main>', 1)
+    if s != s0:
+        open(p, 'w', encoding='utf-8').write(s)
+    return len(ds)
+
+def run():
+    MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+    eds = sorted(glob.glob('20??-??-??'))
+    tot = 0
+    for d in eds + ['.']:
+        p = os.path.join(d, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        fecha = eds[-1] if d == '.' else d
+        y, m, dd = fecha.split('-')
+        tot += procesa(p, int(y), f'datos del {int(dd)} de {MES[int(m) - 1]} de {y}')
+    # marca de la cabecera en todas las páginas
+    pags = ['index.html'] + [os.path.join(e, 'index.html') for e in eds] + [os.path.join(x, 'index.html') for x in ('buscar', 'alertas', 'sunat', 'indecopi')]
+    for p in pags:
+        if not os.path.isfile(p):
+            continue
+        s = open(p, encoding='utf-8').read()
+        s2 = s.replace('<span>Ventura Legal</span><small>Remates</small>', '<span>Ventura Legal</span><small>Radar financiero</small>')
+        if s2 != s:
+            open(p, 'w', encoding='utf-8').write(s2)
+    print('radar financiero en', len(eds) + 1, 'páginas;', tot, 'fichas con indicadores')
+
+if __name__ == '__main__' or os.environ.get('RADAR_FROM_INDICE'):
+    run()

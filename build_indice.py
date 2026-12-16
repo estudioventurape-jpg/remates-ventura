@@ -178,3 +178,8 @@ for p in paginas:
     if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
     n_m += 1
 print('marca Ventura Legal (cabecera con logo, pie y botón de alertas) en', n_m, 'páginas')
+
+# RADAR FINANCIERO DE REMATES (decisión de Víctor, 16/12/2026): título, panel del día, indicadores y etiquetas por ficha
+# y llamados por público. Va al final porque trabaja sobre las páginas ya armadas. Ver build_radar.py.
+import runpy
+runpy.run_path('build_radar.py', run_name='__main__')
