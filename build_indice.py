@@ -55,7 +55,7 @@ def fab_html():
     # Sin botón flotante de WhatsApp (decisión de Víctor, 19/11/2026): la invitación flotante es «Conversa con Robotín».
     # Si existe GRUPO_URL se muestra solo el enlace al grupo.
     g = f'<div class="fab"><a class="g1" href="{GRUPO_URL}" target="_blank" rel="noopener">Únete al grupo de remates</a></div>' if GRUPO_URL else ''
-    return f'<!--fab-->{FAB_CSS if GRUPO_URL else ""}{g}<script src="/remates/robotin/robotin.js?v=10" defer></script><!--/fab-->'
+    return f'<!--fab-->{FAB_CSS if GRUPO_URL else ""}{g}<script src="/remates/robotin/robotin.js?v=11" defer></script><!--/fab-->'
 paginas = ['index.html', os.path.join('buscar', 'index.html'), os.path.join('alertas', 'index.html'), os.path.join('sunat', 'index.html'), os.path.join('indecopi', 'index.html')] + [os.path.join(e['fecha'], 'index.html') for e in ediciones]
 for p in paginas:
     if not os.path.isfile(p): continue
@@ -81,6 +81,9 @@ HERO = ('<!--rb-hero-->' + HERO_CSS + '<section class="rbh" aria-label="Robotín
         '<button class="go" type="button" data-robotin-open>Conversar con Robotín</button>'
         '<div class="ej"><button type="button" data-robotin-q="casa en lima">Casas en Lima</button><button type="button" data-robotin-q="departamento en lima">Departamentos en Lima</button><button type="button" data-robotin-q="busco terrenos">Terrenos</button><button type="button" data-robotin-q="propiedades en provincias">En provincias</button><button type="button" data-robotin-q="lo más barato en soles">Lo más barato</button></div>'
         '</div></section><!--/rb-hero-->')
+# Desde el 17/12/2026 (decisión de Víctor) se quita la banda de Robotín para que la página fluya mejor: Robotín sigue
+# disponible en el botón flotante. Se conservan los marcadores vacíos porque otros pasos se ubican con ellos.
+HERO = '<!--rb-hero--><!--/rb-hero-->'
 n_hero = 0
 for p in ['index.html'] + [os.path.join(e['fecha'], 'index.html') for e in ediciones]:
     if not os.path.isfile(p): continue
@@ -99,7 +102,7 @@ for p in ['index.html'] + [os.path.join(e['fecha'], 'index.html') for e in edici
         s2 = re.sub(r'<h2 class="s"><span>03</span>', '<h2 class="s"><span>02</span>', s2, count=1)
     if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
     if '<!--rb-hero-->' in s2: n_hero += 1
-print('portada de Robotín (sin tabla resumen) en', n_hero, 'páginas')
+print('banda de Robotín retirada (sin tabla resumen) en', n_hero, 'páginas')
 
 # Imagen al compartir el enlace (WhatsApp, Facebook, etc.): Robotín (decisión de Víctor, 19/11/2026).
 # La imagen anterior (remates-del-dia.png, 5.6 MB) era demasiado pesada y WhatsApp no la mostraba.

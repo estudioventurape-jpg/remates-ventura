@@ -77,47 +77,32 @@
   function clon(o) { return JSON.parse(JSON.stringify(o)); }
   var PL = { casa: 'casas', departamento: 'departamentos', terreno: 'terrenos', local: 'locales comerciales', estacionamiento: 'estacionamientos', otro: 'otros inmuebles' };
 
-  /* ================= servicios (sin precios públicos: decisión de Víctor, 17/12/2026; se cotizan por WhatsApp) ================= */
-  var SERV = [
-    { id: 'consulta', n: 'Consulta personalizada', d: 'Conversación con Víctor Ventura sobre el remate. Incluye el informe del expediente judicial y el de la partida electrónica.', inc: 'Incluye informe del expediente y de la partida' },
-    { id: 'partida', n: 'Revisión e informe de la partida electrónica', d: 'Informe escrito de la partida registral del predio: titularidad, cargas y gravámenes inscritos.' },
-    { id: 'expediente', n: 'Información detallada del expediente judicial', d: 'Estado y datos relevantes del expediente del que proviene el remate.' }
-  ];
-  // x = { n: N.° de remate, exp: expediente judicial, par: partida electrónica, desc: ubicación e inmueble }
+  /* ================= consulta (decisión de Víctor, 17/12/2026): un solo botón «Agenda una consulta» por S/ 125 =================
+     AGENDA: enlace de la página de reservas de Google Calendar (lunes a viernes de 3 a 6 p. m.). Si está vacío, se agenda por WhatsApp. */
+  var AGENDA = '';
+  var PRECIO = 'S/ 125';
+  var SERV = [{ id: 'consulta', n: 'Agenda una consulta', d: 'Conversación con Víctor Ventura sobre el remate que te interesa: expediente, partida, cargas y cómo ofertar.' }];
   function servWa(sv, x) {
     x = x || {};
-    var t = 'Hola Víctor, quiero el servicio «' + sv.n + '».';
-    if (!x.n) return wa(t + '\nRemate N.°: ');
-    t += '\nRemate N.°: ' + x.n + (x.desc ? ' (' + x.desc + ')' : '');
-    if (sv.id !== 'partida') t += '\nExpediente judicial: ' + (x.exp || 'no figura en la ficha');
-    if (sv.id !== 'expediente') t += '\nPartida electrónica: ' + (x.par || 'no figura en la ficha');
-    return wa(t);
+    var t = 'Hola Víctor, quiero agendar una consulta (' + PRECIO + ')' + (x.n ? ' sobre el remate N.° ' + x.n + (x.desc ? ' (' + x.desc + ')' : '') : '') + '. ¿Qué horario tienes disponible entre 3 y 6 p. m.?';
+    return AGENDA || wa(t);
   }
   function servHtml(x) {
-    return SERV.map(function (sv) { return '<a class="rv-sv" target="_blank" rel="noopener" href="' + servWa(sv, x) + '"><span><b>' + esc(sv.n) + '</b>' + (sv.inc ? '<i>' + esc(sv.inc) + '</i>' : '') + '<small>' + esc(sv.d) + '</small></span><em>Consultar</em></a>'; }).join('');
+    return SERV.map(function (sv) { return '<a class="rv-ag" target="_blank" rel="noopener" href="' + servWa(sv, x) + '"><span>' + esc(sv.n) + '</span><b>' + PRECIO + '</b></a>'; }).join('');
   }
   function datosRemate(r) { return { n: r[0], exp: r[11], par: r[10], desc: r[1] + ', ' + r[2] }; }
-  var SERV_NOTA = 'Se coordina directamente con Víctor Ventura por WhatsApp. Son servicios de información y orientación: no garantizan el resultado del remate.';
-  var SERV_CSS = '.rv-sv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:6px;border:1px solid #25a244;border-left:4px solid #25a244;background:#fff;color:#0E1216;text-decoration:none;font:14px/1.3 Inter,system-ui,sans-serif}.rv-sv:hover{background:#F0FAF3}.rv-sv b{display:block;font-weight:600;font-size:13.5px}.rv-sv small{display:block;color:#5A6470;font-size:12px;margin-top:2px}.rv-sv em{font-style:normal;font-weight:600;color:#1b7a34;white-space:nowrap;font-size:14.5px}.rv-sv i{display:block;font-style:normal;font-size:12px;color:#1b7a34;font-weight:600;margin-top:2px}.rv-box{margin-top:auto;padding-top:10px}.rv-dd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#25a244;color:#fff;font-weight:600;font-size:14px;padding:12px 14px}.rv-dd>summary::-webkit-details-marker{display:none}.rv-dd>summary:after{content:"";width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;flex:none}.rv-dd[open]>summary:after{transform:rotate(-135deg);margin-top:4px}.rv-dd>summary:hover{background:#1f8f3b}.rv-dd small.rv-h{display:block;font-size:11.5px;font-weight:500;opacity:.92}.rv-box .rv-g{display:block;text-align:center;margin-top:8px;font-size:13px;color:#20397A;font-weight:600}.rv-box .rv-sv small{display:none}.rv-sec{margin-top:36px}.rv-sec h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;border-top:2px solid #0E1216;padding-top:10px;margin:0 0 6px}.rv-sec .rv-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.rv-sec .rv-sv{margin:0;flex-direction:column;align-items:flex-start;padding:14px 16px}.rv-sec .rv-sv em{font-size:20px;font-family:Newsreader,Georgia,serif}.rv-sec p.rv-n{font-size:12.5px;color:#5A6470;margin:10px 0 0}.rb-r .rv-sv{border-radius:8px}@media print{.rv-box,.rv-sec{display:none}}';
-  // Servicios en cada ficha de remate y sección general en la página
+  var SERV_NOTA = 'Consulta de orientación con Víctor Ventura, de lunes a viernes de 3 a 6 p. m. No garantiza el resultado del remate.';
+  var SERV_CSS = '.rv-ag{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#25a244;color:#fff;text-decoration:none;font:600 14.5px/1.2 Inter,system-ui,sans-serif}.rv-ag:hover{background:#1f8f3b}.rv-ag b{font-weight:700;background:rgba(255,255,255,.18);padding:3px 8px;white-space:nowrap}.rv-box{margin-top:auto;padding-top:12px}.rb-r .rv-ag{border-radius:8px;margin-top:8px}@media print{.rv-box{display:none}}';
+  // Un solo botón en cada ficha de remate (sin sección general de servicios: decisión de Víctor, 17/12/2026)
   function pagina() {
     var st = document.createElement('style'); st.textContent = SERV_CSS; document.head.appendChild(st);
     [].forEach.call(document.querySelectorAll('article.card[id^="r"]'), function (c) {
       if (c.querySelector('.rv-box')) return;
-      var n = c.id.slice(1), l = c.querySelector('a.wa'), cl = c.querySelector('.cl'), h = c.querySelector('h3'), cx = c.querySelector('.cx');
-      var tx = cx ? cx.textContent : '', par = tx.match(/Partida\s+(\S+)/), exp = tx.match(/Exp\.\s+(\S+)/);
-      var x = { n: n, par: par ? par[1] : '', exp: exp ? exp[1] : '', desc: [cl ? cl.textContent.trim() : '', h ? h.textContent.trim() : ''].filter(Boolean).join(', ') };
-      var b = document.createElement('div'); b.className = 'rv-box';
-      b.innerHTML = '<details class="rv-dd"><summary><span>Servicios para el remate ' + esc(n) + '</span></summary>' + servHtml(x) + '</details>';
-      if (l) { l.className = 'rv-g'; l.textContent = 'Otra consulta sobre el remate ' + n; l.target = '_blank'; l.rel = 'noopener'; c.insertBefore(b, l); b.appendChild(l); } else c.appendChild(b);
+      var n = c.id.slice(1), l = c.querySelector('a.wa'), cl = c.querySelector('.cl'), h = c.querySelector('h3');
+      var x = { n: n, desc: [cl ? cl.textContent.trim() : '', h ? h.textContent.trim() : ''].filter(Boolean).join(', ') };
+      var b = document.createElement('div'); b.className = 'rv-box'; b.innerHTML = servHtml(x);
+      if (l) { c.insertBefore(b, l); l.parentNode.removeChild(l); } else c.appendChild(b);
     });
-    var main = document.querySelector('main');
-    if (main && !document.querySelector('.rv-sec')) {
-      var sec = document.createElement('section'); sec.className = 'rv-sec'; sec.id = 'servicios';
-      var hayFichas = !!document.querySelector('article.card[id^="r"]');
-      sec.innerHTML = '<h2>Servicios de apoyo para tu remate</h2><p class="note" style="margin:0 0 12px;color:#444C55;font-size:14px">' + (hayFichas ? 'Elige el servicio dentro de la ficha del remate que te interesa, o pídelo aquí e indícanos el número de remate.' : 'Pide el servicio e indícanos el número del remate que te interesa.') + '</p><div class="rv-gr">' + servHtml() + '</div><p class="rv-n">' + SERV_NOTA + '</p>';
-      var w = main.querySelector('.w') || main; w.appendChild(sec);
-    }
   }
 
   /* ================= datos ================= */
@@ -549,7 +534,7 @@
     var r = D.remates.filter(function (x) { return x[0] === n; })[0];
     if (!r) { say('No tengo el remate N.° ' + esc(n) + ' en las ediciones publicadas (desde el 6 de noviembre de 2026). Prueba con el <a href="' + BASE + 'buscar/">buscador</a> o descríbeme lo que buscas.', 400, CH_INICIO); return; }
     var h = item(r) + '<div style="font-size:13px">Tasación: <b>' + esc(r[6]) + '</b><br>Base (2/3): <b>' + esc(r[3]) + '</b><br>Oblaje: ' + esc(r[8]) + ' · Arancel: ' + esc(r[9]) + '<br>Partida: ' + esc(r[10]) + '</div><small style="color:#5A6470">Información referencial. Confirma datos y bases en REMAJU.</small>';
-    revisarYResponder('Voy a buscar el remate <b>N.° ' + esc(n) + '</b> en mi base…', function () { return ['Esto tengo del remate <b>N.° ' + esc(r[0]) + '</b>:' + h, [['Servicios para este remate', 'servicios ' + r[0]], ['Otra consulta a Víctor', 'asesoria ' + r[0]], ['Nueva búsqueda', 'empezar de nuevo']]]; });
+    revisarYResponder('Voy a buscar el remate <b>N.° ' + esc(n) + '</b> en mi base…', function () { return ['Esto tengo del remate <b>N.° ' + esc(r[0]) + '</b>:' + h, [['Agendar una consulta', 'servicios ' + r[0]], ['Otra consulta a Víctor', 'asesoria ' + r[0]], ['Nueva búsqueda', 'empezar de nuevo']]]; });
   }
   function cobertura() {
     var c = {}, lm = 0, ca = 0;
@@ -574,7 +559,7 @@
   ];
   function servicios(n) {
     var r = n ? D.remates.filter(function (x) { return x[0] === n; })[0] : null;
-    return (r ? 'Para el remate <b>N.° ' + esc(n) + '</b> (' + esc(r[1]) + ', ' + esc(r[2]) + ') Víctor ofrece estos servicios. Toca el que quieras y se abre WhatsApp con el pedido ya escrito:' : 'Víctor ofrece estos servicios para cualquier remate publicado. Toca el que quieras y se abre WhatsApp; solo indica el número del remate:') + servHtml(r ? datosRemate(r) : null) + '<small style="color:#5A6470">' + SERV_NOTA + '</small>';
+    return (r ? 'Para el remate <b>N.° ' + esc(n) + '</b> (' + esc(r[1]) + ', ' + esc(r[2]) + ') puedes agendar una consulta con Víctor:' : 'Puedes agendar una consulta con Víctor sobre cualquier remate publicado:') + servHtml(r ? datosRemate(r) : null) + '<small style="color:#5A6470">' + SERV_NOTA + '</small>';
   }
   function wasolicitud(n) {
     var t = 'Hola Víctor, escribo desde Robotín (venturalegal.pe/remates).';

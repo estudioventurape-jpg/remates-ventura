@@ -358,8 +358,167 @@ H_FIN = '</section><!--/rdh-->'
 CR_INI = '<!--rdcr--><section class="rdcr"><div class="k">Cronograma del remate</div>'
 CR_FIN = '</section><!--/rdcr-->'
 
-def tema(s, panel_html):
+# ---------- CRONOGRAMA COMO LÍNEA DE TIEMPO (aprobado por Víctor el 17/12/2026)
+# Lee las cajas .crc del cronograma de REMAJU y dibuja una línea de tiempo por grupo de fechas (los grupos que comparten
+# validación, ofertas y pago se unen). Marca la etapa del día con un script pequeño (hora de Lima), muestra la caja que
+# necesita el postor en cada etapa (Ley 30229, arts. 14, 15 y 16) y ofrece las ofertas como archivo de calendario (.ics).
+# La caja original .cr queda oculta en la página porque build_pdf_edicion.py la lee para el PDF.
+import datetime as _dt
+from urllib.parse import quote as _q
+
+_D = re.compile(r'(\d{1,2})/(\d{1,2})(?:/(\d{4}))?')
+_MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic']
+
+def _fechas(txt, year_def):
+    toks = [[int(m.group(1)), int(m.group(2)), int(m.group(3)) if m.group(3) else None, m.start()] for m in _D.finditer(txt)]
+    for i, t in enumerate(toks):
+        if t[2] is None:
+            nxt = next((u for u in toks[i + 1:] if u[2]), None)
+            if nxt:
+                t[2] = nxt[2] if t[1] <= nxt[1] else nxt[2] - 1
+    prev = None
+    for t in toks:
+        if t[2] is None:
+            t[2] = (prev[2] if t[1] >= prev[1] else prev[2] + 1) if prev else year_def
+        prev = t
+    out = []
+    for d, mth, y, pos in toks:
+        try:
+            out.append((_dt.date(y, mth, d), pos))
+        except ValueError:
+            return None
+    return out
+
+def _campo(txt, fs, etiqueta, desde=0):
+    i = txt.find(etiqueta, desde)
+    if i < 0:
+        return None, -1
+    ds = [f for f, pos in fs if pos > i][:2]
+    return (ds if len(ds) == 2 else None), i
+
+def _cajas(cr_html, year_def):
+    grupos = []
+    for box in re.findall(r'<div class="crc[^"]*">(.*?)</div>', cr_html, flags=re.S):
+        tit = cl((re.search(r'<h2>(.*?)</h2>', box, re.S) or [None, ''])[1])
+        txt = cl(re.sub(r'</p>', ' | ', box))
+        txt = re.sub(r'\b(\d{1,2}) al (\d{1,2})/(\d{1,2})', r'\1/\3 al \2/\3', txt)   # «07 al 16/11» → «07/11 al 16/11»
+        if 'Inscripción' not in txt and 'Pago' not in txt:   # cajas informativas (p. ej. «Cobertura»)
+            continue
+        fs = _fechas(txt, year_def)
+        if not fs:
+            return None
+        ins, i1 = _campo(txt, fs, 'Inscripción')
+        val, i2 = _campo(txt, fs, 'Validación', max(i1, 0))
+        of, i3 = _campo(txt, fs, 'Ofertas')
+        pago, i4 = _campo(txt, fs, 'Pago del saldo')
+        val2, _ = _campo(txt, fs, 'Validación', max(i4, 0) + 5)
+        if not ins and pago and grupos:          # caja aparte solo con el pago del saldo: va con el grupo anterior
+            grupos[-1]['pago'] = pago; grupos[-1]['val2'] = val2 or _campo(txt, fs, 'Validación del saldo')[0]
+            continue
+        if not (ins and val and of):
+            return None
+        hs = re.findall(r'\(([^)]*\d[^)]*)\)', txt[i3:i4 if i4 > i3 else None])
+        if pago is None and i4 < 0:
+            pago = None
+        grupos.append(dict(tit=tit.replace('Remates ', ''), ins=ins, val=val, of=of, hs=hs, pago=pago, val2=val2))
+    return grupos if grupos and all(g['pago'] for g in grupos) else None
+
+def _f(d):
+    return f'{d.day:02d}/{d.month:02d}'
+
+def _ics(of, hs):
+    def hora(h, d, defecto):
+        m = re.search(r'(\d{1,2}):(\d{2})\s*(a\.\s*m\.|p\.\s*m\.|m\.)?', h or '')
+        hh, mm = (int(m.group(1)), int(m.group(2))) if m else defecto
+        if m and m.group(3) and m.group(3).startswith('p') and hh < 12:
+            hh += 12
+        return _dt.datetime(d.year, d.month, d.day, hh, mm) + _dt.timedelta(hours=5)   # Lima = UTC-5
+    a = hora(hs[0] if hs else '', of[0], (12, 0)); b = hora(hs[1] if len(hs) > 1 else '', of[1], (11, 59))
+    z = lambda t: t.strftime('%Y%m%dT%H%M%SZ')
+    ics = ('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ventura Legal//Radar financiero//ES\r\nBEGIN:VEVENT\r\n'
+           f'UID:ofertas-{z(a)}@venturalegal.pe\r\nDTSTAMP:{z(a)}\r\nDTSTART:{z(a)}\r\nDTEND:{z(b)}\r\n'
+           'SUMMARY:Ofertas del remate judicial (REMAJU)\r\nDESCRIPTION:Ventana de 24 horas para ofertar. Fichas: https://venturalegal.pe/remates/\r\n'
+           'BEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Ofertas del remate\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n')
+    return 'data:text/calendar;charset=utf-8,' + _q(ics)
+
+def _feriado(of):
+    d, fin = of
+    while d <= fin:
+        if (d.month, d.day) == (12, 25): return 'Navidad'
+        if (d.month, d.day) == (1, 1): return 'Año Nuevo'
+        d += _dt.timedelta(days=1)
+    return ''
+
+def cronograma_html(cr_html, year_def):
+    gs = _cajas(cr_html, year_def)
+    if not gs:
+        return ''
+    uni = {}
+    for g in gs:
+        uni.setdefault((g['val'][0], g['val'][1], g['of'][0], g['of'][1], g['pago'][0], g['pago'][1]), []).append(g)
+    out = []
+    for grp in uni.values():
+        g0 = grp[0]
+        ini = min(g['ins'][0] for g in grp); fin = max(g['ins'][1] for g in grp)
+        etapas = [('Inscripción', ini, fin), ('Validación', *g0['val']), ('Ofertas', *g0['of']), ('Pago del saldo', *g0['pago'])]
+        if g0['val2']:
+            etapas.append(('Validación del pago', *g0['val2']))
+        pesos = [1.4 if n == 'Inscripción' else 1 for n, _, _ in etapas]
+        if len(grp) > 1 or True:
+            ins_txt = ''.join(f'<span>{html.escape(g["tit"])}: {_f(g["ins"][0])} al {_f(g["ins"][1])}</span>' for g in grp)
+        hs = g0['hs']
+        nota = {
+            'Inscripción': f'<div class="m">{ins_txt}</div><div class="cj">Caja: oblaje (10 % de la tasación) y arancel</div>',
+            'Validación': '<div class="m">El juzgado revisa a los postores</div>',
+            'Ofertas': f'<div class="m">{html.escape(hs[0]) if hs else ""}{" a " + _f(g0["of"][1]) + " " + html.escape(hs[1]) if len(hs) > 1 else ""}</div><div class="cj">Solo 24 horas</div>',
+            'Pago del saldo': '<div class="cj">Caja: precio ofrecido menos el oblaje, en 3 días hábiles</div>',
+            'Validación del pago': '<div class="m">Luego, la adjudicación</div>',
+        }
+        fer = _feriado(g0['of'])
+        titulo = 'Remates ' + ' · '.join(g['tit'] for g in grp) if len(uni) > 1 else ''
+        out.append(
+            f'<div class="tl" data-c="' + ','.join(sorted({g['ins'][1].isoformat() for g in grp})) + '" data-e="' + '|'.join(f'{a.isoformat()},{b.isoformat()}' for _, a, b in etapas) + '">'
+            + (f'<div class="tt">{html.escape(titulo)}</div>' if titulo else '')
+            + '<div class="cd" aria-live="polite"></div>'
+            + '<div class="br">' + ''.join(f'<i style="flex:{p}"></i>' for p in pesos) + '</div>'
+            + '<div class="st">' + ''.join(f'<div style="flex:{p}"><div class="n">{k + 1}. {n}</div><div class="d">{_f(a)}' + (f' al {_f(b)}' if b != a else '') + f'</div>{nota.get(n, "")}</div>' for k, ((n, a, b), p) in enumerate(zip(etapas, pesos))) + '</div>'
+            + '<div class="ft">' + (f'<span class="tg">Las ofertas caen en {fer}</span>' if fer else '')
+            + f'<a class="ic" download="ofertas-remate-{g0["of"][0].isoformat()}.ics" href="{_ics(g0["of"], hs)}">Agregar las ofertas a mi calendario</a>'
+            + '<span class="dv">Si no ganas, el oblaje se devuelve en 48 horas (Ley 30229, art. 14).</span></div></div>')
+    return '<!--rdtl-->' + ''.join(out) + CRONO_JS + '<!--/rdtl-->'
+
+CRONO_CSS = ('.rdcr .cr{display:none}.rdcr .tl{border:1px solid #DFE3EA;border-top:3px solid #2A4A9C;background:#fff;padding:16px 18px;margin:0 0 12px}'
+  '.rdcr .tt{font:600 13px Inter,system-ui,sans-serif;color:#20397A;margin:0 0 6px}'
+  '.rdcr .cd{font:500 clamp(19px,2.4vw,24px)/1.2 Newsreader,Georgia,serif;color:#0E1216;margin:0 0 12px;min-height:1em}.rdcr .cd b{color:#2A4A9C;font-weight:600}'
+  '.rdcr .br{display:flex;gap:3px;margin:0 0 8px}.rdcr .br i{display:block;height:8px;background:#DFE3EA}.rdcr .br i.ok{background:#8FA4D8}.rdcr .br i.ya{background:#2A4A9C}'
+  '.rdcr .st{display:flex;gap:3px}.rdcr .st>div{min-width:0;padding-right:8px}.rdcr .st .n{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#5A6470}'
+  '.rdcr .st .d{font:500 18px Newsreader,Georgia,serif;color:#0E1216;margin:2px 0}.rdcr .st .m{font-size:12.5px;color:#5A6470;line-height:1.4}.rdcr .st .m span{display:block}'
+  '.rdcr .st .cj{font-size:12.5px;color:#0E1216;font-weight:600;line-height:1.4;margin-top:3px}.rdcr .st>div.ya .n{color:#2A4A9C}'
+  '.rdcr .ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px;padding-top:12px;border-top:1px solid #DFE3EA}'
+  '.rdcr .tg{font:600 12px Inter,system-ui,sans-serif;padding:4px 10px;background:#FFF4E0;color:#8A4B00}'
+  '.rdcr .ic{font:600 13px Inter,system-ui,sans-serif;color:#fff;background:#0E1216;padding:8px 14px;text-decoration:none}.rdcr .ic:hover{background:#2A4A9C}'
+  '.rdcr .dv{font-size:12.5px;color:#5A6470}'
+  '@media(max-width:760px){.rdcr .br{display:none}.rdcr .st{flex-direction:column;gap:0}.rdcr .st>div{flex:none!important;display:grid;grid-template-columns:118px 1fr;column-gap:10px;padding:8px 0 8px 12px;border-left:3px solid #DFE3EA}'
+  '.rdcr .st>div.ok{border-left-color:#8FA4D8}.rdcr .st>div.ya{border-left-color:#2A4A9C;background:#F2F5FB}.rdcr .st .n{grid-column:1/-1}.rdcr .st .d{grid-column:1}.rdcr .st .m,.rdcr .st .cj{grid-column:2}.rdcr .st .d{font-size:16px}}'
+  '@media print{.rdcr .ic{display:none}}')
+
+CRONO_JS = ('<script>(function(){var M=["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];'
+  'function hoy(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Lima"}));return new Date(d.getFullYear(),d.getMonth(),d.getDate());}'
+  'function p(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2]);}function f(d){return d.getDate()+" de "+M[d.getMonth()];}'
+  'var t=hoy();[].forEach.call(document.querySelectorAll(".rdcr .tl"),function(tl){if(tl.dataset.ok)return;tl.dataset.ok=1;'
+  'var e=tl.dataset.e.split("|").map(function(x){var y=x.split(",");return[p(y[0]),p(y[1])]}),bs=tl.querySelectorAll(".br i"),ss=tl.querySelectorAll(".st>div"),k=-1;'
+  'e.forEach(function(r,i){var c=t>r[1]?"ok":(t>=r[0]?"ya":"");if(c==="ya")k=i;if(c){bs[i]&&bs[i].classList.add(c);ss[i].classList.add(c);}});'
+  'var d=function(a){return Math.round((a-t)/864e5)},x;'
+  'if(t<e[0][0])x="La inscripción abre el <b>"+f(e[0][0])+"</b>";'
+  'else if(t<=e[0][1]){var c=(tl.dataset.c||"").split(",").map(p).filter(function(z){return z>=t})[0]||e[0][1],n=d(c);x=n?"Quedan <b>"+n+" "+(n>1?"días":"día")+"</b> para inscribirte":"<b>Hoy</b> es el último día para inscribirte";}'
+  'else if(t<e[2][0])x="Inscripción cerrada · las ofertas son el <b>"+f(e[2][0])+"</b>";'
+  'else if(t<=e[2][1])x="<b>Ofertas en curso</b> hasta el "+f(e[2][1]);'
+  'else if(t<=e[3][1])x="Remate concluido · el ganador paga el saldo hasta el <b>"+f(e[3][1])+"</b>";'
+  'else x="Remate concluido";tl.querySelector(".cd").innerHTML=x;});})();</script>')
+
+def tema(s, panel_html, year_ed=2026):
     # deshacer la versión anterior (idempotente)
+    s = re.sub(r'<!--rdtl-->.*?<!--/rdtl-->', '', s, flags=re.S)
     for t in (H_INI, H_FIN, CR_INI, CR_FIN):
         s = s.replace(t, '')
     s = re.sub(r'<!--rdcss-->.*?<!--/rdcss-->\n?', '', s, flags=re.S)
@@ -370,8 +529,8 @@ def tema(s, panel_html):
     # cronograma compacto con su rótulo
     m = re.search(r'<div class="cr">.*?</div></div>(?=\s*<)', s, flags=re.S)
     if m and CR_INI not in s:
-        s = s[:m.start()] + CR_INI + m.group(0) + CR_FIN + s[m.end():]
-    s = s.replace('</head>', '<!--rdcss-->' + TEMA_CSS + '<!--/rdcss-->\n</head>', 1)
+        s = s[:m.start()] + CR_INI + cronograma_html(m.group(0), year_ed) + m.group(0) + CR_FIN + s[m.end():]
+    s = s.replace('</head>', '<!--rdcss-->' + TEMA_CSS + '<style>' + CRONO_CSS + '</style><!--/rdcss-->\n</head>', 1)
     return s
 
 def procesa(p, year_ed, fecha_txt):
@@ -393,7 +552,7 @@ def procesa(p, year_ed, fecha_txt):
     s = re.sub(r'<title>[^<]*</title>', '<title>Radar financiero de remates · Ventura Legal</title>', s, count=1)
     # panel del día dentro de la cabecera oscura (diseño del 17/12/2026); si la página no tiene cabecera, antes de Robotín
     if re.search(r'<div class="lab">.*?<div class="cta">', s, flags=re.S):
-        s = tema(s, panel(ds, fecha_txt))
+        s = tema(s, panel(ds, fecha_txt), year_ed)
     elif '<!--rb-hero-->' in s:
         s = s.replace('<!--rb-hero-->', panel(ds, fecha_txt) + '<!--rb-hero-->', 1)
     else:
