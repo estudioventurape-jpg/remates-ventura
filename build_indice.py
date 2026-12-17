@@ -55,7 +55,7 @@ def fab_html():
     # Sin botón flotante de WhatsApp (decisión de Víctor, 19/11/2026): la invitación flotante es «Conversa con Robotín».
     # Si existe GRUPO_URL se muestra solo el enlace al grupo.
     g = f'<div class="fab"><a class="g1" href="{GRUPO_URL}" target="_blank" rel="noopener">Únete al grupo de remates</a></div>' if GRUPO_URL else ''
-    return f'<!--fab-->{FAB_CSS if GRUPO_URL else ""}{g}<script src="/remates/robotin/robotin.js?v=9" defer></script><!--/fab-->'
+    return f'<!--fab-->{FAB_CSS if GRUPO_URL else ""}{g}<script src="/remates/robotin/robotin.js?v=10" defer></script><!--/fab-->'
 paginas = ['index.html', os.path.join('buscar', 'index.html'), os.path.join('alertas', 'index.html'), os.path.join('sunat', 'index.html'), os.path.join('indecopi', 'index.html')] + [os.path.join(e['fecha'], 'index.html') for e in ediciones]
 for p in paginas:
     if not os.path.isfile(p): continue
@@ -69,12 +69,7 @@ print('botones flotantes en', len(paginas), 'páginas')
 
 # botón «Crear una alerta» junto a «Ediciones anteriores y buscador»
 BTN_AL = '<a class="btn al" href="/remates/alertas/">Crear una alerta</a>'
-for p in ['index.html', os.path.join('buscar', 'index.html')] + [os.path.join(e['fecha'], 'index.html') for e in ediciones]:
-    s = open(p, encoding='utf-8').read()
-    if '/remates/alertas/' in s: continue
-    s2 = re.sub(r'(<div class="cta">.*?)(</div>)', lambda m: m.group(1) + BTN_AL + m.group(2), s, count=1, flags=re.S)
-    if s2 != s: open(p, 'w', encoding='utf-8').write(s2)
-print('botón de alertas listo')
+# Desde el 17/12/2026 (decisión de Víctor) ya NO se agrega el botón «Crear una alerta»; el paso de marca lo quita de todas las páginas.
 
 # Portada con Robotín en lugar del «Resumen» (decisión de Víctor, 19/11/2026): se quita la tabla resumen para que se vea
 # directo el detalle y Robotín sea el protagonista. Funciona aunque la plantilla diaria siga generando el Resumen.
@@ -172,7 +167,7 @@ for p in paginas:
     s2 = re.sub(r'<header class="top">.*?</header>', lambda m: HEADER_VL, s2, count=1, flags=re.S)
     s2 = s2.replace('</head>', MARCA_CSS + '\n</head>', 1)
     s2 = re.sub(r'<a class="btn[^"]*" href="/remates/buscar/">Ediciones anteriores y buscador</a>', '', s2)
-    s2 = re.sub(r'<a class="btn[^"]*" href="/remates/alertas/">Crear una alerta(?:<em>gratis</em>)?</a>', lambda m: AL_BTN, s2)
+    s2 = re.sub(r'<a class="btn[^"]*" href="/remates/alertas/">Crear una alerta(?:<em>gratis</em>)?</a>', '', s2)  # sin botón de alertas (17/12/2026)
     s2 = s2.replace('<div class="nm">Víctor Ventura</div><div>Director – Ventura Legal</div>', '<div class="nm">Ventura Legal</div>')
     s2 = s2.replace('· Estudio Ventura</title>', '· Ventura Legal</title>').replace('Estudio Ventura <i>abogados</i>', 'Ventura Legal').replace('Estudio Ventura Abogados', 'Ventura Legal').replace('Estudio Ventura', 'Ventura Legal')
     if s2 != s: open(p, 'w', encoding='utf-8').write(s2)

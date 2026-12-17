@@ -34,7 +34,7 @@ def pagina(titulo, desc, cuerpo, script=''):
 {FOOTER}
 {script}
 </body></html>'''
-CTA = '<div class="cta"><a class="btn p" href="/remates/">Remates del Poder Judicial</a><a class="btn al" href="/remates/alertas/">Crear una alerta</a></div>'
+CTA = '<div class="cta"><a class="btn p" href="/remates/">Remates del Poder Judicial</a></div>'
 WA = 'https://wa.me/51927995630?text='
 from urllib.parse import quote
 
@@ -88,7 +88,7 @@ if prox:
 <a class="wa" target="_blank" rel="noopener" href="{WA + quote(msg)}">Consultar por este inmueble</a></article>''')
             h.append('</div>')
         h.append('</div>')
-h.append('<div class="vac' + (' hide' if prox else '') + '" id="vac"><b>No hay un remate de INDECOPI comunicado en este momento.</b> ' + (f'El último fue el {fl(hist[0]["fecha_remate"])} (catálogo comunicado el {fc(hist[0]["fecha_comunicacion"])}).' if hist else '') + ' Cuando publiquen un nuevo catálogo lo verás aquí, con el PDF para descargar. Si quieres que te avisemos, <a href="/remates/alertas/">crea una alerta</a>.</div>')
+h.append('<div class="vac' + (' hide' if prox else '') + '" id="vac"><b>No hay un remate de INDECOPI comunicado en este momento.</b> ' + (f'El último fue el {fl(hist[0]["fecha_remate"])} (catálogo comunicado el {fc(hist[0]["fecha_comunicacion"])}).' if hist else '') + ' Cuando publiquen un nuevo catálogo lo verás aquí, con el PDF para descargar.</div>')
 if hist:
     h.append('<h2 class="s"><span>·</span>Catálogos anteriores</h2><div class="tw"><table class="h"><tr><th>Remate</th><th>Comunicado</th><th>Catálogo</th><th class="k">Documento</th></tr>')
     for x in hist:

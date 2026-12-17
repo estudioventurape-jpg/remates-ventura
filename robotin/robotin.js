@@ -77,16 +77,16 @@
   function clon(o) { return JSON.parse(JSON.stringify(o)); }
   var PL = { casa: 'casas', departamento: 'departamentos', terreno: 'terrenos', local: 'locales comerciales', estacionamiento: 'estacionamientos', otro: 'otros inmuebles' };
 
-  /* ================= servicios (precios definidos por Víctor, 19/11/2026) ================= */
+  /* ================= servicios (sin precios públicos: decisión de Víctor, 17/12/2026; se cotizan por WhatsApp) ================= */
   var SERV = [
-    { id: 'consulta', n: 'Consulta personalizada', p: 'S/ 119.90', d: 'Conversación con Víctor Ventura sobre el remate. Incluye el informe del expediente judicial y el de la partida electrónica.', inc: 'Incluye informe del expediente y de la partida' },
-    { id: 'partida', n: 'Revisión e informe de la partida electrónica', p: 'S/ 79.90', d: 'Informe escrito de la partida registral del predio: titularidad, cargas y gravámenes inscritos.' },
-    { id: 'expediente', n: 'Información detallada del expediente judicial', p: 'S/ 59.90', d: 'Estado y datos relevantes del expediente del que proviene el remate.' }
+    { id: 'consulta', n: 'Consulta personalizada', d: 'Conversación con Víctor Ventura sobre el remate. Incluye el informe del expediente judicial y el de la partida electrónica.', inc: 'Incluye informe del expediente y de la partida' },
+    { id: 'partida', n: 'Revisión e informe de la partida electrónica', d: 'Informe escrito de la partida registral del predio: titularidad, cargas y gravámenes inscritos.' },
+    { id: 'expediente', n: 'Información detallada del expediente judicial', d: 'Estado y datos relevantes del expediente del que proviene el remate.' }
   ];
   // x = { n: N.° de remate, exp: expediente judicial, par: partida electrónica, desc: ubicación e inmueble }
   function servWa(sv, x) {
     x = x || {};
-    var t = 'Hola Víctor, quiero el servicio «' + sv.n + '» (' + sv.p + ').';
+    var t = 'Hola Víctor, quiero el servicio «' + sv.n + '».';
     if (!x.n) return wa(t + '\nRemate N.°: ');
     t += '\nRemate N.°: ' + x.n + (x.desc ? ' (' + x.desc + ')' : '');
     if (sv.id !== 'partida') t += '\nExpediente judicial: ' + (x.exp || 'no figura en la ficha');
@@ -94,10 +94,10 @@
     return wa(t);
   }
   function servHtml(x) {
-    return SERV.map(function (sv) { return '<a class="rv-sv" target="_blank" rel="noopener" href="' + servWa(sv, x) + '"><span><b>' + esc(sv.n) + '</b>' + (sv.inc ? '<i>' + esc(sv.inc) + '</i>' : '') + '<small>' + esc(sv.d) + '</small></span><em>' + sv.p + '</em></a>'; }).join('');
+    return SERV.map(function (sv) { return '<a class="rv-sv" target="_blank" rel="noopener" href="' + servWa(sv, x) + '"><span><b>' + esc(sv.n) + '</b>' + (sv.inc ? '<i>' + esc(sv.inc) + '</i>' : '') + '<small>' + esc(sv.d) + '</small></span><em>Consultar</em></a>'; }).join('');
   }
   function datosRemate(r) { return { n: r[0], exp: r[11], par: r[10], desc: r[1] + ', ' + r[2] }; }
-  var SERV_NOTA = 'Precio por cada remate. Se coordina y se paga directamente con Víctor Ventura por WhatsApp. Son servicios de información y orientación: no garantizan el resultado del remate.';
+  var SERV_NOTA = 'Se coordina directamente con Víctor Ventura por WhatsApp. Son servicios de información y orientación: no garantizan el resultado del remate.';
   var SERV_CSS = '.rv-sv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:6px;border:1px solid #25a244;border-left:4px solid #25a244;background:#fff;color:#0E1216;text-decoration:none;font:14px/1.3 Inter,system-ui,sans-serif}.rv-sv:hover{background:#F0FAF3}.rv-sv b{display:block;font-weight:600;font-size:13.5px}.rv-sv small{display:block;color:#5A6470;font-size:12px;margin-top:2px}.rv-sv em{font-style:normal;font-weight:600;color:#1b7a34;white-space:nowrap;font-size:14.5px}.rv-sv i{display:block;font-style:normal;font-size:12px;color:#1b7a34;font-weight:600;margin-top:2px}.rv-box{margin-top:auto;padding-top:10px}.rv-dd>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#25a244;color:#fff;font-weight:600;font-size:14px;padding:12px 14px}.rv-dd>summary::-webkit-details-marker{display:none}.rv-dd>summary:after{content:"";width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-4px;transition:transform .2s;flex:none}.rv-dd[open]>summary:after{transform:rotate(-135deg);margin-top:4px}.rv-dd>summary:hover{background:#1f8f3b}.rv-dd small.rv-h{display:block;font-size:11.5px;font-weight:500;opacity:.92}.rv-box .rv-g{display:block;text-align:center;margin-top:8px;font-size:13px;color:#20397A;font-weight:600}.rv-box .rv-sv small{display:none}.rv-sec{margin-top:36px}.rv-sec h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:26px;border-top:2px solid #0E1216;padding-top:10px;margin:0 0 6px}.rv-sec .rv-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.rv-sec .rv-sv{margin:0;flex-direction:column;align-items:flex-start;padding:14px 16px}.rv-sec .rv-sv em{font-size:20px;font-family:Newsreader,Georgia,serif}.rv-sec p.rv-n{font-size:12.5px;color:#5A6470;margin:10px 0 0}.rb-r .rv-sv{border-radius:8px}@media print{.rv-box,.rv-sec{display:none}}';
   // Servicios en cada ficha de remate y sección general en la página
   function pagina() {
@@ -455,7 +455,6 @@
   function chipsBase(c) {
     if (!F.sc) c.push(['Solo sin cargas', 'solo sin cargas']);
     if (F.ord !== 'asc') c.push(['Más barato', 'lo mas barato']);
-    if (!c.some(function (x) { return x[1] === 'abrir alertas'; })) c.push(['Crear alerta con esto', 'abrir alertas']);
     c.push(['Nueva búsqueda', 'empezar de nuevo']);
     return c;
   }
@@ -498,7 +497,7 @@
   function resolver(f, nota) {
     var list = buscar(f), pl = f.lug && f.lug[0], lugar = f.lug ? nombreLugar(f) : '', n;
     shown = 0;
-    if (f.src === 'indecopi' && !D.inde.length) { var hi = D.indeInfo && D.indeInfo.historial && D.indeInfo.historial[0]; LG = null; last = null; return ['<b>INDECOPI no tiene un remate comunicado en este momento.</b> Publica su catálogo pocos días antes de cada remate' + (hi ? '; el último fue el ' + fdate(hi.fecha_remate) + ' (comunicado el ' + fdate(hi.fecha_comunicacion) + ')' : '') + '. Reviso su página de lunes a viernes: cuando salga uno lo verás en <a href="' + BASE + 'indecopi/">la sección de INDECOPI</a> y aquí mismo. Mientras tanto puedo buscarte en el Poder Judicial y en SUNAT.', [['Buscar en todas las entidades', 'propiedades de todas las entidades'], ['Remates de SUNAT', 'remates de sunat'], ['Crear alerta', 'abrir alertas']]]; }
+    if (f.src === 'indecopi' && !D.inde.length) { var hi = D.indeInfo && D.indeInfo.historial && D.indeInfo.historial[0]; LG = null; last = null; return ['<b>INDECOPI no tiene un remate comunicado en este momento.</b> Publica su catálogo pocos días antes de cada remate' + (hi ? '; el último fue el ' + fdate(hi.fecha_remate) + ' (comunicado el ' + fdate(hi.fecha_comunicacion) + ')' : '') + '. Reviso su página de lunes a viernes: cuando salga uno lo verás en <a href="' + BASE + 'indecopi/">la sección de INDECOPI</a> y aquí mismo. Mientras tanto puedo buscarte en el Poder Judicial y en SUNAT.', [['Buscar en todas las entidades', 'propiedades de todas las entidades'], ['Remates de SUNAT', 'remates de sunat']]]; }
     if (list.length) {
       var r = mostrarGrupos(list), ex = '';
       if (pl && pl.k === 'dist') { var hom = D.remates.filter(function (x) { var g = G[x[0]]; return !g.metro && g.parts.indexOf(pl.key) >= 0; }); if (hom.length) ex = ' <small>(Hay otro lugar llamado ' + esc(pl.n) + ' fuera de Lima con ' + hom.length + ' remate' + (hom.length > 1 ? 's' : '') + '; si te referías a ese, dime la región.)</small>'; }
@@ -509,7 +508,6 @@
     var todoLugar = pl ? buscar({ lug: f.lug, src: f.src }).length : 0;
     var extra = [];
     if (pl && todoLugar) extra.push(['Ver todo en ' + pl.n + ' (' + todoLugar + ')', 'todo lugar']);
-    if (pl) extra.push(['Avísame si sale algo en ' + pl.n, 'abrir alertas']);
     var noHay = pl ? 'En estos días no hay remates publicados de <b>' + esc(que(f)) + '</b>' + (f.src ? ' de ' + nomFuente(f.src) : '') + ' en <b>' + esc(lugar) + '</b>' + (precioTxt(f) ? ' ' + esc(precioTxt(f)) : '') + '.' : 'No encontré remates de <b>' + esc(resumenFiltro(f)) + '</b> entre los publicados.';
     // 1) mismo pedido, lugares cercanos
     for (i = 0; i < levels.length; i++) {
@@ -537,7 +535,7 @@
     // 3) nada parecido
     var rec = buscar({ ord: 'rec', src: 'pj' }).slice(0, 3); last = rec; LG = null; n = '';
     rec.forEach(function (x) { n += item(x); }); shown = rec.length;
-    return [noHay + ' Tampoco encontré algo parecido cerca. Puedes <b>crear una alerta</b> y Víctor te avisa cuando salga uno. Mientras tanto, estos son los más recientes:' + n + PIE, [['Crear alerta con esto', 'abrir alertas'], ['¿Dónde hay remates?', 'donde hay remates'], ['Nueva búsqueda', 'empezar de nuevo']]];
+    return [noHay + ' Tampoco encontré algo parecido cerca. Estos son los más recientes:' + n + PIE, [['¿Dónde hay remates?', 'donde hay remates'], ['Nueva búsqueda', 'empezar de nuevo']]];
   }
   function responderBusqueda(f, nota) {
     if ((f.ord === 'asc' || f.ord === 'desc') && !f.mon) {
