@@ -211,24 +211,70 @@ CTA = ('<!--radar-cta-->' + CTA_CSS + '<section class="rdc"><h2>¿Qué decisión
        f'<div><h3>Si vas a ofertar en un remate</h3><p>Antes de depositar el oblaje revisamos expediente, partida, cargas y ocupación con Remate Seguro.</p><a href="{q("Hola Víctor, quiero revisar un remate antes de ofertar (Remate Seguro)")}">Escríbeme</a></div>'
        '</div><p class="av">Indicadores calculados con los datos publicados en REMAJU. Información referencial: no constituye recomendación de inversión. Verifica siempre la partida, la posesión y las bases del remate.</p></section><!--/radar-cta-->')
 
+# ---------- DISEÑO «Radar financiero» (17/12/2026): cabecera oscura con título, botones y panel; cronograma compacto;
+# Robotín en banda clara; fichas con los indicadores arriba. Solo reordena y da estilo: no quita información.
+TEMA_CSS = ('<style>'
+  'main.w{padding-bottom:10px}'
+  '.rdh{background:#0E1216;color:#F4F5F7;box-shadow:0 0 0 100vmax #0E1216;clip-path:inset(0 -100vmax);padding:30px 0 26px;margin-bottom:22px}'
+  '.rdh .lab{color:#8FA4D8;margin-top:0}.rdh h1{color:#fff;margin:6px 0 4px}.rdh .sub{color:#AEB6C4}'
+  '.rdh .cta{margin:18px 0 0}.rdh .btn{border-color:#3A4452;color:#fff;background:transparent}.rdh .btn.p{background:#fff;color:#0E1216;border-color:#fff}.rdh .btn.g{background:#25a244;border-color:#25a244;color:#fff}'
+  '.rdh .rdp{background:transparent;padding:0;margin:26px 0 0;border-radius:0}.rdh .rdp h2{font-size:clamp(20px,2.6vw,24px)}'
+  '.rdh .rdp .g{background:#26303C;border-color:#26303C}.rdh .rdp .g div{background:#121820}'
+  '.rdcr{margin:0 0 6px}.rdcr .k{font:600 11px Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#2A4A9C;margin:0 0 8px}'
+  '.rdcr .cr{margin-top:0}.rdcr .crc{background:#fff;border:1px solid #DFE3EA;border-left:3px solid #2A4A9C}'
+  'main section.rbh{background:#F2F5FB;color:#0E1216;border:1px solid #DFE3EA;border-radius:0;padding:16px 22px;margin:26px 0 8px;gap:18px}'
+  'main section.rbh:before{display:none}main section.rbh img{width:110px;height:110px}main section.rbh .k{color:#2A4A9C}'
+  'main section.rbh h2{color:#0E1216;font-size:clamp(22px,3vw,28px)}main section.rbh p{color:#444C55;font-size:14.5px}'
+  'main section.rbh .ej button{background:#fff;border-color:#C9D3EC;color:#20397A}main section.rbh .ej button:hover{background:#E5EAF6}'
+  '.grid{gap:16px}.card{border:1px solid #DFE3EA;border-top:3px solid #0E1216;background:#fff;box-shadow:0 1px 2px rgba(14,18,22,.05)}'
+  '.card .rx{margin:10px 0 8px}.card dl{margin-top:8px}.card .base b{font-size:22px}'
+  'h2.s span{color:#2A4A9C}'
+  '@media(max-width:520px){.rdh .rdp .g{grid-template-columns:1fr 1fr}.rdh .rdp .g div{padding:10px 10px}.rdh .rdp b{font-size:19px}.rdh .rdp small{font-size:9.5px;letter-spacing:.4px}.rdh .rdp i{font-size:11.5px}.rdh .cta .btn{display:block;text-align:center;margin:0 0 8px}}'
+  '@media(max-width:640px){.rdh{padding:22px 0 20px}main section.rbh{padding:14px 16px}main section.rbh img{width:96px;height:96px}}'
+  '@media print{.rdh{background:#fff;color:#000;box-shadow:none;clip-path:none}.rdh h1,.rdh .sub,.rdh .lab{color:#000}}'
+  '</style>')
+H_INI = '<!--rdh--><section class="rdh" aria-label="Radar financiero de remates">'
+H_FIN = '</section><!--/rdh-->'
+CR_INI = '<!--rdcr--><section class="rdcr"><div class="k">Cronograma del remate</div>'
+CR_FIN = '</section><!--/rdcr-->'
+
+def tema(s, panel_html):
+    # deshacer la versión anterior (idempotente)
+    for t in (H_INI, H_FIN, CR_INI, CR_FIN):
+        s = s.replace(t, '')
+    s = re.sub(r'<!--rdcss-->.*?<!--/rdcss-->\n?', '', s, flags=re.S)
+    # cabecera oscura: etiqueta, título, subtítulo, botones y panel del día
+    m = re.search(r'<div class="lab">.*?<div class="cta">.*?</div>', s, flags=re.S)
+    if m:
+        s = s[:m.start()] + H_INI + m.group(0) + panel_html + H_FIN + s[m.end():]
+    # cronograma compacto con su rótulo
+    m = re.search(r'<div class="cr">.*?</div></div>(?=\s*<)', s, flags=re.S)
+    if m and CR_INI not in s:
+        s = s[:m.start()] + CR_INI + m.group(0) + CR_FIN + s[m.end():]
+    s = s.replace('</head>', '<!--rdcss-->' + TEMA_CSS + '<!--/rdcss-->\n</head>', 1)
+    return s
+
 def procesa(p, year_ed, fecha_txt):
     s = open(p, encoding='utf-8').read(); s0 = s
     s = re.sub(r'<!--rx-->.*?<!--/rx-->', '', s, flags=re.S)
     s = re.sub(r'<!--radar-panel-->.*?<!--/radar-panel-->', '', s, flags=re.S)
     s = re.sub(r'<!--radar-cta-->.*?<!--/radar-cta-->', '', s, flags=re.S)
-    s = re.sub(r'<!--rxcss-->.*?<!--/rxcss-->', '', s, flags=re.S)
+    s = re.sub(r'<!--rxcss-->.*?<!--/rxcss-->\n?', '', s, flags=re.S)
     ds = []
     def rep(m):
         art = m.group(0); d = analiza(art, year_ed); ds.append(d)
-        return art.replace('</dl>', '</dl>' + ficha(d), 1) if '</dl>' in art else art.replace('<p class="cx">', ficha(d) + '<p class="cx">', 1)
+        # indicadores arriba, justo después del precio (diseño del 17/12/2026)
+        return art.replace('<dl>', ficha(d) + '<dl>', 1) if '<dl>' in art else art.replace('<p class="cx">', ficha(d) + '<p class="cx">', 1)
     s = re.sub(r'<article class="card" id="r\w+".*?</article>', rep, s, flags=re.S)
     if not ds:
         return 0
     s = s.replace('</head>', '<!--rxcss-->' + RX_CSS + '<!--/rxcss-->\n</head>', 1)
     s = s.replace('<h1>Remates del día</h1>', '<h1>Radar financiero de remates</h1>', 1)
     s = re.sub(r'<title>[^<]*</title>', '<title>Radar financiero de remates · Ventura Legal</title>', s, count=1)
-    # panel: antes de la portada de Robotín (o después de las fechas)
-    if '<!--rb-hero-->' in s:
+    # panel del día dentro de la cabecera oscura (diseño del 17/12/2026); si la página no tiene cabecera, antes de Robotín
+    if re.search(r'<div class="lab">.*?<div class="cta">', s, flags=re.S):
+        s = tema(s, panel(ds, fecha_txt))
+    elif '<!--rb-hero-->' in s:
         s = s.replace('<!--rb-hero-->', panel(ds, fecha_txt) + '<!--rb-hero-->', 1)
     else:
         s = s.replace('<h2 class="s">', panel(ds, fecha_txt) + '<h2 class="s">', 1)
