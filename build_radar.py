@@ -211,6 +211,126 @@ CTA = ('<!--radar-cta-->' + CTA_CSS + '<section class="rdc"><h2>¿Qué decisión
        f'<div><h3>Si vas a ofertar en un remate</h3><p>Antes de depositar el oblaje revisamos expediente, partida, cargas y ocupación con Remate Seguro.</p><a href="{q("Hola Víctor, quiero revisar un remate antes de ofertar (Remate Seguro)")}">Escríbeme</a></div>'
        '</div><p class="av">Indicadores calculados con los datos publicados en REMAJU. Información referencial: no constituye recomendación de inversión. Verifica siempre la partida, la posesión y las bases del remate.</p></section><!--/radar-cta-->')
 
+# ---------- PANEL GRÁFICO del Radar financiero (aprobado por Víctor el 17/12/2026): reemplaza la grilla de 8 cifras por
+# 4 cifras clave + 4 gráficos (cobertura de la garantía, años de proceso, origen de la deuda y acreedores). Cada número enlaza a su ficha.
+
+PG_CSS = ('<style>'
+ '.pg{margin:26px 0 0;color:#F4F5F7;font-family:Inter,system-ui,sans-serif}'
+ '.pg .k{font:600 11px Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8FA4D8}'
+ '.pg h2{font:500 clamp(20px,2.6vw,24px)/1.15 Newsreader,Georgia,serif;margin:4px 0 14px;color:#fff;border:0;padding:0}'
+ '.pg .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 34px;margin-bottom:18px}'
+ '.pg .hero b{font:500 64px/0.9 Newsreader,Georgia,serif;color:#fff}.pg .hero span{font-size:14px;color:#AEB6C4;margin-left:6px}'
+ '.pg .mini{display:flex;flex-wrap:wrap;gap:22px}.pg .mini div{min-width:0}.pg .mini small{display:block;font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.7px;text-transform:uppercase;color:#8FA4D8}'
+ '.pg .mini b{font:500 22px Newsreader,Georgia,serif;color:#fff;line-height:1.2}'
+ '.pg .gr{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}.pg .bx{background:#141A22;border:1px solid #26303C;padding:16px 18px;min-width:0}'
+ '.pg .bx h3{font:600 14px Inter,system-ui,sans-serif;color:#fff;margin:0 0 2px}.pg .bx p.s{font-size:12.5px;color:#AEB6C4;margin:0 0 10px}'
+ '.pg svg{display:block;width:100%;height:auto}.pg svg a text{fill:#F4F5F7}.pg svg a:hover text{text-decoration:underline}'
+ '.pg .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#AEB6C4;margin-top:8px}.pg .lg span{display:flex;align-items:center;gap:6px}.pg .lg i{width:10px;height:10px;border-radius:2px;display:inline-block}'
+ '.pg .du{position:relative}.pg .du .r{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}'
+ '.pg .du .y{text-align:right;color:#AEB6C4}.pg .du .y b{color:#fff;font-weight:600}.pg .du .bar{display:flex;align-items:center;gap:8px;min-width:0}'
+ '.pg .du .bar u{display:block;height:12px;border-radius:3px;flex:none;background:#3A4452}.pg .du .bar u.l{background:#F2A600}'
+ '.pg .du .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C3C9D4}.pg .du a,.pg .og a{color:inherit;text-decoration:none}.pg .du a:hover{text-decoration:underline;color:#fff}'
+ '.pg .og{display:flex;height:30px;gap:2px;font-size:12.5px;font-weight:600}.pg .og div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;min-width:max-content}'
+ '.pg .ch{display:flex;flex-wrap:wrap;gap:6px}.pg .ch span{font-size:12.5px;padding:4px 10px;background:#232B36;color:#E4E8EF}.pg .ch span.t{background:#2A4A9C;color:#fff;font-weight:600}'
+ '.pg .ft{font-size:12px;color:#8C95A3;margin:12px 0 0}'
+ '.pg svg.mb{display:none}@media(max-width:520px){.pg svg.dk{display:none}.pg svg.mb{display:block}}@media(max-width:860px){.pg .gr{grid-template-columns:1fr}}'
+ '@media(max-width:520px){.pg .og{flex-wrap:wrap;height:auto}.pg .og div{height:30px;flex-grow:1}.pg .hero b{font-size:52px}.pg .mini{gap:14px 20px}.pg .mini b{font-size:19px}.pg .bx{padding:14px 12px}}'
+ '</style>')
+
+def _fmt(cur, v):
+    return f'{cur} {v/1e6:.2f} millones' if v >= 1e6 else f'{cur} {v/1e3:,.0f} mil'
+
+def _cob_svg(ds, W, gap, cls):
+    pts = sorted([(d['cob'], d['num']) for d in ds if d['cob'] is not None])
+    L, R = 18, W - 18
+    mx = max(260, min(400, max(c for c, _ in pts) + 20))
+    x = lambda v: L + (min(v, mx) / mx) * (R - L)
+    last, items = [-999, -999, -999], []
+    for c, n in pts:
+        cx = x(c)
+        row = next((i for i in range(3) if cx - last[i] >= gap), 2)
+        last[row] = cx; items.append((c, n, cx, row))
+    H = 100 + 28 * max(r for *_, r in items)
+    out = [f'<svg class="{cls}" viewBox="0 0 {W} {H}" role="img" aria-label="Tasación por cada 100 de hipoteca en cada remate">',
+           f'<rect x="{L}" y="58" width="{R-L}" height="6" rx="3" fill="#2A3340"/>',
+           f'<line x1="{x(100):.0f}" y1="34" x2="{x(100):.0f}" y2="70" stroke="#8C95A3" stroke-width="1.5" stroke-dasharray="6 4"/>',
+           f'<text x="{max(x(100), 120):.0f}" y="24" text-anchor="middle" font-size="12" fill="#AEB6C4">100: la tasación iguala la hipoteca</text>']
+    for c, n, cx, row in items:
+        col = '#EC6263' if c < 100 else '#5C8DF0'; y1 = 86 + row * 28
+        out.append(f'<circle cx="{cx:.0f}" cy="61" r="8" fill="{col}" stroke="#141A22" stroke-width="2"/>')
+        if row:
+            out.append(f'<line x1="{cx:.0f}" y1="70" x2="{cx:.0f}" y2="{y1-12}" stroke="#3A4452"/>')
+        out.append(f'<a href="#r{n}"><text x="{cx:.0f}" y="{y1}" text-anchor="middle" font-size="12" font-weight="600">{n}</text></a>'
+                   f'<text x="{cx:.0f}" y="{y1+13}" text-anchor="middle" font-size="11.5" fill="#AEB6C4">{c}</text>')
+    out.append('</svg>')
+    return ''.join(out)
+
+def cobertura_svg(ds):
+    pts = [d['cob'] for d in ds if d['cob'] is not None]
+    if not pts:
+        return '<p class="s">Hoy ningún remate permite comparar hipoteca y tasación (otra moneda, hipoteca compartida o sin hipoteca).</p>'
+    lo = sum(1 for c in pts if c < 100)
+    return (_cob_svg(ds, 480, 46, 'dk') + _cob_svg(ds, 330, 42, 'mb') +
+            f'<div class="lg"><span><i style="background:#EC6263"></i>Garantía insuficiente: el acreedor no recupera todo ({lo})</span>'
+            f'<span><i style="background:#5C8DF0"></i>Garantía suficiente ({len(pts)-lo})</span></div>')
+
+def duracion_html(ds):
+    g = {}
+    for d in ds:
+        if d['dur'] is not None:
+            g.setdefault(d['dur'], []).append(d['num'])
+    if not g:
+        return ''
+    mx = max(g)
+    rows = []
+    for y in sorted(g, reverse=True):
+        w = max(4, round(y / mx * 70))
+        lk = ' · '.join(f'<a href="#r{n}">{n}</a>' for n in g[y])
+        rows.append(f'<div class="r"><div class="y"><b>{y}</b> {"año" if y == 1 else "años"}</div>'
+                    f'<div class="bar"><u class="{"l" if y >= 5 else ""}" style="width:{w}%"></u><span>{lk}</span></div></div>')
+    durs = [d['dur'] for d in ds if d['dur'] is not None]
+    largos = sum(1 for v in durs if v >= 5)
+    return ('<div class="du">' + ''.join(rows) + '</div>'
+            f'<div class="lg"><span><i style="background:#F2A600"></i>5 años o más ({largos} de {len(ds)})</span>'
+            f'<span>Promedio: {sum(durs)/len(durs):.0f} años</span></div>')
+
+def origen_html(ds):
+    n = len(ds); ced = sum(1 for d in ds if d['ejec'] and d['cedida']); ej = sum(1 for d in ds if d['ejec']) - ced; ot = n - ced - ej
+    segs = [(ced, '#20397A', '#fff', f'Cartera cedida {ced}'), (ej, '#5C8DF0', '#0E1216', f'Ejecución de garantía {ej}'), (ot, '#2A3340', '#E4E8EF', f'Otras deudas {ot}')]
+    return ('<div class="og">' + ''.join(f'<div style="flex:{v};background:{b};color:{c}" title="{t}">{t}</div>' for v, b, c, t in segs if v) + '</div>'
+            f'<div class="lg"><span>{ced+ej} de {n} son créditos con hipoteca' + (f'; en {ced} el acreedor original ya vendió o cedió la deuda' if ced else '') + '</span></div>')
+
+def acreedores_html(ds):
+    c = Counter(d['princ'] for d in ds if d['princ'])
+    if not c:
+        return ''
+    top = c.most_common()
+    mx = top[0][1]
+    return '<div class="ch">' + ''.join(f'<span class="{"t" if v == mx and mx > 1 else ""}">{html.escape(a)} · {v}</span>' for a, v in top) + '</div>'
+
+def panel_grafico(ds, fecha_txt):
+    n = len(ds)
+    bases = Counter()
+    for d in ds:
+        if d['cur'] and d['base']:
+            bases[d['cur']] += d['base']
+    bt = ' + '.join(_fmt(c, v) for c, v in sorted(bases.items(), key=lambda x: x[0] != 'S/'))
+    hm = sum(d['hip_mayor'] for d in ds); ej = sum(d['ejec'] for d in ds)
+    mini = [('Bases en juego', bt or '—'), ('Ejecución de garantías', f'{ej} de {n}'), ('Hipoteca mayor que la tasación', str(hm))]
+    return ('<!--radar-panel-->' + PG_CSS + '<section class="pg" aria-label="Panel del Radar financiero">'
+            '<div class="k">Radar financiero · panel del día</div><h2>Cómo leer los remates de hoy</h2>'
+            f'<div class="top"><div class="hero"><b>{n}</b><span>inmuebles en remate</span></div><div class="mini">'
+            + ''.join(f'<div><small>{a}</small><b>{b}</b></div>' for a, b in mini) + '</div></div>'
+            '<div class="gr">'
+            f'<div class="bx"><h3>¿Alcanza la garantía para cubrir la hipoteca?</h3><p class="s">Tasación por cada 100 de hipoteca, en los remates comparables. Toca un número para ver su ficha.</p>{cobertura_svg(ds)}</div>'
+            f'<div class="bx"><h3>¿Cuánto tardó el acreedor en llegar al remate?</h3><p class="s">Años desde el inicio del expediente.</p>{duracion_html(ds)}</div>'
+            f'<div class="bx"><h3>¿De dónde sale el remate?</h3><p class="s">Tipo de deuda que se cobra.</p>{origen_html(ds)}</div>'
+            f'<div class="bx"><h3>¿Quién cobra?</h3><p class="s">Acreedor principal de cada remate.</p>{acreedores_html(ds)}</div>'
+            '</div><p class="ft">Calculado con lo publicado en REMAJU. La hipoteca «hasta» es un tope, no necesariamente la deuda.</p>'
+            '</section><!--/radar-panel-->')
+
+panel = panel_grafico
+
 # ---------- DISEÑO «Radar financiero» (17/12/2026): cabecera oscura con título, botones y panel; cronograma compacto;
 # Robotín en banda clara; fichas con los indicadores arriba. Solo reordena y da estilo: no quita información.
 TEMA_CSS = ('<style>'
