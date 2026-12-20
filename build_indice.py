@@ -181,3 +181,7 @@ print('marca Ventura Legal (cabecera con logo, pie y botón de alertas) en', n_m
 # y llamados por público. Va al final porque trabaja sobre las páginas ya armadas. Ver build_radar.py.
 import runpy
 runpy.run_path('build_radar.py', run_name='__main__')
+
+# MARCA «Tramirapi» (decisión de Víctor, 20/12/2026): el radar se publica en tramirapi.com/remates.
+# Va al final, después del radar. Ver build_marca_tramirapi.py.
+runpy.run_path('build_marca_tramirapi.py', run_name='__main__')

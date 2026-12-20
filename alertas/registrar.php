@@ -6,7 +6,7 @@ header('Cache-Control: no-store');
 function fin($ok, $msg, $code = 200) { http_response_code($code); echo json_encode(['ok' => $ok, 'msg' => $msg], JSON_UNESCAPED_UNICODE); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fin(false, 'Método no permitido', 405);
 $ref = ($_SERVER['HTTP_ORIGIN'] ?? '') . ' ' . ($_SERVER['HTTP_REFERER'] ?? '');
-if (stripos($ref, 'venturalegal.pe') === false) fin(false, 'Origen no válido', 403);
+if (stripos($ref, 'venturalegal.pe') === false && stripos($ref, 'tramirapi.com') === false) fin(false, 'Origen no válido', 403);
 $raw = file_get_contents('php://input');
 if (strlen($raw) > 4000) fin(false, 'Solicitud demasiado grande', 413);
 $d = json_decode($raw, true);
@@ -32,7 +32,7 @@ $a = [
 ];
 $json = json_encode($a, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 $ub = $a['zona'] ? ($a['sub'] ? $a['sub'] . ', ' . $a['zona'] : $a['zona']) : 'todo el Perú';
-$cuerpo = "Nueva alerta de remates registrada en venturalegal.pe/remates/alertas/\n\n"
+$cuerpo = "Nueva alerta de remates registrada en tramirapi.com/remates/alertas/\n\n"
   . "Nombre: {$a['nombre']}\nCorreo: {$a['email']}\nWhatsApp: " . ($tel ?: 'no indicó') . "\nUbicación: $ub\n"
   . "Tipo: " . ($tipos ? implode(', ', $tipos) : 'cualquiera') . "\nMoneda: " . ($a['mon'] ?: 'cualquiera')
   . "\nBase: " . ($a['min'] ?? '0') . " a " . ($a['max'] ?? 'sin límite') . "\nÁrea mínima: " . ($a['area'] ?? 'sin mínimo')

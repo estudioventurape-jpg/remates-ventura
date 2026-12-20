@@ -108,7 +108,7 @@ for a in reg.get('alertas', []):
     pj.sort(key=lambda r: (r[4], r[0]), reverse=True); su.sort(key=lambda x: (x['fecha'], x['hora']))
     n = len(pj) + len(su); nom = a['nombre'].split()[0].title() if a.get('nombre') else ''
     li = lambda t, u, extra: f'<tr><td style="padding:10px 12px;border-bottom:1px solid #DFE3EA;font:14px Arial,sans-serif;color:#0E1216">{t}<br><span style="color:#5A6470;font-size:13px">{extra}</span></td><td style="padding:10px 12px;border-bottom:1px solid #DFE3EA;white-space:nowrap"><a href="{u}" style="color:#20397A;font:bold 13px Arial,sans-serif">Ver ficha</a></td></tr>'
-    h = [f'<div style="max-width:620px;margin:0 auto;font:15px/1.5 Arial,sans-serif;color:#0E1216"><p style="font:bold 20px Georgia,serif;margin:0 0 4px">Ventura Legal <span style="font:bold 11px Arial;letter-spacing:1.5px;color:#2A4A9C">· REMATES</span></p><hr style="border:0;border-top:2px solid #0E1216;margin:6px 0 16px">',
+    h = [f'<div style="max-width:620px;margin:0 auto;font:15px/1.5 Arial,sans-serif;color:#0E1216"><p style="font:bold 20px Georgia,serif;margin:0 0 4px">Tramirapi <span style="font:bold 11px Arial;letter-spacing:1.5px;color:#2A4A9C">· REMATES</span></p><hr style="border:0;border-top:2px solid #0E1216;margin:6px 0 16px">',
          f'<p>Hola{", " + E_(nom) if nom else ""}:</p>']
     if primera: h.append(f'<p><b>Tu alerta de remates ya está activa.</b> Te escribiremos a este correo cuando se publique un remate que encaje con lo que buscas.</p>')
     h.append(f'<p style="background:#F2F5FB;border:1px solid #DFE3EA;padding:10px 12px;font-size:14px"><b>Tu alerta:</b> {E_(criterios(a))}</p>')
@@ -119,29 +119,29 @@ for a in reg.get('alertas', []):
         if pj:
             h.append('<p style="font:bold 13px Arial;color:#fff;background:#20397A;padding:6px 10px;margin:14px 0 0">Poder Judicial (REMAJU) · ' + str(len(pj)) + '</p><table style="width:100%;border-collapse:collapse">')
             for r in pj[:12]:
-                u = f'https://venturalegal.pe/remates/{r[4]}/#r{r[0]}'
+                u = f'https://tramirapi.com/remates/{r[4]}/#r{r[0]}'
                 h.append(li(f'<b>N.° {E_(r[0])}</b> · {E_(r[1])} · {E_(r[2])}', u, f'Base {E_(r[3])} · edición del {fcorta(r[4])}'))
-            h.append('</table>' + (f'<p style="font-size:13px;color:#5A6470">y {len(pj) - 12} más en <a href="https://venturalegal.pe/remates/buscar/">el buscador</a>.</p>' if len(pj) > 12 else ''))
+            h.append('</table>' + (f'<p style="font-size:13px;color:#5A6470">y {len(pj) - 12} más en <a href="https://tramirapi.com/remates/buscar/">el buscador</a>.</p>' if len(pj) > 12 else ''))
             for r in pj[:4]: t.append(f'• REMAJU N.° {r[0]} · {r[1]} · {r[2]} · base {r[3]}')
         if su:
             h.append('<p style="font:bold 13px Arial;color:#fff;background:#0B6B4F;padding:6px 10px;margin:14px 0 0">SUNAT · ' + str(len(su)) + '</p><table style="width:100%;border-collapse:collapse">')
             for x in su[:12]:
                 b = f"S/ {x['base']:,.2f}" if x.get('base') else 'por confirmar'
-                h.append(li(f"<b>SUNAT N.° {E_(x['id'])}</b> · {E_(x['region'])} · {E_(x['titulo'][:110])}", f"https://venturalegal.pe/remates/sunat/#s{x['id']}", f"Base {b} · remate el {fcorta(x['fecha'])}{', ' + x['hora'] if x.get('hora') else ''}"))
-            h.append('</table>' + (f'<p style="font-size:13px;color:#5A6470">y {len(su) - 12} más en <a href="https://venturalegal.pe/remates/sunat/">la sección de SUNAT</a>.</p>' if len(su) > 12 else ''))
+                h.append(li(f"<b>SUNAT N.° {E_(x['id'])}</b> · {E_(x['region'])} · {E_(x['titulo'][:110])}", f"https://tramirapi.com/remates/sunat/#s{x['id']}", f"Base {b} · remate el {fcorta(x['fecha'])}{', ' + x['hora'] if x.get('hora') else ''}"))
+            h.append('</table>' + (f'<p style="font-size:13px;color:#5A6470">y {len(su) - 12} más en <a href="https://tramirapi.com/remates/sunat/">la sección de SUNAT</a>.</p>' if len(su) > 12 else ''))
             for x in su[:max(1, 4 - min(len(pj), 4))]: t.append(f"• SUNAT N.° {x['id']} · {x['region']} · remate el {fcorta(x['fecha'])}" + (f" · base S/ {x['base']:,.0f}" if x.get('base') else ''))
         if n > len(t) - 1: t.append(f'…y {n - (len(t) - 1)} más.')
     else:
         h.append('<p>Por ahora no hay remates publicados que encajen; te avisaremos cuando aparezca uno.</p>')
         t.append(f'Tu alerta de remates ya está activa ({criterios(a)}). Por ahora no hay remates que encajen; te avisaremos cuando aparezca uno.')
-    h.append('<p style="margin-top:18px"><a href="https://venturalegal.pe/remates/" style="background:#2A4A9C;color:#fff;padding:11px 18px;text-decoration:none;font:bold 14px Arial,sans-serif;display:inline-block">Ver todos los remates</a></p>')
+    h.append('<p style="margin-top:18px"><a href="https://tramirapi.com/remates/" style="background:#2A4A9C;color:#fff;padding:11px 18px;text-decoration:none;font:bold 14px Arial,sans-serif;display:inline-block">Ver todos los remates</a></p>')
     h.append('<p style="font-size:14px">¿Quieres que revisemos alguno antes de ofertar? Ofrecemos consulta personalizada, informe de la partida electrónica e información del expediente judicial; pídelos desde la ficha de cada remate o respondiendo este correo.</p>')
-    h.append('<p style="font-size:12.5px;color:#5A6470;border-top:1px solid #DFE3EA;padding-top:10px">Información referencial tomada de REMAJU y del portal de remates de SUNAT; no constituye asesoría de inversión ni recomendación de compra. Los remates pueden suspenderse o modificarse: verifica siempre el aviso oficial, la partida en SUNARP, la posesión y las bases.<br>Recibes este correo porque creaste una alerta en venturalegal.pe/remates/alertas y autorizaste el uso de tus datos para este fin (Ley N.° 29733). Para modificarla o dejar de recibir avisos, responde este correo con la palabra BAJA.</p>')
-    h.append('<p style="font:bold 15px Georgia,serif;margin:14px 0 0">Ventura Legal</p><p style="font-size:12.5px;color:#5A6470;margin:2px 0">Av. Juan de Arona N.° 755, San Isidro – Lima · victor@venturalegal.pe · 927 995 630</p></div>')
+    h.append('<p style="font-size:12.5px;color:#5A6470;border-top:1px solid #DFE3EA;padding-top:10px">Información referencial tomada de REMAJU y del portal de remates de SUNAT; no constituye asesoría de inversión ni recomendación de compra. Los remates pueden suspenderse o modificarse: verifica siempre el aviso oficial, la partida en SUNARP, la posesión y las bases.<br>Recibes este correo porque creaste una alerta en tramirapi.com/remates/alertas (antes venturalegal.pe/remates/alertas) y autorizaste el uso de tus datos para este fin (Ley N.° 29733). Para modificarla o dejar de recibir avisos, responde este correo con la palabra BAJA.</p>')
+    h.append('<p style="font:bold 15px Georgia,serif;margin:14px 0 0">Tramirapi · Remates judiciales</p><p style="font-size:12.5px;color:#5A6470;margin:2px 0">Servicio legal a cargo de Ventura Legal · Av. Juan de Arona N.° 755, San Isidro – Lima · victor@venturalegal.pe · 927 995 630</p></div>')
     asunto = ('Tu alerta de remates está activa' + (f': {n} remate{"s" if n != 1 else ""} que encaja{"n" if n != 1 else ""}' if n else '')) if primera else f'{n} remate{"s" if n != 1 else ""} nuevo{"s" if n != 1 else ""} para tu alerta · {ubic_txt(a)}'
-    texto = (f'Hola{", " + nom if nom else ""}. Te escribe Ventura Legal por tu alerta de remates.\n' + '\n'.join(t) + '\nDetalle y fichas: https://venturalegal.pe/remates/\nInformación referencial. Responde BAJA si ya no deseas recibir avisos.')
+    texto = (f'Hola{", " + nom if nom else ""}. Te escribe Tramirapi (servicio legal de Ventura Legal) por tu alerta de remates.\n' + '\n'.join(t) + '\nDetalle y fichas: https://tramirapi.com/remates/\nInformación referencial. Responde BAJA si ya no deseas recibir avisos.')
     ids = [r[0] for r in pj] + ['S' + x['id'] for x in su]
-    correos.append({'alerta': a['id'], 'to': a['email'], 'subject': asunto + ' | Ventura Legal', 'htmlBody': ''.join(h), 'body': texto, 'ids': ids})
+    correos.append({'alerta': a['id'], 'to': a['email'], 'subject': asunto + ' | Tramirapi', 'htmlBody': ''.join(h), 'body': texto, 'ids': ids})
     tel = re.sub(r'\D', '', a.get('tel') or '')
     if len(tel) == 9 and tel.startswith('9'): was.append({'alerta': a['id'], 'nombre': a['nombre'], 'tel': '51' + tel, 'texto': texto, 'enlace': 'https://wa.me/51' + tel + '?text=' + quote(texto)})
     a['enviados'] = sorted(env | set(ids)); a['bienvenida'] = True; a['ultimo_aviso'] = hoy

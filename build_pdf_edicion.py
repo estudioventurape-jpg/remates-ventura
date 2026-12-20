@@ -5,7 +5,7 @@ Deja remates-AAAA-MM-DD.pdf en la carpeta de la edición y en la raíz. Reemplaz
 Requiere Playwright (Chromium). No lleva el nombre de Víctor: firma «Ventura Legal» (decisión del 19/11/2026)."""
 import re, sys, os, glob, base64, html
 from playwright.sync_api import sync_playwright
-LOGO = 'data:image/png;base64,' + base64.b64encode(open('logo-ventura-legal.png', 'rb').read()).decode()
+LOGO = 'data:image/webp;base64,' + base64.b64encode(open('tramirapi-mascota.webp', 'rb').read()).decode()  # marca Tramirapi (20/12/2026)
 CSS = """
 *{box-sizing:border-box}body{font-family:Inter,sans-serif;color:#0E1216;font-size:10.5px;line-height:1.45;margin:0}
 .lab{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#2A4A9C;font-weight:600}
@@ -48,13 +48,13 @@ def una(d, pg):
 <h2 class="s"><span>01</span>Resumen</h2>{nota}{tabla}
 <h2 class="s"><span>02</span>Detalle</h2><div class="grid">{''.join(cards)}</div>
 <h2 class="s"><span>03</span>Antes de ofertar</h2>{av}
-<div class="firma"><img src="{LOGO}" alt=""><div><div class="nm">Ventura Legal</div><div class="ct2">venturalegal.pe/remates · victor@venturalegal.pe · 927 995 630</div></div></div>'''
-    doc = f"<!doctype html><html lang='es'><head><meta charset='utf-8'><title>Remates judiciales {fecha} · Ventura Legal</title><style>{CSS}</style></head><body>{body}</body></html>"
+<div class="firma"><img src="{LOGO}" alt=""><div><div class="nm">Tramirapi · Remates judiciales</div><div class="ct2">tramirapi.com/remates · Servicio legal: Ventura Legal · 927 995 630</div></div></div>'''
+    doc = f"<!doctype html><html lang='es'><head><meta charset='utf-8'><title>Remates judiciales {fecha} · Tramirapi</title><style>{CSS}</style></head><body>{body}</body></html>"
     hdr = f'''<div style="width:100%;padding:0 0.7in;font-family:Lora,serif;font-size:11px;display:flex;justify-content:space-between;align-items:center;color:#0E1216">
-<span style="display:flex;align-items:center;gap:6px"><img src="{LOGO}" style="width:20px;height:20px"><span style="font-size:15px">Ventura Legal</span></span>
+<span style="display:flex;align-items:center;gap:6px"><img src="{LOGO}" style="width:20px;height:20px;border-radius:50%"><span style="font-size:15px">Tramirapi</span></span>
 <span style="font-family:Inter,sans-serif;font-size:7.5px;letter-spacing:1.4px;color:#5A6470">REMATES JUDICIALES · {fecha}</span></div>'''
     ftr = '''<div style="width:100%;font-family:Inter,sans-serif;font-size:7.5px;color:#5A6470;border-top:1px solid #C3C9D4;padding-top:5px;margin:0 0.7in;display:flex;justify-content:space-between">
-<span>Ventura Legal · Av. Juan de Arona N.° 755, San Isidro – Lima · victor@venturalegal.pe · 927 995 630</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'''
+<span>Tramirapi · tramirapi.com/remates · Servicio legal: Ventura Legal · 927 995 630</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'''
     pg.set_content(doc, wait_until='load')
     out = os.path.join(d, f'remates-{d}.pdf')
     pg.pdf(path=out, format='A4', print_background=True, display_header_footer=True, header_template=hdr, footer_template=ftr,
