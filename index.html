@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Casas, departamentos y terrenos en remate del Poder Judicial (REMAJU), SUNAT e INDECOPI, explicados en simple: precio base, cuánto necesitas para inscribirte, cargas y plazos. Pregúntale a Nano.">
 <link rel="canonical" href="https://tramirapi.com/remates/">
-<link rel="icon" href="/remates/tramirapi-mascota.webp">
+<link rel="icon" href="/remates/tramirapi-mascota.webp?v=2">
 <link rel="apple-touch-icon" href="/remates/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tramirapi · Remates judiciales">
@@ -399,7 +399,7 @@
       <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 20px; padding: 26px;">
         <sc-if value="{{ alerta.enviada }}" hint-placeholder-val="{{ false }}">
           <div role="status" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 12px 0;">
-            <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 86px; height: 86px; border-radius: 50%; border: 3px solid #eaf6ee; transform: rotate(-8deg);">
+            <img src="/remates/tramirapi-mascota.webp?v=2" alt="" style="width: 86px; height: 86px; border-radius: 50%; border: 3px solid #eaf6ee; transform: rotate(-8deg);">
             <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; margin: 0;">Alerta creada</h3>
             <p style="font-size: 15px; line-height: 1.6; color: #47617f; margin: 0; max-width: 360px;">Te avisaremos a {{ alerta.email }} cuando salga {{ alerta.resumen }}.</p>
             <button type="button" onClick="{{ alerta.onOtra }}" style="background: transparent; border: none; color: #2f6fb5; font-weight: 700; cursor: pointer; font-size: 15px; text-decoration: underline;">Crear otra alerta</button>
@@ -462,7 +462,7 @@
     <div style="max-width: 1160px; margin: 0 auto; padding: 40px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;">
       <div>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
-          <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #dce8f4;">
+          <img src="/remates/tramirapi-mascota.webp?v=2" alt="" style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #dce8f4;">
           <img src="/remates/tramirapi-logo.webp" alt="Tramirapi" width="120" height="40" style="width: auto; height: 40px;">
         </div>
         <p style="font-size: 13px; color: #7a8ba0; margin: 0; line-height: 1.6; max-width: 300px;">Información referencial tomada de REMAJU, SUNAT e INDECOPI. No constituye asesoría legal ni de inversión. Servicio legal a cargo de Ventura Legal.</p>
@@ -500,7 +500,7 @@
   <sc-if value="{{ nano.abierto }}" hint-placeholder-val="{{ false }}">
     <div class="nano-panel" role="dialog" aria-label="Chat con Nano">
       <div style="background: #16365c; color: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
-        <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 2px solid #ffffff;">
+        <img src="/remates/tramirapi-mascota.webp?v=2" alt="" style="width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 2px solid #ffffff;">
         <div style="flex: 1; min-width: 0;"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px;">Nano</div><div style="font-size: 12px; color: #b7c8dc;">Asistente de remates · REMAJU, SUNAT e INDECOPI</div></div>
         <button type="button" onClick="{{ nano.onCerrar }}" aria-label="Cerrar el chat con Nano" style="background: transparent; border: none; color: #ffffff; font-size: 22px; cursor: pointer; line-height: 1;">×</button>
       </div>

@@ -8,7 +8,7 @@ plantilla diaria traiga la marca anterior. Es idempotente. Uso manual: python3 b
 import re, os, glob
 
 SITIO = 'https://tramirapi.com/remates/'
-MASCOTA = '/remates/tramirapi-mascota.webp'
+MASCOTA = '/remates/tramirapi-mascota.webp?v=2'
 
 LOGO = '/remates/tramirapi-logo.webp'
 # Logo horizontal elegido por Víctor el 20/12/2026 (opción A de Higgsfield: perrito en círculo azul + «tramirapi»)
@@ -35,6 +35,8 @@ def marca(s):
     s = s.replace('Robotín, asistente de remates judiciales de Tramirapi', 'Nano, asistente de remates judiciales de Tramirapi').replace('Robotín', 'Nano')
     # Logo nuevo 20/12/2026: Nano animado (ladra) y tarjeta para compartir renovada
     s = s.replace('robotin/nano-og.jpg?v=1', 'robotin/nano-og.jpg?v=2').replace('robotin/robotin.js?v=12', 'robotin/robotin.js?v=13')
+    s = s.replace('href="/remates/tramirapi-mascota.webp">', 'href="/remates/tramirapi-mascota.webp?v=2">')
+    s = s.replace("robotin.js?v=13", "robotin.js?v=14")
     if '<link rel="icon"' not in s:
         s = s.replace('</head>', f'<link rel="icon" href="{MASCOTA}">\n</head>', 1)
     if 'apple-touch-icon' not in s:
