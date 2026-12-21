@@ -33,6 +33,8 @@ def marca(s):
     s = s.replace('/remates/robotin/robotin.png', '/remates/robotin/nano.png').replace('/remates/robotin/robotin-s.png', '/remates/robotin/nano-s.png')
     s = s.replace('robotin/robotin-og.jpg?v=1', 'robotin/nano-og.jpg?v=1').replace('robotin/robotin.js?v=11', 'robotin/robotin.js?v=12')
     s = s.replace('Robotín, asistente de remates judiciales de Tramirapi', 'Nano, asistente de remates judiciales de Tramirapi').replace('Robotín', 'Nano')
+    # Logo nuevo 20/12/2026: Nano animado (ladra) y tarjeta para compartir renovada
+    s = s.replace('robotin/nano-og.jpg?v=1', 'robotin/nano-og.jpg?v=2').replace('robotin/robotin.js?v=12', 'robotin/robotin.js?v=13')
     if '<link rel="icon"' not in s:
         s = s.replace('</head>', f'<link rel="icon" href="{MASCOTA}">\n</head>', 1)
     if 'apple-touch-icon' not in s:

@@ -361,7 +361,7 @@
   function build() {
     css();
     var l = document.createElement('button'); l.className = 'rb-l'; l.setAttribute('aria-label', 'Conversar con Nano, asistente de remates');
-    l.innerHTML = '<span class="rb-b"><small>¿Buscas un remate?</small><b>Conversa con Nano</b></span><span class="rb-av"><img src="' + BASE + 'robotin/nano.png" alt="" width="124" height="124"><span class="rb-dot" id="rb-dot">1</span></span>';
+    l.innerHTML = '<span class="rb-b"><small>¿Buscas un remate?</small><b>Conversa con Nano</b></span><span class="rb-av"><img src="' + BASE + 'robotin/nano-ladra.gif" alt="" width="124" height="124"><span class="rb-dot" id="rb-dot">1</span></span>';
     document.body.appendChild(l); els.l = l;
     var p = document.createElement('div'); p.className = 'rb-p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Chat con Nano');
     p.innerHTML = '<div class="rb-h"><img src="' + BASE + 'robotin/nano-s.png" alt=""><div><b>Nano</b><span>Asistente de remates · Poder Judicial, SUNAT e INDECOPI</span></div><button class="rb-x" aria-label="Cerrar">×</button></div><div class="rb-m" id="rb-m" aria-live="polite"></div><div class="rb-ch" id="rb-ch"></div><form class="rb-f"><input id="rb-i" type="text" placeholder="Ej.: busco propiedades en Lince" autocomplete="off" aria-label="Escribe tu consulta"><button type="submit">Enviar</button></form><div class="rb-n">Respuestas automáticas con datos de REMAJU, SUNAT e INDECOPI. Referencial, no es asesoría legal. Lo que escribes no se envía a ningún servidor.</div>';
