@@ -1703,5 +1703,90 @@
 "sem": "amarillo",
 "motivo": "Hay dos embargos de distintos acreedores.",
 "conv": 1
+},
+"26542": {
+"lugar": "Chimbote, Santa (Áncash)",
+"region": "Áncash",
+"tipo": "Casa",
+"dir": "P. J. Florida Alta, Mz. J Lote 16",
+"cargas": "Hipoteca hasta S/ 185,551.00 a favor de Scotiabank; embargo en forma de inscripción hasta S/ 103,000.00 a favor de Scotiabank (otro proceso)"
+},
+"26540": {
+"lugar": "Chimbote, Santa (Áncash)",
+"region": "Áncash",
+"tipo": "Casa",
+"dir": "A. H. César Vallejo, Mz. M Lote 4 (ex anexo Pensacola)",
+"cargas": "Hipoteca hasta S/ 253,391.00 a favor de Scotiabank (la hipoteca está en soles y la tasación en dólares); hay una donación inscrita en la partida (asiento 0011)",
+"sem": "amarillo",
+"motivo": "La hipoteca está en soles y la tasación en dólares, y figura una donación inscrita."
+},
+"26539": {
+"lugar": "Cercado de Lima, Lima",
+"region": "Lima",
+"tipo": "Casa",
+"dir": "Calle Caquetá N.° 524, Urb. Chacra Colorada",
+"cargas": "Hipoteca hasta US$ 256,087.20 a favor del BCP (asientos D00001 y D00002); en el rubro de dominio figura una donación inscrita en 2023 (asiento C00007)",
+"sem": "amarillo",
+"motivo": "La hipoteca llega al mismo monto de la tasación y figura una donación inscrita en 2023."
+},
+"26528": {
+"lugar": "Santiago de Surco, Lima",
+"region": "Lima",
+"tipo": "Departamento 201-A (2.º piso)",
+"dir": "Jr. Monte Carmelo N.° 106, Urb. Chacarilla del Estanque",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 250,000.00, ampliada hasta US$ 371,580.00, en conjunto con otros inmuebles; cedida luego a particulares; embargo coactivo de la Municipalidad de Santiago de Surco hasta S/ 5,530.00 sobre las acciones y derechos de un copropietario",
+"sem": "amarillo",
+"motivo": "La hipoteca grava varios inmuebles, fue cedida y hay un embargo municipal sobre la parte de un copropietario."
+},
+"26534": {
+"lugar": "Tumbes",
+"region": "Tumbes",
+"tipo": "Terreno (200 m²)",
+"dir": "Av. Los Laureles s/n, Mz. B Lote 18, Habilitación Urbana La Alborada II Etapa",
+"cargas": "Hipoteca hasta US$ 20,000.00 a favor de la Caja Piura (2021), precedida por un bloqueo registral",
+"sem": "amarillo",
+"motivo": "Hay un bloqueo registral inscrito antes de la hipoteca."
+},
+"25520": {
+"lugar": "Carabayllo, Lima",
+"region": "Lima",
+"tipo": "Casa",
+"dir": "Mz. H Lote 9, P. J. Villa Esperanza (hoy Jr. Morro de Arica 571-573)",
+"cargas": "Embargos en forma de inscripción sobre las acciones y derechos de una copropietaria: hasta S/ 31,874.00 a favor del BBVA y hasta S/ 15,000.00 a favor de Mibanco (2014)",
+"sem": "amarillo",
+"motivo": "Viene de una división y partición: hay embargos sobre la parte de una copropietaria.",
+"conv": 2
+},
+"25863": {
+"lugar": "Campoverde, Coronel Portillo (Ucayali)",
+"region": "Ucayali",
+"tipo": "Terreno rústico de 1.0031 ha (fundo Milagritos)",
+"dir": "Sector C. P. La Victoria, U. C. 036864",
+"cargas": "Embargo en forma de inscripción del mismo proceso hasta S/ 51,000.00 (modificado en 2023); otro embargo hasta US$ 20,000.00 ordenado por otro juzgado comercial (2024)",
+"cat": "Terreno"
+},
+"25862": {
+"lugar": "Campoverde, Coronel Portillo (Ucayali)",
+"region": "Ucayali",
+"tipo": "Terreno rústico de 5.1013 ha (fundo El Pastor)",
+"dir": "Sector C. P. La Victoria, U. C. 036887",
+"cargas": "Embargo en forma de inscripción del mismo proceso hasta S/ 198,000.00 (modificado en 2023); otro embargo hasta US$ 120,000.00 ordenado por otro juzgado comercial (2024)",
+"cat": "Terreno"
+},
+"25021": {
+"lugar": "Huasahuasi, Tarma (Junín)",
+"region": "Junín",
+"tipo": "Casa de dos niveles (46.3 m²)",
+"dir": "Mz. A Lote 16, C. P. Huasahuasi (frente al Jr. Túpac Amaru)",
+"cargas": "Hipoteca hasta S/ 43,060.60 a favor del Banco Agropecuario",
+"conv": 3
+},
+"9326": {
+"lugar": "San José de los Molinos, Ica",
+"region": "Ica",
+"tipo": "Casa (233.20 m²)",
+"dir": "Calle Las Nieves, Mz. K Lote 36, C. P. Santa Rosa Norte",
+"cargas": "Embargo en forma de inscripción hasta S/ 15,000.00 a favor de la Caja Rural Señor de Luren",
+"conv": 3
 }
 }
