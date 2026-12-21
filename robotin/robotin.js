@@ -1,4 +1,4 @@
-/* Robotín · asistente automático de remates (Ventura Legal). Funciona 100 % en el navegador sobre /remates/remates.json.
+/* Nano · asistente automático de remates de Tramirapi (antes «Robotín»; cambio de Víctor del 20/12/2026). Servicio legal: Ventura Legal. Funciona 100 % en el navegador sobre /remates/remates.json.
    No envía lo que escribes a ningún servidor. Información referencial; no es asesoría legal.
    v2 (19/11/2026): «memoria» geográfica (distritos de Lima Metropolitana y Callao por zonas, departamentos y vecinos,
    ciudades principales), respuestas aproximadas cuando no hay coincidencia exacta y contexto de la conversación. */
@@ -360,11 +360,11 @@
   }
   function build() {
     css();
-    var l = document.createElement('button'); l.className = 'rb-l'; l.setAttribute('aria-label', 'Conversar con Robotín, asistente de remates');
-    l.innerHTML = '<span class="rb-b"><small>¿Buscas un remate?</small><b>Conversa con Robotín</b></span><span class="rb-av"><img src="' + BASE + 'robotin/robotin.png" alt="" width="124" height="124"><span class="rb-dot" id="rb-dot">1</span></span>';
+    var l = document.createElement('button'); l.className = 'rb-l'; l.setAttribute('aria-label', 'Conversar con Nano, asistente de remates');
+    l.innerHTML = '<span class="rb-b"><small>¿Buscas un remate?</small><b>Conversa con Nano</b></span><span class="rb-av"><img src="' + BASE + 'robotin/nano.png" alt="" width="124" height="124"><span class="rb-dot" id="rb-dot">1</span></span>';
     document.body.appendChild(l); els.l = l;
-    var p = document.createElement('div'); p.className = 'rb-p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Chat con Robotín');
-    p.innerHTML = '<div class="rb-h"><img src="' + BASE + 'robotin/robotin-s.png" alt=""><div><b>Robotín</b><span>Asistente de remates · Poder Judicial, SUNAT e INDECOPI</span></div><button class="rb-x" aria-label="Cerrar">×</button></div><div class="rb-m" id="rb-m" aria-live="polite"></div><div class="rb-ch" id="rb-ch"></div><form class="rb-f"><input id="rb-i" type="text" placeholder="Ej.: busco propiedades en Lince" autocomplete="off" aria-label="Escribe tu consulta"><button type="submit">Enviar</button></form><div class="rb-n">Respuestas automáticas con datos de REMAJU, SUNAT e INDECOPI. Referencial, no es asesoría legal. Lo que escribes no se envía a ningún servidor.</div>';
+    var p = document.createElement('div'); p.className = 'rb-p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Chat con Nano');
+    p.innerHTML = '<div class="rb-h"><img src="' + BASE + 'robotin/nano-s.png" alt=""><div><b>Nano</b><span>Asistente de remates · Poder Judicial, SUNAT e INDECOPI</span></div><button class="rb-x" aria-label="Cerrar">×</button></div><div class="rb-m" id="rb-m" aria-live="polite"></div><div class="rb-ch" id="rb-ch"></div><form class="rb-f"><input id="rb-i" type="text" placeholder="Ej.: busco propiedades en Lince" autocomplete="off" aria-label="Escribe tu consulta"><button type="submit">Enviar</button></form><div class="rb-n">Respuestas automáticas con datos de REMAJU, SUNAT e INDECOPI. Referencial, no es asesoría legal. Lo que escribes no se envía a ningún servidor.</div>';
     document.body.appendChild(p); els.p = p; els.m = p.querySelector('#rb-m'); els.ch = p.querySelector('#rb-ch'); els.i = p.querySelector('#rb-i');
     l.addEventListener('click', abrir);
     document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-robotin-open],[data-robotin-q]'); if (!t) return; e.preventDefault(); var q = t.getAttribute('data-robotin-q'); abrir(); if (q) setTimeout(function () { enviar(q, t.textContent); }, els.m.children.length ? 100 : 1500); });
@@ -418,7 +418,7 @@
     var u = D.ediciones.filter(function (e) { return e.fecha === D.ult; })[0];
     var ot = D.sunat.length ? ', <b>' + D.sunat.length + ' inmuebles en remate de SUNAT</b>' : '';
     ot += D.inde.length ? ' y <b>' + D.inde.length + ' de INDECOPI</b>' : ' y reviso los catálogos de INDECOPI';
-    say('¡Hola! Soy <b>Robotín</b>, el asistente automático de <b>Ventura Legal</b> para remates. Conozco todo lo publicado en esta página: <b>' + D.remates.length + ' remates del Poder Judicial (REMAJU)</b>' + ot + '. La última edición judicial es del <a href="' + BASE + D.ult + '/">' + fdate(D.ult) + '</a>' + (u ? ' (' + esc(u.resumen.split('·')[0].trim()) + ')' : '') + '.<br><br>Cuéntame con tus palabras qué buscas y dónde, por ejemplo <i>«busco propiedades en Lima»</i> o <i>«una casa en Piura hasta 300 mil soles»</i>. Te mostraré lo que haya en cada entidad, por separado; y si no hay nada exacto, lo más cercano.', 600, CH_INICIO);
+    say('¡Hola! Soy <b>Nano</b> 🐶, el asistente de remates de <b>Tramirapi</b>. Conozco todo lo publicado en esta página: <b>' + D.remates.length + ' remates del Poder Judicial (REMAJU)</b>' + ot + '. La última edición judicial es del <a href="' + BASE + D.ult + '/">' + fdate(D.ult) + '</a>' + (u ? ' (' + esc(u.resumen.split('·')[0].trim()) + ')' : '') + '.<br><br>Cuéntame con tus palabras qué buscas y dónde, por ejemplo <i>«busco propiedades en Lima»</i> o <i>«una casa en Piura hasta 300 mil soles»</i>. Te mostraré lo que haya en cada entidad, por separado; y si no hay nada exacto, lo más cercano.', 600, CH_INICIO);
   }
 
   /* ================= respuestas ================= */
@@ -551,7 +551,7 @@
     [/carga|hipoteca|embargo|gravamen|sunarp|partida|titulo|registral/, function () { return ['Las <b>cargas</b> (hipotecas, embargos, anotaciones de demanda) figuran en REMAJU y en la <b>partida registral</b> de SUNARP. Un remate puede venderse con cargas que se mantienen o con cargas que se cancelan: depende de su rango y de las bases. Por eso lo prudente es una <b>revisión de título y cargas</b> antes de ofertar. Víctor ofrece ese servicio; puedo derivarte con el N.° del remate que te interese: <a target="_blank" rel="noopener" href="' + wasolicitud() + '"><b>Escribir a Víctor →</b></a>', [['Solo sin cargas', 'solo sin cargas'], ['Buscar remates', 'empezar de nuevo']]]; }],
     [/posesion|desalojo|ocupante|ocupado|inquilino|entrega del bien/, function () { return ['La <b>posesión</b> no siempre está garantizada: un inmueble rematado puede estar ocupado y la entrega puede requerir trámites. Hay que verificarlo en campo y en el expediente antes de ofertar. Si quieres, Víctor puede orientarte sobre un remate concreto.', [['Hablar con Víctor', 'asesoria'], ['Buscar remates', 'empezar de nuevo']]]; }],
     [/\bbase\b|tasacion|dos tercios|2\/3|descuento|por que (es|son) tan barat/, function () { return ['En los remates publicados aquí la <b>base es 2/3 de la tasación</b> (en un primer remate; si no hay postores puede haber convocatorias posteriores con rebaja). Es un precio de partida, no un precio final: otros postores pueden ofertar más. Revisa siempre cargas, posesión y estado real del inmueble: un precio bajo suele reflejar riesgos.', [['Ver los más baratos', 'lo mas barato'], ['Cargas y SUNARP', 'que son las cargas']]]; }],
-    [/alerta|avisame|avisar|notific|suscri|recibir|grupo|comunidad/, function () { return ['Puedes crear una <b>alerta personalizada</b> (ciudad, tipo, precio, área) en <a href="' + BASE + 'alertas/">venturalegal.pe/remates/alertas</a>. Se envía por WhatsApp a Víctor con tus criterios y tu autorización de datos. Por ahora es gratuito.', [['Crear mi alerta', 'abrir alertas'], ['Buscar ahora', 'empezar de nuevo']]]; }],
+    [/alerta|avisame|avisar|notific|suscri|recibir|grupo|comunidad/, function () { return ['Puedes crear una <b>alerta personalizada</b> (ciudad, tipo, precio, área) en <a href="' + BASE + 'alertas/">tramirapi.com/remates/alertas</a>. Se envía por WhatsApp a Víctor con tus criterios y tu autorización de datos. Por ahora es gratuito.', [['Crear mi alerta', 'abrir alertas'], ['Buscar ahora', 'empezar de nuevo']]]; }],
     [/asesor|abogado|victor|contacto|contactar|whatsapp|hablar con|llamar|cotiz|servicio|humano|persona/, function () { return ['Con gusto. Víctor Ventura (Director – Ventura Legal) puede orientarte en un remate: revisión de título y cargas, análisis de riesgos y acompañamiento durante el remate. Toca el enlace y se abre WhatsApp con tu consulta ya escrita: <a target="_blank" rel="noopener" href="' + wasolicitud() + '"><b>Abrir WhatsApp →</b></a>', [['Seguir buscando', 'empezar de nuevo']]]; }],
     [/gracias|genial|perfecto|excelente|buenazo/, function () { return ['¡Con gusto! Si quieres seguir viendo opciones, dime qué buscas; y si quieres que Víctor revise un remate, te derivo por WhatsApp.', CH_INICIO]; }],
     [/(^|\s)(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)(\s|$)/, function () { return ['¡Hola! Cuéntame qué buscas y dónde: por ejemplo, <i>«departamento en Miraflores»</i> o <i>«terreno en Piura hasta 80 mil soles»</i>.', CH_INICIO]; }],
@@ -562,7 +562,7 @@
     return (r ? 'Para el remate <b>N.° ' + esc(n) + '</b> (' + esc(r[1]) + ', ' + esc(r[2]) + ') puedes agendar una consulta con Víctor:' : 'Puedes agendar una consulta con Víctor sobre cualquier remate publicado:') + servHtml(r ? datosRemate(r) : null) + '<small style="color:#5A6470">' + SERV_NOTA + '</small>';
   }
   function wasolicitud(n) {
-    var t = 'Hola Víctor, escribo desde Robotín (venturalegal.pe/remates).';
+    var t = 'Hola Víctor, escribo desde Nano (tramirapi.com/remates).';
     if (n) { var r = D.remates.filter(function (x) { return x[0] === n; })[0]; t += ' Quiero apoyo con el remate N.° ' + n + (r ? ' (' + r[1] + ', ' + r[2] + ', base ' + money(r) + ')' : '') + '.'; }
     else { t += tiene(F) ? ' Estoy buscando: ' + resumenFiltro(F) + '.' : ' Quiero orientación sobre un remate judicial.'; if (last && last.length && tiene(F)) t += ' Me interesan, entre otros, los N.° ' + last.slice(0, 3).map(function (r) { return r[0]; }).join(', ') + '.'; }
     return wa(t);
@@ -582,7 +582,7 @@
     var ms = m.match(/^servicios\s*(\d{5})?$/);
     if (ms) { say(servicios(ms[1]), 450, ms[1] ? [['Ver ficha del ' + ms[1], 'remate ' + ms[1]], ['Seguir buscando', 'empezar de nuevo']] : [['Buscar remates', 'empezar de nuevo']]); return; }
     var mw = m.match(/^(asesoria|titulo)\s*(\d{5})?$/);
-    if (mw) { say('Te abro WhatsApp con un mensaje ya escrito para Víctor' + (mw[2] ? ' sobre el remate N.° ' + esc(mw[2]) : '') + '. Solo tienes que enviarlo.<br><a target="_blank" rel="noopener" href="' + wasolicitud(mw[2]) + '"><b>Abrir WhatsApp →</b></a><br><small style="color:#5A6470">Atiende Víctor Ventura personalmente; las respuestas de Robotín no constituyen asesoría legal.</small>', 400, [['Seguir buscando', 'empezar de nuevo']]); return; }
+    if (mw) { say('Te abro WhatsApp con un mensaje ya escrito para Víctor' + (mw[2] ? ' sobre el remate N.° ' + esc(mw[2]) : '') + '. Solo tienes que enviarlo.<br><a target="_blank" rel="noopener" href="' + wasolicitud(mw[2]) + '"><b>Abrir WhatsApp →</b></a><br><small style="color:#5A6470">Atiende Víctor Ventura personalmente; las respuestas de Nano no constituyen asesoría legal.</small>', 400, [['Seguir buscando', 'empezar de nuevo']]); return; }
     var o = parse(txt);
     if (o.n && !o.lug && !o.tipo && o.src !== 'sunat') { ficha(o.n); return; }
     var mS = m.match(/\b(\d{3,5})\b/);

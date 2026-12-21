@@ -27,6 +27,10 @@ def marca(s):
     s = re.sub(r'· Ventura Legal</title>', '· Tramirapi</title>', s)
     s = s.replace('content="Ventura Legal · Remates judiciales"', 'content="Tramirapi · Remates judiciales"')
     s = s.replace('asistente de remates judiciales de Ventura Legal', 'asistente de remates judiciales de Tramirapi')
+    # Nano, el perrito de Tramirapi, reemplaza a Robotín (decisión de Víctor, 20/12/2026)
+    s = s.replace('/remates/robotin/robotin.png', '/remates/robotin/nano.png').replace('/remates/robotin/robotin-s.png', '/remates/robotin/nano-s.png')
+    s = s.replace('robotin/robotin-og.jpg?v=1', 'robotin/nano-og.jpg?v=1').replace('robotin/robotin.js?v=11', 'robotin/robotin.js?v=12')
+    s = s.replace('Robotín, asistente de remates judiciales de Tramirapi', 'Nano, asistente de remates judiciales de Tramirapi').replace('Robotín', 'Nano')
     if '<link rel="icon"' not in s:
         s = s.replace('</head>', f'<link rel="icon" href="{MASCOTA}">\n</head>', 1)
     return s
