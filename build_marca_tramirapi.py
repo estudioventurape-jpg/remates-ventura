@@ -10,9 +10,11 @@ import re, os, glob
 SITIO = 'https://tramirapi.com/remates/'
 MASCOTA = '/remates/tramirapi-mascota.webp'
 
+LOGO = '/remates/tramirapi-logo.webp'
+# Logo horizontal elegido por Víctor el 20/12/2026 (opción A de Higgsfield: perrito en círculo azul + «tramirapi»)
 BRAND = ('<a class="brand" href="https://tramirapi.com/" title="Ir a la página principal de Tramirapi">'
-         f'<img src="{MASCOTA}" alt="" width="38" height="38" style="border-radius:50%">'
-         '<span>trami<b style="color:#2fae54;font-weight:inherit">rapi</b></span><small>Radar de remates</small></a>')
+         f'<img src="{LOGO}" alt="Tramirapi" width="108" height="36" style="width:auto;height:36px;border-radius:0">'
+         '<small>Radar de remates</small></a>')
 
 PIE_NM = '<div class="nm">Tramirapi · Remates judiciales</div>'
 PIE_CT = ('<div>Servicio legal a cargo de <a href="https://venturalegal.pe/" style="color:inherit">Ventura Legal</a>'
@@ -33,6 +35,8 @@ def marca(s):
     s = s.replace('Robotín, asistente de remates judiciales de Tramirapi', 'Nano, asistente de remates judiciales de Tramirapi').replace('Robotín', 'Nano')
     if '<link rel="icon"' not in s:
         s = s.replace('</head>', f'<link rel="icon" href="{MASCOTA}">\n</head>', 1)
+    if 'apple-touch-icon' not in s:
+        s = s.replace('</head>', '<link rel="apple-touch-icon" href="/remates/apple-touch-icon.png">\n</head>', 1)
     return s
 
 n = 0
