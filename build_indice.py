@@ -185,3 +185,6 @@ runpy.run_path('build_radar.py', run_name='__main__')
 # MARCA «Tramirapi» (decisión de Víctor, 20/12/2026): el radar se publica en tramirapi.com/remates.
 # Va al final, después del radar. Ver build_marca_tramirapi.py.
 runpy.run_path('build_marca_tramirapi.py', run_name='__main__')
+# VITRINA de tramirapi.com/remates (decisión de Víctor del 20/12/2026): el index.html de la raíz pasa a ser la vitrina
+# con todos los remates abiertos (REMAJU y SUNAT). El radar del día queda en /remates/AAAA-MM-DD/.
+runpy.run_path('build_vitrina.py', run_name='__main__')

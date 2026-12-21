@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Remates judiciales en el Perú — Tramirapi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casas, departamentos y terrenos en remate del Poder Judicial (REMAJU), SUNAT e INDECOPI, explicados en simple: precio base, cuánto necesitas para inscribirte, cargas y plazos. Pregúntale a Nano.">
+<link rel="canonical" href="https://tramirapi.com/remates/">
+<link rel="icon" href="/remates/tramirapi-mascota.webp">
+<link rel="apple-touch-icon" href="/remates/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tramirapi · Remates judiciales">
+<meta property="og:title" content="Remates judiciales en todo el Perú, explicados en simple — Tramirapi">
+<meta property="og:description" content="__N__ remates abiertos o por realizarse del Poder Judicial y SUNAT, con semáforo de cargas y calculadora. Pregúntale a Nano.">
+<meta property="og:url" content="https://tramirapi.com/remates/">
+<meta property="og:image" content="https://tramirapi.com/remates/robotin/nano-og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #fdfcfa; overflow-x: hidden; }
+  body { font-family: 'Instrument Sans', sans-serif; color: #16365c; -webkit-font-smoothing: antialiased; }
+  a { color: #2f6fb5; text-decoration: none; }
+  a:hover { color: #16365c; }
+  * { box-sizing: border-box; }
+  input, select, button, textarea { font-family: 'Instrument Sans', sans-serif; }
+  :focus-visible { outline: 3px solid #2f6fb5; outline-offset: 2px; border-radius: 6px; }
+  .lift { transition: transform .25s ease, box-shadow .25s ease; }
+  .btn { transition: background .2s ease, transform .15s ease; }
+  .btn:active { transform: scale(0.98); }
+  .nav-links { display: flex; gap: 26px; }
+  .grid-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .filtros { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 960px) { .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .filtros { grid-template-columns: minmax(0, 1fr); }
+  }
+  .nano-fab { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 10px; border: none; background: none; padding: 0; cursor: pointer; font-family: 'Instrument Sans', sans-serif; }
+  .nano-fab .burbuja { background: #16365c; color: #ffffff; border-radius: 14px; padding: 10px 14px; text-align: left; box-shadow: 0 10px 26px rgba(22,54,92,0.25); line-height: 1.25; }
+  .nano-fab img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #ffffff; background: #ffffff; box-shadow: 0 10px 24px rgba(22,54,92,0.28); animation: nanoFlota 3s ease-in-out infinite; }
+  @keyframes nanoFlota { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+  .nano-panel { position: fixed; right: 18px; bottom: 104px; z-index: 61; width: min(360px, calc(100vw - 36px)); background: #ffffff; border: 1px solid #e8e4dc; border-radius: 20px; box-shadow: 0 24px 60px rgba(22,54,92,0.22); overflow: hidden; }
+  @media (max-width: 720px) { .nano-fab .burbuja { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lift, .btn { transition: none !important; }
+    .nano-fab img { animation: none; }
+  }
+</style>
+</helmet>
+
+<div style="background: #fdfcfa;">
+
+  <!-- NAV (idéntico al home, con «Remates» activo) -->
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1160px; margin: 0 auto; padding: 18px 16px;">
+    <a href="/" style="display: flex; align-items: center; gap: 10px; color: #16365c;">
+      <img src="/remates/tramirapi-logo.webp" alt="Tramirapi" width="144" height="48" style="width: auto; height: 48px;">
+    </a>
+    <nav aria-label="Principal" style="display: flex; align-items: center; gap: 26px; font-size: 15px; font-weight: 500;">
+      <div class="nav-links">
+        <a href="/">Alertas legales</a>
+        <a href="/tramites.html">Trámites</a>
+        <a href="#buscar" aria-current="page" style="color: #16365c; font-weight: 600;">Remates</a>
+        <a href="#calculadora">¿Cuánto necesito?</a>
+        <a href="#como">Cómo participar</a>
+      </div>
+      <a class="btn" href="#alertas" style="background: #16365c; color: #ffffff; padding: 11px 20px; border-radius: 8px; font-weight: 600; white-space: nowrap;" style-hover="background: #2f6fb5; color: #ffffff;">Avísame de remates</a>
+    </nav>
+  </header>
+
+  <!-- 1. HERO + BUSCADOR -->
+  <section style="max-width: 1160px; margin: 0 auto; padding: 36px 16px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 44px; align-items: center;">
+    <div style="min-width: 0;">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: #eaf6ee; color: #1d7a3a; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #2fae54; display: inline-block; flex: none;"></span>
+        Remates judiciales · Actualizado cada día hábil
+      </div>
+      <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(34px, 4.8vw, 54px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; text-wrap: balance;">Casas, departamentos y terrenos en remate, <span style="color: #2fae54;">explicados en simple.</span></h1>
+      <p style="font-size: 18px; line-height: 1.6; color: #47617f; margin: 0 0 26px; max-width: 540px; text-wrap: pretty;">Te mostramos qué se remata en tu zona, cuánto dinero necesitas para participar y qué riesgos tiene cada inmueble antes de que pongas un sol.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a class="btn" href="#buscar" style="background: #2fae54; color: #ffffff; font-size: 16px; font-weight: 700; padding: 15px 26px; border-radius: 10px;" style-hover="background: #1d7a3a; color: #ffffff;">Ver remates abiertos</a>
+        <a class="btn" href="#como" style="background: #ffffff; color: #16365c; border: 1.5px solid #16365c; font-size: 16px; font-weight: 700; padding: 13.5px 22px; border-radius: 10px;" style-hover="background: #16365c; color: #ffffff;">Es mi primera vez</a>
+      </div>
+      <a href="https://tramirapi.com/remates/buscar/" style="display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600;">Ver remates cerrados y el buscador (desde noviembre de 2026) →</a>
+      <p style="font-size: 13px; color: #7a8ba0; margin: 16px 0 0; line-height: 1.5;">Fuentes: REMAJU (Poder Judicial), SUNAT e INDECOPI · Incluye todos los remates publicados desde el 11/12 cuya inscripción sigue abierta</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; min-width: 0;">
+      <div style="position: relative; width: 100%; max-width: 460px;">
+        <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 22px; box-shadow: 0 30px 70px rgba(22,54,92,0.12); padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f6fb5;">Remates abiertos al {{ resumen.hoyTxt }}</div>
+            <div style="font-size: 12px; color: #7a8ba0;">Todo el Perú</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.03em;">{{ resumen.total }}</div>
+            <div style="font-size: 15px; color: #47617f; line-height: 1.4;">remates abiertos o por realizarse<br><strong style="color: #16365c;">{{ resumen.hoyN }} cierran hoy</strong> · el último cierra el {{ resumen.ultimo }}</div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+            <sc-for list="{{ resumen.porTipo }}" as="t" hint-placeholder-count="4">
+              <div style="background: #f4f1ea; border-radius: 12px; padding: 12px 14px;">
+                <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700;">{{ t.n }}</div>
+                <div style="font-size: 13px; color: #47617f;">{{ t.nombre }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-size: 13px; color: #47617f; border-top: 1px solid #e8e4dc; padding-top: 12px; line-height: 1.5;"><strong style="color: #16365c;">Fuentes:</strong> {{ resumen.fuentesTexto }}<br><strong style="color: #16365c;">Convocatoria:</strong> {{ resumen.convTexto }}</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 600;">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: #eaf6ee; color: #1d7a3a; padding: 5px 10px; border-radius: 999px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2fae54;"></span>{{ resumen.verde }} con cargas simples</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: #fff4e5; color: #8a5a12; padding: 5px 10px; border-radius: 999px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #e9a23b;"></span>{{ resumen.amarillo }} por revisar</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: #fdeee6; color: #a33d16; padding: 5px 10px; border-radius: 999px;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #d64545;"></span>{{ resumen.rojo }} de alto riesgo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BUSCADOR Y FICHAS -->
+  <section id="buscar" style="background: #f4f1ea;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 56px 16px 72px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px;">
+        <div>
+          <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2f6fb5; margin: 0 0 10px;">Remates abiertos</p>
+          <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 0;">Encuentra el tuyo por zona y tipo.</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+          <span style="font-size: 14px; color: #47617f;" aria-live="polite">{{ fichasTexto }}</span>
+          <a class="btn" href="https://tramirapi.com/remates/buscar/" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #16365c; border: 1.5px solid #16365c; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 10px;" style-hover="background: #16365c; color: #ffffff;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Remates cerrados y buscador</a>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+        <div class="filtros">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="f-q" style="font-size: 13px; font-weight: 600;">Distrito o ciudad</label>
+            <input id="f-q" type="search" value="{{ filtro.q }}" onChange="{{ filtro.onQ }}" placeholder="Ej.: Callao, Chiclayo, La Molina" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="f-region" style="font-size: 13px; font-weight: 600;">Región</label>
+            <select id="f-region" value="{{ filtro.region }}" onChange="{{ filtro.onRegion }}" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+              <option value="">Todo el Perú</option>
+              <sc-for list="{{ regiones }}" as="g" hint-placeholder-count="8">
+                <option value="{{ g.nombre }}">{{ g.texto }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="f-riesgo" style="font-size: 13px; font-weight: 600;">Riesgo</label>
+            <select id="f-riesgo" value="{{ filtro.riesgo }}" onChange="{{ filtro.onRiesgo }}" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+              <option value="">Todos</option>
+              <option value="verde">Solo cargas simples</option>
+              <option value="noRojo">Sin alto riesgo</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="f-conv" style="font-size: 13px; font-weight: 600;">Convocatoria</label>
+            <select id="f-conv" value="{{ filtro.conv }}" onChange="{{ filtro.onConv }}" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+              <option value="">Todas</option>
+              <option value="1">Primera</option>
+              <option value="2">Segunda</option>
+              <option value="3">Tercera</option>
+            </select>
+          </div>
+        </div>
+        <div role="group" aria-label="Fuente del remate" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <span style="font-size: 13px; font-weight: 600; margin-right: 4px;">Fuente:</span>
+          <sc-for list="{{ fuentes }}" as="f" hint-placeholder-count="4">
+            <button type="button" class="btn" onClick="{{ f.onPick }}" aria-pressed="{{ f.activo }}" style="{{ f.estilo }}">{{ f.nombre }}</button>
+          </sc-for>
+        </div>
+        <div role="group" aria-label="Tipo de inmueble" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <span style="font-size: 13px; font-weight: 600; margin-right: 4px;">Tipo:</span>
+          <sc-for list="{{ tipos }}" as="t" hint-placeholder-count="5">
+            <button type="button" class="btn" onClick="{{ t.onPick }}" aria-pressed="{{ t.activo }}" style="{{ t.estilo }}">{{ t.nombre }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ sinResultados }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="background: #ffffff; border: 1px dashed #d8d2c6; border-radius: 16px; padding: 28px; text-align: center; color: #47617f; font-size: 15px; line-height: 1.6;">
+          No hay remates abiertos con esos filtros. <a href="#alertas" style="font-weight: 700;">Crea una alerta</a> y te avisamos cuando salga uno.
+        </div>
+      </sc-if>
+
+      <div class="grid-fichas">
+        <sc-for list="{{ fichas }}" as="r" hint-placeholder-count="6">
+          <article class="lift" style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;" style-hover="transform: translateY(-3px); box-shadow: 0 18px 44px rgba(22,54,92,0.10);">
+            <div style="background: #eaf1f9; padding: 16px 18px; display: flex; align-items: center; gap: 12px;">
+              <div aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 22px;">{{ r.icono }}</div>
+              <div style="min-width: 0; flex: 1;">
+                <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2f6fb5;">{{ r.cat }} · {{ r.region }}</div>
+                <div style="font-size: 15px; font-weight: 700; line-height: 1.3;">{{ r.lugar }}</div>
+              </div>
+              <span style="{{ r.fuenteEstilo }}">{{ r.fuenteTxt }}</span>
+            </div>
+            <div style="padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+              <h3 style="font-size: 16px; font-weight: 600; line-height: 1.4; margin: 0; color: #16365c;">{{ r.tipo }}</h3>
+              <div>
+                <div style="font-size: 12px; color: #7a8ba0; font-weight: 600;">Precio base</div>
+                <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;">{{ r.base }}</div>
+                <div style="font-size: 13px; color: #47617f;">Valor de tasación {{ r.tas }}</div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+                  <span style="{{ r.convEstilo }}">{{ r.convTxt }}</span>
+                  <span style="font-size: 12px; color: #7a8ba0;">{{ r.convNota }}</span>
+                </div>
+              </div>
+              <div style="{{ r.semEstilo }}">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span style="{{ r.semPunto }}"></span>{{ r.semTxt }}</div>
+                <div style="font-size: 13px; line-height: 1.45; margin-top: 4px;">{{ r.motivo }}</div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px;">
+                <div style="background: #f4f1ea; border-radius: 10px; padding: 10px 12px;">
+                  <div style="color: #7a8ba0; font-weight: 600;">{{ r.d1k }}</div>
+                  <div style="font-weight: 700; font-size: 15px;">{{ r.d1 }}</div>
+                  <div style="{{ r.plazoEstilo }}">{{ r.plazoTxt }}</div>
+                </div>
+                <div style="background: #f4f1ea; border-radius: 10px; padding: 10px 12px;">
+                  <div style="color: #7a8ba0; font-weight: 600;">{{ r.d2k }}</div>
+                  <div style="font-weight: 700; font-size: 15px;">{{ r.d2 }}</div>
+                  <div style="color: #47617f;">{{ r.d2s }}</div>
+                </div>
+              </div>
+              <sc-if value="{{ r.abierta }}" hint-placeholder-val="{{ false }}">
+                <dl style="margin: 0; padding: 12px 14px; background: #fdfcfa; border: 1px solid #e8e4dc; border-radius: 10px; font-size: 13px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px;">
+                  <sc-for list="{{ r.detalle }}" as="x" hint-placeholder-count="5">
+                    <div><dt style="display: inline; font-weight: 700;">{{ x.k }}: </dt><dd style="display: inline; margin: 0; color: #47617f;">{{ x.v }}</dd></div>
+                  </sc-for>
+                  <div><a href="{{ r.url }}" style="font-weight: 700;">{{ r.urlTxt }} →</a></div>
+                </dl>
+              </sc-if>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px;">
+                <button type="button" class="btn" onClick="{{ r.onToggle }}" aria-expanded="{{ r.abierta }}" style="background: #ffffff; color: #16365c; border: 1.5px solid #16365c; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 10px; cursor: pointer;">{{ r.toggleTxt }}</button>
+                <sc-if value="{{ r.esPJ }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="btn" onClick="{{ r.onCalcular }}" style="background: #eaf1f9; color: #16365c; border: none; font-size: 14px; font-weight: 700; padding: 11px 16px; border-radius: 10px; cursor: pointer;">Calcular</button>
+                </sc-if>
+                <a class="btn" href="{{ r.wa }}" style="background: #2fae54; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px 16px; border-radius: 10px;" style-hover="background: #1d7a3a; color: #ffffff;">Revisar antes de ofertar</a>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hayMas }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; justify-content: center; margin-top: 24px;">
+          <button type="button" class="btn" onClick="{{ onMas }}" style="background: #16365c; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 24px; border-radius: 10px; border: none; cursor: pointer;">{{ masTxt }}</button>
+        </div>
+      </sc-if>
+      <p style="font-size: 12px; line-height: 1.6; color: #7a8ba0; margin: 22px 0 0; text-wrap: pretty;">El semáforo es una lectura referencial y automática de Tramirapi sobre las cargas que publica REMAJU. REMAJU no informa quién ocupa el inmueble. Antes de ofertar, verifica la partida actualizada en SUNARP, la posesión y las bases del remate.</p>
+    </div>
+  </section>
+
+  <!-- 3. SEMÁFORO -->
+  <section style="max-width: 1160px; margin: 0 auto; padding: 72px 16px;">
+    <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2f6fb5; margin: 0 0 12px;">Cómo leer el semáforo</p>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 32px; max-width: 680px; text-wrap: pretty;">Lo barato puede salir caro. Mira primero qué arrastra el inmueble.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+      <div style="background: #eaf6ee; border: 1px solid #bfe3cc; border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1d7a3a; margin-bottom: 8px;"><span style="width: 14px; height: 14px; border-radius: 50%; background: #2fae54;"></span>Cargas simples</div>
+        <p style="font-size: 15px; line-height: 1.55; color: #2b4a33; margin: 0;">Solo figura la hipoteca o el embargo de quien pide el remate. Es el caso más limpio, pero igual revisa la partida y la ocupación.</p>
+      </div>
+      <div style="background: #fff4e5; border: 1px solid #f5d9a8; border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #8a5a12; margin-bottom: 8px;"><span style="width: 14px; height: 14px; border-radius: 50%; background: #e9a23b;"></span>Por revisar</div>
+        <p style="font-size: 15px; line-height: 1.55; color: #5e4313; margin: 0;">Hay otros embargos, datos incompletos o partidas que no coinciden. Puede ser una buena compra si se revisa antes con calma.</p>
+      </div>
+      <div style="background: #fdeee6; border: 1px solid #f3c9b4; border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #a33d16; margin-bottom: 8px;"><span style="width: 14px; height: 14px; border-radius: 50%; background: #d64545;"></span>Alto riesgo</div>
+        <p style="font-size: 15px; line-height: 1.55; color: #6b2a12; margin: 0;">Demandas de nulidad, inmueble no inscrito, derechos compartidos o deudas mayores que el valor. Solo con asesoría legal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CALCULADORA -->
+  <section id="calculadora" style="background: #16365c; color: #ffffff;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 72px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 44px; align-items: start;">
+      <div>
+        <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7db2e0; margin: 0 0 12px;">¿Cuánto necesito?</p>
+        <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: pretty;">Calcula el dinero que debes tener listo.</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: #b7c8dc; margin: 0 0 22px; max-width: 460px;">Para inscribirte pagas el oblaje (10 % de la tasación) y el arancel. Si ganas, el saldo se paga en 3 días hábiles, así que debes tenerlo disponible desde antes.</p>
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 460px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="c-remate" style="font-size: 14px; font-weight: 600;">Remate</label>
+            <select id="c-remate" value="{{ calc.id }}" onChange="{{ calc.onRemate }}" style="font-size: 15px; padding: 12px 14px; border: 1px solid #2c557f; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+              <sc-for list="{{ calc.opciones }}" as="o" hint-placeholder-count="5">
+                <option value="{{ o.id }}">{{ o.texto }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="c-oferta" style="font-size: 14px; font-weight: 600;">Tu oferta ({{ calc.mon }})</label>
+            <input id="c-oferta" type="number" inputMode="decimal" value="{{ calc.ofertaTxt }}" onChange="{{ calc.onOferta }}" style="font-size: 16px; padding: 12px 14px; border: 1px solid #2c557f; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+            <sc-if value="{{ calc.bajoBase }}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin: 0; font-size: 13px; color: #ffd2bf;">La oferta no puede ser menor que el precio base ({{ calc.baseTxt }}).</p>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <div style="background: #1f4470; border: 1px solid #2c557f; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 14px;" aria-live="polite">
+        <div style="font-size: 14px; color: #b7c8dc;">Remate {{ calc.id }} · {{ calc.lugar }}</div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2c557f;">
+          <div><div style="font-weight: 700;">1. Al inscribirte</div><div style="font-size: 13px; color: #b7c8dc;">Oblaje + arancel judicial</div></div>
+          <div style="text-align: right; font-weight: 700;">{{ calc.oblajeTxt }}<br><span style="font-size: 13px; color: #b7c8dc; font-weight: 500;">+ {{ calc.arancelTxt }}</span></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #2c557f;">
+          <div><div style="font-weight: 700;">2. Si ganas, en 3 días hábiles</div><div style="font-size: 13px; color: #b7c8dc;">Tu oferta menos el oblaje</div></div>
+          <div style="text-align: right; font-weight: 700;">{{ calc.saldoTxt }}</div>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline;">
+          <div style="font-weight: 700;">Total que debes tener</div>
+          <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; color: #58c377;">{{ calc.totalTxt }}</div>
+        </div>
+        <div style="font-size: 13px; color: #b7c8dc; line-height: 1.5;">Más el arancel en soles. Si no ganas, el oblaje se devuelve en 48 horas (Ley N.° 30229, art. 14). No incluye gastos registrales ni de toma de posesión.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CÓMO PARTICIPAR -->
+  <section id="como" style="max-width: 1160px; margin: 0 auto; padding: 72px 16px;">
+    <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2f6fb5; margin: 0 0 12px;">Cómo participar</p>
+    <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 32px;">Cinco pasos en REMAJU, sin ir al juzgado.</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+      <li style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 22px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: #2fae54; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">1</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">Inscríbete</h3>
+        <p style="font-size: 14px; line-height: 1.55; color: #47617f; margin: 0;">Con tu casilla electrónica del Poder Judicial, pagando el oblaje y el arancel.</p>
+      </li>
+      <li style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 22px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: #2fae54; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">2</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">Validación</h3>
+        <p style="font-size: 14px; line-height: 1.55; color: #47617f; margin: 0;">El juzgado revisa tu inscripción y te habilita como postor.</p>
+      </li>
+      <li style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 22px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: #2fae54; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">3</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">Ofertas en 24 horas</h3>
+        <p style="font-size: 14px; line-height: 1.55; color: #47617f; margin: 0;">Ofertas en línea durante un solo día. Gana la oferta más alta.</p>
+      </li>
+      <li style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 22px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: #2fae54; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">4</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">Paga el saldo</h3>
+        <p style="font-size: 14px; line-height: 1.55; color: #47617f; margin: 0;">En 3 días hábiles: tu oferta menos el oblaje que ya pagaste.</p>
+      </li>
+      <li style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 16px; padding: 22px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: #2fae54; color: #ffffff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">5</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 6px;">Adjudicación</h3>
+        <p style="font-size: 14px; line-height: 1.55; color: #47617f; margin: 0;">El juzgado valida el pago y te adjudica el inmueble. Luego viene la inscripción y la entrega.</p>
+      </li>
+    </ol>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 48px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 700; margin: 0 0 6px;">Preguntas frecuentes</h3>
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+          <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 14px; overflow: hidden;">
+            <button type="button" onClick="{{ f.toggle }}" aria-expanded="{{ f.abierta }}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px; text-align: left; background: transparent; border: none; cursor: pointer; padding: 18px 20px; font-size: 15px; font-weight: 700; color: #16365c;">
+              <span>{{ f.pregunta }}</span>
+              <span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #eaf1f9; color: #2f6fb5; display: flex; align-items: center; justify-content: center; font-size: 17px;">{{ f.icono }}</span>
+            </button>
+            <sc-if value="{{ f.abierta }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; padding: 0 20px 18px; font-size: 14px; line-height: 1.65; color: #47617f;">{{ f.respuesta }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background: #eaf1f9; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: inline-flex; align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2f6fb5; background: #ffffff; padding: 6px 12px; border-radius: 999px;">Revisión legal</div>
+        <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.02em;">Antes de depositar el oblaje, que lo revise un abogado.</h3>
+        <p style="font-size: 15px; line-height: 1.6; color: #47617f; margin: 0;">Conviene que revises la partida, el expediente, las cargas y la ocupación del inmueble que te interesa, y que un abogado te diga si conviene ofertar.</p>
+        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700;">Consulta inicial S/ 125</div>
+        <a class="btn" href="https://wa.me/51927995630?text=Hola%20V%C3%ADctor%2C%20quiero%20revisar%20un%20remate%20antes%20de%20ofertar" style="align-self: flex-start; background: #16365c; color: #ffffff; font-size: 15px; font-weight: 700; padding: 13px 22px; border-radius: 10px;" style-hover="background: #2f6fb5; color: #ffffff;">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ALERTAS -->
+  <section id="alertas" style="background: #f4f1ea;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 72px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 44px; align-items: start;">
+      <div>
+        <p style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2f6fb5; margin: 0 0 12px;">Alertas de remates</p>
+        <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: pretty;">Dinos qué buscas y te avisamos cuando salga.</h2>
+        <p style="font-size: 16px; line-height: 1.6; color: #47617f; margin: 0 0 22px; max-width: 460px;">Los remates duran pocos días de inscripción. Con una alerta te enteras el mismo día en que se publican.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 460px;">
+          <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 14px; padding: 18px;">
+            <div style="font-weight: 700; margin-bottom: 4px;">Gratis</div>
+            <div style="font-size: 14px; color: #47617f; line-height: 1.5;">Aviso por correo cuando salga un remate que coincida con lo que buscas.</div>
+          </div>
+          <div style="background: #16365c; color: #ffffff; border-radius: 14px; padding: 18px;">
+            <div style="font-weight: 700; margin-bottom: 4px;">Pro <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: #2fae54; color: #ffffff; padding: 2px 7px; border-radius: 999px; margin-left: 4px;">Próximamente</span></div>
+            <div style="font-size: 14px; color: #b7c8dc; line-height: 1.5;">Aviso por WhatsApp el mismo día, con el semáforo y el cálculo listo.</div>
+          </div>
+        </div>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e8e4dc; border-radius: 20px; padding: 26px;">
+        <sc-if value="{{ alerta.enviada }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 12px 0;">
+            <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 86px; height: 86px; border-radius: 50%; border: 3px solid #eaf6ee; transform: rotate(-8deg);">
+            <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; margin: 0;">Alerta creada</h3>
+            <p style="font-size: 15px; line-height: 1.6; color: #47617f; margin: 0; max-width: 360px;">Te avisaremos a {{ alerta.email }} cuando salga {{ alerta.resumen }}.</p>
+            <button type="button" onClick="{{ alerta.onOtra }}" style="background: transparent; border: none; color: #2f6fb5; font-weight: 700; cursor: pointer; font-size: 15px; text-decoration: underline;">Crear otra alerta</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ alerta.mostrarForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ alerta.onSubmit }}" novalidate="{{ true }}" style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="a-nombre" style="font-size: 14px; font-weight: 600;">Tu nombre</label>
+                <input id="a-nombre" type="text" value="{{ alerta.nombre }}" onChange="{{ alerta.onNombre }}" autoComplete="name" style="font-size: 15px; padding: 12px 14px; border: 1px solid {{ alerta.bordeNombre }}; border-radius: 10px; color: #16365c; width: 100%;">
+                <sc-if value="{{ alerta.errNombre }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; color: #b4471b;">Escribe tu nombre.</p></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="a-email" style="font-size: 14px; font-weight: 600;">Tu correo</label>
+                <input id="a-email" type="email" value="{{ alerta.email }}" onChange="{{ alerta.onEmail }}" placeholder="tucorreo@ejemplo.com" autoComplete="email" style="font-size: 15px; padding: 12px 14px; border: 1px solid {{ alerta.bordeEmail }}; border-radius: 10px; color: #16365c; width: 100%;">
+                <sc-if value="{{ alerta.errEmail }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; color: #b4471b;">Escribe un correo válido.</p></sc-if>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="a-zona" style="font-size: 14px; font-weight: 600;">Zona</label>
+                <input id="a-zona" type="text" value="{{ alerta.zona }}" onChange="{{ alerta.onZona }}" placeholder="Ej.: Surco, Arequipa" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; width: 100%;">
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="a-tipo" style="font-size: 14px; font-weight: 600;">Tipo</label>
+                <select id="a-tipo" value="{{ alerta.tipo }}" onChange="{{ alerta.onTipo }}" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; background: #ffffff; width: 100%;">
+                  <option value="cualquier inmueble">Cualquiera</option>
+                  <option value="una casa">Casa</option>
+                  <option value="un departamento">Departamento</option>
+                  <option value="un terreno">Terreno</option>
+                  <option value="un local">Local</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="a-max" style="font-size: 14px; font-weight: 600;">Precio base máximo (opcional)</label>
+              <input id="a-max" type="text" value="{{ alerta.max }}" onChange="{{ alerta.onMax }}" placeholder="Ej.: US$ 120,000 o S/ 300,000" style="font-size: 15px; padding: 12px 14px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c; width: 100%;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label for="a-wa" style="font-size: 14px; font-weight: 600;">Tu WhatsApp (opcional)</label>
+              <input id="a-wa" type="tel" value="{{ alerta.wa }}" onChange="{{ alerta.onWa }}" placeholder="+51 999 999 999" autoComplete="tel" style="font-size: 15px; padding: 12px 14px; border: 1px solid {{ alerta.bordeWa }}; border-radius: 10px; color: #16365c; width: 100%;">
+              <sc-if value="{{ alerta.errWa }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; color: #b4471b;">Revisa el número: debe tener 9 dígitos.</p></sc-if>
+            </div>
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: #47617f; cursor: pointer;">
+              <input type="checkbox" checked="{{ alerta.ok }}" onChange="{{ alerta.onOk }}" style="width: 18px; height: 18px; margin: 2px 0 0; accent-color: #2fae54; flex: none;">
+              <span>Autorizo el tratamiento de mis datos para recibir alertas (Ley N.° 29733). Puedo darme de baja cuando quiera.</span>
+            </label>
+            <sc-if value="{{ alerta.errOk }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0 0 0 28px; font-size: 13px; color: #b4471b;">Para avisarte necesitamos tu autorización.</p></sc-if>
+            <sc-if value="{{ alerta.hayErrSrv }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; color: #b4471b;">{{ alerta.errSrv }} <a href="https://wa.me/51927995630?text=Hola%20V%C3%ADctor%2C%20quiero%20una%20alerta%20de%20remates%20(tramirapi.com%2Fremates)." style="font-weight: 700;">Escríbenos por WhatsApp</a>.</p></sc-if>
+            <button class="btn" type="submit" disabled="{{ alerta.enviando }}" style="background: #2fae54; color: #ffffff; font-size: 16px; font-weight: 700; padding: 15px 24px; border-radius: 10px; border: none; cursor: pointer; width: 100%;" style-hover="background: #1d7a3a;">{{ alerta.botonTxt }}</button>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid #e8e4dc;">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 40px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #dce8f4;">
+          <img src="/remates/tramirapi-logo.webp" alt="Tramirapi" width="120" height="40" style="width: auto; height: 40px;">
+        </div>
+        <p style="font-size: 13px; color: #7a8ba0; margin: 0; line-height: 1.6; max-width: 300px;">Información referencial tomada de REMAJU, SUNAT e INDECOPI. No constituye asesoría legal ni de inversión. Servicio legal a cargo de Ventura Legal.</p>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a8ba0; margin-bottom: 12px;">Servicios</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500;">
+          <a href="/">Alertas legales</a>
+          <a href="/tramites.html">Trámites</a>
+          <a href="#buscar">Remates judiciales</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a8ba0; margin-bottom: 12px;">Remates</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500;">
+          <a href="#buscar">Poder Judicial (REMAJU)</a>
+          <a href="__RADAR__">Radar del día (REMAJU)</a>
+          <a href="https://tramirapi.com/remates/sunat/">SUNAT</a>
+          <a href="https://tramirapi.com/remates/indecopi/">INDECOPI</a>
+          <a href="https://tramirapi.com/remates/buscar/">Remates cerrados y buscador</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a8ba0; margin-bottom: 12px;">Contacto</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500;">
+          <a href="https://wa.me/51927995630">WhatsApp 927 995 630</a>
+          <a href="mailto:victor@venturalegal.pe">victor@venturalegal.pe</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1160px; margin: 0 auto; padding: 0 16px 28px; font-size: 12px; color: #7a8ba0;">© 2026 Tramirapi. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- NANO, asistente de remates -->
+  <sc-if value="{{ nano.abierto }}" hint-placeholder-val="{{ false }}">
+    <div class="nano-panel" role="dialog" aria-label="Chat con Nano">
+      <div style="background: #16365c; color: #ffffff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;">
+        <img src="/remates/tramirapi-mascota.webp" alt="" style="width: 44px; height: 44px; border-radius: 50%; background: #ffffff; border: 2px solid #ffffff;">
+        <div style="flex: 1; min-width: 0;"><div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px;">Nano</div><div style="font-size: 12px; color: #b7c8dc;">Asistente de remates · REMAJU, SUNAT e INDECOPI</div></div>
+        <button type="button" onClick="{{ nano.onCerrar }}" aria-label="Cerrar el chat con Nano" style="background: transparent; border: none; color: #ffffff; font-size: 22px; cursor: pointer; line-height: 1;">×</button>
+      </div>
+      <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #fdfcfa;">
+        <div id="nano-msgs" style="display: flex; flex-direction: column; gap: 10px; max-height: 340px; overflow-y: auto;" aria-live="polite">
+          <sc-for list="{{ nano.mensajes }}" as="m" hint-placeholder-count="1">
+            <div style="{{ m.estilo }}">
+              <div style="white-space: pre-line;">{{ m.texto }}</div>
+              <sc-if value="{{ m.hayRes }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                  <sc-for list="{{ m.res }}" as="x" hint-placeholder-count="3">
+                    <button type="button" onClick="{{ x.onVer }}" style="text-align: left; background: #f4f1ea; border: 1px solid #e8e4dc; border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 13px; color: #16365c; line-height: 1.35;">
+                      <strong>{{ x.titulo }}</strong><br><span style="color: #47617f;">{{ x.sub }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.hayAccion }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="btn" onClick="{{ m.onAccion }}" style="margin-top: 8px; background: #16365c; color: #ffffff; border: none; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 8px; cursor: pointer;">{{ m.accion }}</button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <label for="nano-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Escríbele a Nano qué buscas</label>
+        <form onSubmit="{{ nano.onBuscar }}" style="display: flex; gap: 8px;">
+          <input id="nano-q" type="text" value="{{ nano.q }}" onChange="{{ nano.onQ }}" placeholder="Ej.: casas en Cajamarca, remates de SUNAT" style="flex: 1; min-width: 0; font-size: 14px; padding: 11px 12px; border: 1px solid #d8d2c6; border-radius: 10px; color: #16365c;">
+          <button type="submit" class="btn" style="background: #2fae54; color: #ffffff; border: none; font-size: 14px; font-weight: 700; padding: 0 14px; border-radius: 10px; cursor: pointer;">Enviar</button>
+        </form>
+        <p style="margin: 0; font-size: 12px; color: #7a8ba0; line-height: 1.5;">Nano te muestra lo publicado. Para una opinión legal, <a href="https://wa.me/51927995630?text=Hola%20V%C3%ADctor%2C%20escribo%20desde%20Nano%20(tramirapi.com%2Fremates)." style="font-weight: 700;">habla con un abogado de Ventura Legal</a>.</p>
+      </div>
+    </div>
+  </sc-if>
+  <button type="button" class="nano-fab" onClick="{{ nano.onAlternar }}" aria-expanded="{{ nano.abierto }}" aria-label="Conversar con Nano, asistente de remates">
+    <span class="burbuja"><span style="display: block; font-size: 12px; color: #b7c8dc;">¿Buscas un remate?</span><strong style="font-size: 15px;">Pregúntale a Nano</strong></span>
+    <img src="/remates/robotin/nano-ladra.gif" alt="">
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // La fecha se toma en el navegador (hora de Lima): fines de semana y feriados no hay reconstrucción diaria,
+  // así que aquí se ocultan los remates cuya inscripción ya cerró. __HOY__ es la fecha de la última reconstrucción.
+  hoy = (() => { try { const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return d > '__HOY__' ? d : '__HOY__'; } catch (e) { return '__HOY__'; } })();
+  datos = (__DATOS__).filter(r => r.cierre >= this.hoy);
+  indecopi = __INDECOPI__;
+  state = {
+    q: '', region: '', riesgo: '', tipo: '', conv: '', fuente: '', ver: 12, nano: false, nanoQ: '', chat: [], abiertas: {},
+    calcId: '', oferta: null, faq: 0,
+    alerta: { nombre: '', email: '', zona: '', tipo: 'cualquier inmueble', max: '', wa: '', ok: false, err: {}, enviada: false, enviando: false, errSrv: '' },
+  };
+  fmt(mon, v) { return mon + ' ' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  sinTildes(t) { return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  ir(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  nanoFiltro(patch, destino) { this.setState({ q: '', region: '', riesgo: '', tipo: '', conv: '', fuente: '', ver: 12, nano: false, ...patch }); this.ir(destino || 'buscar'); }
+  lugares() {
+    if (this._lug) return this._lug;
+    const m = new Map();
+    this.datos.forEach(r => {
+      m.set(this.sinTildes(r.region), { region: r.region });
+      r.lugar.replace(/[()]/g, ',').split(',').map(x => x.trim()).filter(x => x.length > 2).forEach(x => { const k = this.sinTildes(x); if (!m.has(k)) m.set(k, { q: x }); });
+    });
+    m.set('ancash', { region: 'Áncash' }); m.set('chimbote', { q: 'Chimbote' });
+    this._lug = [...m.entries()].sort((a, b) => b[0].length - a[0].length);
+    return this._lug;
+  }
+  nanoResponder(texto) {
+    const t = ' ' + this.sinTildes(texto).replace(/[¿?¡!.,;]/g, ' ') + ' ';
+    const has = (re) => re.test(t);
+    const f = {}; const partes = []; let tipoP = '';
+    if (has(/ hola | buenas | buen dia /) && t.trim().split(/\s+/).length <= 3) return { texto: '¡Hola! Dime qué buscas: una ciudad o distrito, un tipo de inmueble (casa, departamento, terreno) o una fuente (REMAJU, SUNAT o INDECOPI).' };
+    if (has(/cuanto necesito|cuanto dinero|oblaje|arancel|calcul/)) return { texto: 'Para inscribirte en un remate judicial pagas el oblaje (10 % de la tasación) y el arancel. Si ganas, pagas el saldo en 3 días hábiles. Te llevo a la calculadora.', accion: 'Abrir la calculadora', ir: 'calculadora' };
+    if (has(/primera vez|como particip|como compro|pasos|requisitos/)) return { texto: 'Se participa en 5 pasos: inscripción, validación, ofertas en 24 horas, pago del saldo y adjudicación. Te muestro la guía.', accion: 'Ver cómo participar', ir: 'como' };
+    if (has(/abogado|asesor|consulta legal|ayuda legal|ventura/)) return { texto: 'Un abogado de Ventura Legal puede revisar el remate que te interesa antes de que ofertes (consulta inicial S/ 125).', accion: 'Escribir por WhatsApp', wa: true };
+    if (has(/sunat|tributari/)) { f.fuente = 'SUNAT'; partes.push('de SUNAT'); }
+    else if (has(/indecopi/)) { f.fuente = 'INDECOPI'; partes.push('de INDECOPI'); }
+    else if (has(/remaju|poder judicial|judiciales del pj|juzgado/)) { f.fuente = 'REMAJU'; partes.push('del Poder Judicial (REMAJU)'); }
+    if (has(/ casa| casas| vivienda/)) { f.tipo = 'Casa'; tipoP = 'casas'; }
+    else if (has(/ depa| departamento| dpto/)) { f.tipo = 'Departamento'; tipoP = 'departamentos'; }
+    else if (has(/terreno|lote|parcela|chacra|predio rural/)) { f.tipo = 'Terreno'; tipoP = 'terrenos'; }
+    else if (has(/ local| tienda| oficina/)) { f.tipo = 'Local'; tipoP = 'locales'; }
+    else if (has(/cochera|estacionamiento|deposito|almacen/)) { f.tipo = 'Otros'; tipoP = 'cocheras y depósitos'; }
+    if (has(/sin cargas|limpio|seguro|sin riesgo|cargas simples/)) { f.riesgo = 'verde'; partes.push('con cargas simples'); }
+    if (has(/segunda convocatoria| segunda | 2da | 2\.a /)) { f.conv = '2'; partes.push('en segunda convocatoria'); }
+    else if (has(/tercera convocatoria| tercera | 3ra /)) { f.conv = '3'; partes.push('en tercera convocatoria'); }
+    let lugar = null;
+    for (const [k, v] of this.lugares()) { if (t.includes(' ' + k + ' ')) { lugar = v; break; } }
+    if (!lugar) {
+      const otros = ['amazonas', 'apurimac', 'ayacucho', 'huancavelica', 'huanuco', 'madre de dios', 'piura', 'puno', 'san martin', 'tacna', 'tumbes', 'loreto', 'ucayali', 'pasco', 'cusco', 'junin', 'ica', 'moquegua', 'cajamarca', 'lambayeque', 'la libertad', 'ancash', 'arequipa', 'callao', 'lima', 'trujillo', 'chiclayo', 'huancayo', 'iquitos', 'pucallpa', 'juliaca', 'tarapoto', 'sullana', 'chachapoyas', 'abancay', 'huaraz', 'puerto maldonado', 'moyobamba', 'tingo maria', 'jaen', 'huacho', 'surco', 'miraflores', 'san isidro', 'san borja', 'la molina', 'barranco', 'chorrillos', 'ate', 'comas', 'los olivos', 'san miguel', 'lince', 'jesus maria', 'pueblo libre', 'magdalena', 'surquillo'];
+      const desconocido = otros.find(k => t.includes(' ' + k + ' '));
+      if (desconocido) return { texto: 'Ahora no hay remates abiertos ' + (tipoP ? 'de ' + tipoP + ' ' : '') + 'en ' + desconocido.replace(/\b\w/g, c => c.toUpperCase()) + '. Si quieres, crea una alerta y te aviso cuando salga uno.', accion: 'Crear una alerta', ir: 'alertas' };
+    }
+    if (lugar) { if (lugar.region) f.region = lugar.region; else f.q = lugar.q; partes.push('en ' + (lugar.region || lugar.q)); }
+    let max = null, mon = null;
+    const mm = t.match(/(menos de|hasta|maximo|por debajo de|menor a)\s*(s\/|us\$|\$)?\s*([\d.,]+)\s*(mil|k)?/);
+    if (mm) { max = parseFloat(mm[3].replace(/,/g, '')) * (mm[4] ? 1000 : 1); mon = /dolar|us\$|\$/.test(t) ? 'US$' : (/sol|s\//.test(t) ? 'S/' : null); partes.push('con base hasta ' + (mon || '') + ' ' + max.toLocaleString('en-US')); }
+    const urg = has(/cierra hoy| hoy | manana|urgente|ultimo dia/);
+    if (urg) partes.push('que cierran hoy o mañana');
+    if (!partes.length && !tipoP) return { texto: 'No entendí bien. Prueba con algo como: «casas en Cajamarca», «remates de SUNAT», «terrenos en Arequipa», «departamentos en Lima sin cargas» o «casas hasta 50 mil dólares».' };
+    const qn = f.q ? this.sinTildes(f.q) : '';
+    const ok = (r, ff) => (!ff.fuente || r.fuente === ff.fuente) && (!ff.region || r.region === ff.region) && (!qn || !ff.q || this.sinTildes(r.lugar + ' ' + r.dir).includes(qn)) &&
+      (!ff.tipo || (ff.tipo === 'Otros' ? (r.cat === 'Estacionamiento' || r.cat === 'Otro') : r.cat === ff.tipo)) && (!ff.riesgo || r.sem === ff.riesgo) && (!ff.conv || String(r.conv) === ff.conv) &&
+      (max == null || ((!mon || r.mon === mon) && r.baseN <= max)) && (!urg || this.dias(r.cierre) <= 1);
+    const res = this.datos.filter(r => ok(r, f));
+    const desc = ((tipoP || 'remates') + ' ' + partes.join(' ')).trim();
+    if (f.fuente === 'INDECOPI' && !res.length) return { texto: 'Hoy INDECOPI no tiene remates vigentes. Publica sus catálogos pocos días antes de cada remate; puedes ver los anteriores en la sección de INDECOPI.', accion: 'Ver remates de INDECOPI', url: 'https://tramirapi.com/remates/indecopi/' };
+    if (!res.length) {
+      const sinTipo = lugar ? this.datos.filter(r => ok(r, { region: f.region, q: f.q })).length : 0;
+      return { texto: 'Ahora no hay ' + desc + ' con inscripción abierta.' + (sinTipo ? ' Pero en ' + (lugar.region || lugar.q) + ' hay ' + sinTipo + ' remate' + (sinTipo > 1 ? 's' : '') + ' de otro tipo o fuente.' : '') + ' Si quieres, crea una alerta y te aviso cuando salga uno.',
+        accion: sinTipo ? 'Ver lo que hay en ' + (lugar.region || lugar.q) : 'Crear una alerta', filtro: sinTipo ? { region: f.region || '', q: f.q || '' } : null, ir: sinTipo ? null : 'alertas' };
+    }
+    const porFuente = ['REMAJU', 'SUNAT'].map(k => [k, res.filter(r => r.fuente === k).length]).filter(x => x[1]);
+    const detalleF = f.fuente ? '' : ' (' + porFuente.map(x => x[1] + ' de ' + (x[0] === 'REMAJU' ? 'REMAJU' : 'SUNAT')).join(' y ') + ')';
+    const descN = res.length === 1 ? desc.replace(/^casas/, 'casa').replace(/^departamentos/, 'departamento').replace(/^terrenos/, 'terreno').replace(/^locales/, 'local').replace(/^remates/, 'remate') : desc;
+    return { texto: 'Encontré ' + res.length + ' ' + descN + detalleF + '. ' + (res.length > 3 ? 'Estos son los que cierran primero:' : 'Aquí están:'),
+      ids: res.slice(0, 3).map(r => r.id), accion: res.length > 3 ? 'Ver los ' + res.length + ' en el listado' : 'Verlos en el listado', filtro: f, tipoTxt: f.tipo };
+  }
+  enviarNano(texto) {
+    if (!texto.trim()) return;
+    const resp = this.nanoResponder(texto);
+    this.setState(st => ({ nanoQ: '', chat: [...st.chat, { de: 'yo', texto }, { de: 'nano', ...resp }] }));
+    setTimeout(() => { const el = document.getElementById('nano-msgs'); if (el) el.scrollTop = el.scrollHeight; }, 50);
+  }
+  dias(iso) { return Math.round((new Date(iso + 'T12:00:00') - new Date(this.hoy + 'T12:00:00')) / 864e5); }
+  setAlerta(patch) { this.setState(s => ({ alerta: { ...s.alerta, ...patch } })); }
+  enviarAlerta() {
+    const a = this.state.alerta, err = {};
+    const tel = a.wa.replace(/\D/g, '');
+    if (a.nombre.trim().length < 2) err.nombre = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email.trim())) err.email = true;
+    if (tel && tel.length < 9) err.wa = true;
+    if (!a.ok) err.ok = true;
+    if (Object.keys(err).length) { this.setAlerta({ err, errSrv: '' }); return; }
+    const tipos = { 'una casa': ['casa'], 'un departamento': ['departamento'], 'un terreno': ['terreno'], 'un local': ['local'] }[a.tipo] || [];
+    const mx = a.max.replace(/,/g, '').match(/([\d.]+)\s*(mil|k)?/i);
+    const max = mx ? parseFloat(mx[1]) * (mx[2] ? 1000 : 1) : null;
+    const mon = /us\$|\$|d[oó]lar/i.test(a.max) ? 'US$' : (/s\/|sol/i.test(a.max) ? 'S/' : '');
+    this.setAlerta({ err: {}, enviando: true, errSrv: '' });
+    fetch('/remates/alertas/registrar.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: a.nombre.trim(), email: a.email.trim(), tel, zona: a.zona.trim(), sub: '', tipos, mon, max, sc: false, semanal: false, consentimiento: true, web: '' }) })
+      .then(r => r.json()).then(j => { if (j && j.ok) this.setAlerta({ enviando: false, enviada: true }); else this.setAlerta({ enviando: false, errSrv: (j && j.msg) || 'No pudimos registrar tu alerta.' }); })
+      .catch(() => this.setAlerta({ enviando: false, errSrv: 'No pudimos registrar tu alerta en este momento.' }));
+  }
+  renderVals() {
+    const s = this.state;
+    const iconos = { Casa: '🏠', Departamento: '🏢', Terreno: '🌄', Local: '🏪', Estacionamiento: '🚗', Otro: '🏭' };
+    const dm = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+    const dias = (iso) => Math.round((new Date(iso + 'T12:00:00') - new Date(this.hoy + 'T12:00:00')) / 864e5);
+    const plazo = (iso) => { const n = dias(iso);
+      if (n <= 0) return { txt: 'Cierra hoy', estilo: 'font-size: 12px; font-weight: 700; color: #a33d16; margin-top: 2px;' };
+      if (n === 1) return { txt: 'Cierra mañana', estilo: 'font-size: 12px; font-weight: 700; color: #8a5a12; margin-top: 2px;' };
+      return { txt: 'Quedan ' + n + ' días', estilo: 'font-size: 12px; font-weight: 600; color: #47617f; margin-top: 2px;' }; };
+    const semaforo = {
+      verde: { txt: 'Cargas simples', fondo: '#eaf6ee', borde: '#bfe3cc', color: '#1d7a3a', punto: '#2fae54' },
+      amarillo: { txt: 'Por revisar', fondo: '#fff4e5', borde: '#f5d9a8', color: '#8a5a12', punto: '#e9a23b' },
+      rojo: { txt: 'Alto riesgo', fondo: '#fdeee6', borde: '#f3c9b4', color: '#a33d16', punto: '#d64545' },
+    };
+    const convs = {
+      1: { corto: '1.ª convocatoria', largo: 'Primera (la base es 2/3 de la tasación)', nota: 'Base: 2/3 de la tasación', fondo: '#eaf1f9', color: '#20508a' },
+      2: { corto: '2.ª convocatoria', largo: 'Segunda (la base se reduce respecto de la primera)', nota: 'Base rebajada', fondo: '#eaf6ee', color: '#1d7a3a' },
+      3: { corto: '3.ª convocatoria', largo: 'Tercera (la base se reduce otra vez)', nota: 'Base rebajada otra vez', fondo: '#2fae54', color: '#ffffff' },
+      0: { corto: 'Convocatoria por confirmar', largo: 'El aviso no la indica', nota: 'Revisa el aviso oficial', fondo: '#f4f1ea', color: '#47617f' },
+    };
+    const fuentesInfo = {
+      REMAJU: { txt: 'Poder Judicial', fondo: '#16365c', color: '#ffffff' },
+      SUNAT: { txt: 'SUNAT', fondo: '#e9a23b', color: '#16365c' },
+      INDECOPI: { txt: 'INDECOPI', fondo: '#7a4fb5', color: '#ffffff' },
+    };
+    const q = this.sinTildes(s.q.trim());
+    const lista = this.datos.filter(r =>
+      (!q || this.sinTildes(r.id + ' ' + r.lugar + ' ' + r.dir + ' ' + r.region).includes(q)) &&
+      (!s.fuente || r.fuente === s.fuente) &&
+      (!s.region || r.region === s.region) &&
+      (!s.tipo || (s.tipo === 'Otros' ? (r.cat === 'Estacionamiento' || r.cat === 'Otro') : r.cat === s.tipo)) &&
+      (!s.riesgo || (s.riesgo === 'verde' ? r.sem === 'verde' : r.sem !== 'rojo')) &&
+      (!s.conv || String(r.conv) === s.conv));
+    const cuenta = (c) => this.datos.filter(r => r.cat === c).length;
+    const pjs = this.datos.filter(r => r.fuente === 'REMAJU');
+    const sel = pjs.find(r => r.id === s.calcId) || pjs[0];
+    const regiones = [...new Set(this.datos.map(r => r.region))].sort((a, b) => a.localeCompare(b, 'es'));
+    const oferta = s.oferta == null ? sel.baseN : s.oferta;
+    const bajoBase = oferta < sel.baseN - 0.005;
+    const saldo = Math.max(0, oferta - sel.oblN);
+    const pill = (activo) => 'font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (activo ? '#16365c; background: #16365c; color: #ffffff;' : '#d8d2c6; background: #ffffff; color: #47617f;');
+    const faqs = [
+      { q: '¿Puedo comprar con un crédito hipotecario?', a: 'Es difícil, porque el saldo se paga en 3 días hábiles después de ganar. Lo usual es tener el dinero o un financiamiento ya aprobado antes de inscribirte. Consúltalo con tu banco.' },
+      { q: '¿Qué pasa si el inmueble está ocupado?', a: 'REMAJU no informa quién ocupa el inmueble. Si está ocupado, después de la adjudicación se pide al juzgado la entrega, lo que puede tomar tiempo. Por eso conviene verificar la posesión antes de ofertar.' },
+      { q: '¿Qué es primera, segunda o tercera convocatoria?', a: 'Es la vez en que el juzgado ofrece el inmueble. En primera convocatoria la base es 2/3 de la tasación. Si nadie oferta, se convoca de nuevo con una base más baja; por eso los remates en segunda y tercera convocatoria suelen tener mejores precios. Confirma la base en el aviso oficial de cada remate.' },
+      { q: '¿Si no gano, me devuelven el oblaje?', a: 'Sí. Si no ganas, el oblaje se devuelve en 48 horas (Ley N.° 30229, art. 14).' },
+      { q: '¿Las deudas del inmueble pasan al comprador?', a: 'Depende de cada caso: hay cargas que se levantan con la adjudicación y otras que pueden seguir. Por eso el semáforo te dice cuáles revisar y conviene que un abogado lo confirme antes de ofertar.' },
+    ];
+    const a = s.alerta;
+    return {
+      nano: {
+        abierto: s.nano, q: s.nanoQ,
+        mensajes: [{ de: 'nano', texto: '¡Hola! Soy Nano, el perrito de Tramirapi. Hoy sigo ' + this.datos.length + ' remates abiertos o por realizarse: ' + pjs.length + ' del Poder Judicial (REMAJU) y ' + this.datos.filter(r => r.fuente === 'SUNAT').length + ' de SUNAT. ' + (this.indecopi ? 'INDECOPI tiene ' + this.indecopi + ' remate(s) próximos: míralos en su sección. ' : 'INDECOPI no tiene remates vigentes. ') + '¿Qué buscas? Escríbeme una ciudad, un tipo de inmueble o una fuente.' }, ...s.chat].map(m => ({
+          texto: m.texto,
+          estilo: m.de === 'yo' ? 'align-self: flex-end; max-width: 85%; background: #16365c; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 9px 12px; font-size: 14px; line-height: 1.45;' : 'align-self: flex-start; max-width: 92%; background: #ffffff; border: 1px solid #e8e4dc; color: #16365c; border-radius: 14px 14px 14px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.5;',
+          hayRes: !!(m.ids && m.ids.length),
+          res: (m.ids || []).map(id => { const r = this.datos.find(x => x.id === id); return { titulo: (fuentesInfo[r.fuente].txt) + ' · ' + r.cat + ' en ' + r.lugar, sub: 'Base ' + r.base + ' · ' + (r.fuente === 'SUNAT' ? 'remate el ' : 'inscripción hasta ') + dm(r.cierre) + ' · ' + semaforo[r.sem].txt, onVer: () => this.nanoFiltro({ q: r.id }) }; }),
+          hayAccion: !!m.accion, accion: m.accion || '',
+          onAccion: () => { if (m.wa) { window.open('https://wa.me/51927995630?text=' + encodeURIComponent('Hola Víctor, escribo desde Nano (tramirapi.com/remates).'), '_blank'); return; } if (m.url) { window.open(m.url, '_blank'); return; } if (m.filtro) { this.nanoFiltro(m.filtro); return; } if (m.ir) { this.setState({ nano: false }); this.ir(m.ir); } },
+        })),
+        onAbrir: () => this.setState({ nano: true }), onCerrar: () => this.setState({ nano: false }),
+        onAlternar: () => this.setState(st => ({ nano: !st.nano })),
+        onQ: e => this.setState({ nanoQ: e.target.value }),
+        onBuscar: e => { e.preventDefault(); this.enviarNano(s.nanoQ); },
+        opciones: ['Casas en Lima', 'Remates de SUNAT', 'Terrenos en Cajamarca', 'Departamentos sin cargas', '¿Cuánto necesito?', 'Es mi primera vez'].map(texto => ({ texto, onPick: () => this.enviarNano(texto) })),
+      },
+      resumen: {
+        total: this.datos.length,
+        verde: this.datos.filter(r => r.sem === 'verde').length,
+        amarillo: this.datos.filter(r => r.sem === 'amarillo').length,
+        rojo: this.datos.filter(r => r.sem === 'rojo').length,
+        hoyTxt: dm(this.hoy), hoyN: this.datos.filter(r => dias(r.cierre) <= 0).length,
+        ultimo: dm(this.datos.reduce((m, r) => r.cierre > m ? r.cierre : m, this.hoy)),
+        convTexto: [1, 2, 3, 0].map(n => ({ n, c: this.datos.filter(r => r.conv === n).length })).filter(x => x.c).map(x => x.c + (x.n ? ' en ' + convs[x.n].corto : ' por confirmar')).join(' · '),
+        fuentesTexto: pjs.length + ' del Poder Judicial (REMAJU) · ' + this.datos.filter(r => r.fuente === 'SUNAT').length + ' de SUNAT · ' + (this.datos.some(r => r.fuente === 'INDECOPI') ? this.datos.filter(r => r.fuente === 'INDECOPI').length + ' de INDECOPI' : 'INDECOPI sin remates vigentes'),
+        porTipo: [['Casa', 'casas'], ['Terreno', 'terrenos'], ['Departamento', 'departamentos'], ['Local', 'locales']].map(([c, n]) => ({ n: cuenta(c), nombre: n })),
+      },
+      filtro: {
+        q: s.q, region: s.region, riesgo: s.riesgo,
+        onQ: e => this.setState({ q: e.target.value, ver: 12 }),
+        onRegion: e => this.setState({ region: e.target.value, ver: 12 }),
+        onRiesgo: e => this.setState({ riesgo: e.target.value, ver: 12 }),
+        conv: s.conv, onConv: e => this.setState({ conv: e.target.value, ver: 12 }),
+      },
+      fuentes: [['', 'Todas'], ['REMAJU', 'Poder Judicial (REMAJU)'], ['SUNAT', 'SUNAT'], ['INDECOPI', 'INDECOPI']].map(([id, nombre]) => ({
+        nombre: nombre + (id ? ' (' + this.datos.filter(r => r.fuente === id).length + ')' : ''), activo: s.fuente === id, estilo: pill(s.fuente === id), onPick: () => this.setState({ fuente: id, ver: 12 }),
+      })),
+      regiones: regiones.map(g => ({ nombre: g, texto: g + ' (' + this.datos.filter(r => r.region === g).length + ')' })),
+      tipos: [['', 'Todos'], ['Casa', 'Casas'], ['Departamento', 'Departamentos'], ['Terreno', 'Terrenos'], ['Local', 'Locales'], ['Otros', 'Otros']].map(([id, nombre]) => ({
+        nombre, activo: s.tipo === id, estilo: pill(s.tipo === id), onPick: () => this.setState({ tipo: id, ver: 12 }),
+      })),
+      fichasTexto: lista.length + (lista.length === 1 ? ' remate' : ' remates') + ' · los que cierran primero, arriba',
+      hayMas: lista.length > s.ver,
+      masTxt: 'Mostrar ' + Math.min(12, lista.length - s.ver) + ' más (quedan ' + (lista.length - s.ver) + ')',
+      onMas: () => this.setState(st => ({ ver: st.ver + 12 })),
+      sinResultados: lista.length === 0,
+      fichas: lista.slice(0, s.ver).map(r => {
+        const m = semaforo[r.sem], abierta = !!s.abiertas[r.id], pz = plazo(r.cierre), pj = r.fuente === 'REMAJU', fi = fuentesInfo[r.fuente];
+        const detalle = pj ? [
+          ['Dirección', r.dir], ['Cargas', r.cargas], ['Convocatoria', convs[r.conv].largo], ['Ofertas', r.ofertas + ', 24 horas'],
+          ['Partida y expediente', r.partida + ' · Exp. ' + r.exp], ['Remate N.°', r.id + ' (REMAJU) · publicado el ' + dm(r.edicion)],
+        ] : [
+          ['Descripción', r.dir], ['Cargas', r.cargas], ['Convocatoria', convs[r.conv].largo], ['Lugar del remate', r.local || 'ver aviso'],
+          ['Tasación', r.tas], ['Precio base', r.base + (r.igv ? ' (' + r.igv + ')' : '')], ['Remate N.°', r.id.replace('S-', '') + ' (SUNAT)'],
+        ];
+        return {
+          ...r, icono: iconos[r.cat] || '📍', abierta, esPJ: pj,
+          fuenteTxt: fi.txt, fuenteEstilo: 'flex: none; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 5px 9px; border-radius: 999px; background: ' + fi.fondo + '; color: ' + fi.color + ';',
+          d1k: pj ? 'Inscríbete hasta' : 'Fecha del remate', d1: dm(r.cierre) + (pj ? '' : ' · ' + r.hora),
+          d2k: pj ? 'Para inscribirte' : 'Modalidad', d2: pj ? r.oblaje : r.ofertas, d2s: pj ? '+ arancel ' + r.arancel : 'Ver requisitos en el aviso',
+          detalle: detalle.map(([k, v]) => ({ k, v })), urlTxt: pj ? 'Ver en REMAJU' : 'Ver el aviso oficial de SUNAT',
+          cierreTxt: dm(r.cierre), plazoTxt: pz.txt, plazoEstilo: pz.estilo, edicionTxt: dm(r.edicion),
+          convTxt: convs[r.conv].corto, convNota: convs[r.conv].nota, convLargo: convs[r.conv].largo,
+          convEstilo: 'display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: ' + convs[r.conv].fondo + '; color: ' + convs[r.conv].color + ';',
+          semTxt: m.txt,
+          semEstilo: 'background: ' + m.fondo + '; border: 1px solid ' + m.borde + '; color: ' + m.color + '; border-radius: 12px; padding: 10px 12px;',
+          semPunto: 'width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; background: ' + m.punto + ';',
+          toggleTxt: abierta ? 'Ocultar detalle' : 'Ver detalle',
+          onToggle: () => this.setState(st => ({ abiertas: { ...st.abiertas, [r.id]: !st.abiertas[r.id] } })),
+          onCalcular: () => { this.setState({ calcId: r.id, oferta: null }); const el = document.getElementById('calculadora'); if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
+          wa: 'https://wa.me/51927995630?text=' + encodeURIComponent('Hola Víctor, quiero revisar el remate ' + (pj ? 'N.° ' + r.id + ' de REMAJU' : 'N.° ' + r.id.replace('S-', '') + ' de SUNAT') + ' (' + r.lugar + ') antes de ofertar.'),
+        };
+      }),
+      calc: {
+        id: sel.id, lugar: sel.lugar, mon: sel.mon,
+        opciones: pjs.map(r => ({ id: r.id, texto: r.id + ' · ' + r.cat + ' · ' + r.lugar })),
+        ofertaTxt: String(oferta), bajoBase, baseTxt: sel.base,
+        oblajeTxt: sel.oblaje, arancelTxt: 'arancel ' + sel.arancel,
+        saldoTxt: this.fmt(sel.mon, saldo),
+        totalTxt: this.fmt(sel.mon, sel.oblN + saldo),
+        onRemate: e => this.setState({ calcId: e.target.value, oferta: null }),
+        onOferta: e => { const v = parseFloat(e.target.value); this.setState({ oferta: isNaN(v) ? 0 : v }); },
+      },
+      faqs: faqs.map((f, i) => ({
+        pregunta: f.q, respuesta: f.a, abierta: s.faq === i, icono: s.faq === i ? '−' : '+',
+        toggle: () => this.setState(st => ({ faq: st.faq === i ? -1 : i })),
+      })),
+      alerta: {
+        ...a, mostrarForm: !a.enviada, errWa: !!a.err.wa, errOk: !!a.err.ok, errNombre: !!a.err.nombre, errEmail: !!a.err.email,
+        hayErrSrv: !!a.errSrv, botonTxt: a.enviando ? 'Registrando…' : 'Crear mi alerta',
+        bordeWa: a.err.wa ? '#d64545' : '#d8d2c6', bordeNombre: a.err.nombre ? '#d64545' : '#d8d2c6', bordeEmail: a.err.email ? '#d64545' : '#d8d2c6',
+        onNombre: e => this.setAlerta({ nombre: e.target.value, err: { ...a.err, nombre: false } }),
+        onEmail: e => this.setAlerta({ email: e.target.value, err: { ...a.err, email: false } }),
+        resumen: a.tipo + (a.zona.trim() ? ' en ' + a.zona.trim() : ' en todo el Perú') + (a.max.trim() ? ' con base hasta ' + a.max.trim() : ''),
+        onZona: e => this.setAlerta({ zona: e.target.value }),
+        onTipo: e => this.setAlerta({ tipo: e.target.value }),
+        onMax: e => this.setAlerta({ max: e.target.value }),
+        onWa: e => this.setAlerta({ wa: e.target.value, err: { ...a.err, wa: false } }),
+        onOk: e => this.setAlerta({ ok: e.target.checked, err: { ...a.err, ok: false } }),
+        onSubmit: e => { e.preventDefault(); this.enviarAlerta(); },
+        onOtra: () => this.setAlerta({ zona: '', tipo: 'cualquier inmueble', max: '', wa: '', ok: false, err: {}, enviada: false, errSrv: '' }),
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
