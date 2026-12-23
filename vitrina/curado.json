@@ -1848,5 +1848,67 @@
 "26556": {
 "region": "Ucayali",
 "conv": 1
+},
+"26560": {
+"region": "La Libertad",
+"sem": "amarillo",
+"motivo": "Proviene de una división y partición entre copropietarios: confirma quién ocupa el inmueble.",
+"conv": 1
+},
+"26569": {
+"region": "Lima",
+"sem": "amarillo",
+"motivo": "La hipoteca supera la tasación.",
+"conv": 1
+},
+"26562": {
+"region": "Moquegua",
+"conv": 1
+},
+"26565": {
+"region": "Lima",
+"conv": 1
+},
+"26557": {
+"region": "Lima",
+"sem": "amarillo",
+"motivo": "La hipoteca supera la tasación y hay un embargo de otro proceso; confirma en SUNARP la unidad que se remata.",
+"conv": 1
+},
+"26564": {
+"region": "Moquegua",
+"conv": 1
+},
+"26559": {
+"region": "Lima",
+"conv": 1
+},
+"26566": {
+"region": "Piura",
+"conv": 1
+},
+"26563": {
+"region": "Tacna",
+"sem": "rojo",
+"motivo": "Hay causales de reversión inscritas a favor de la municipalidad (lote PROMUVI) y cuatro embargos.",
+"conv": 1
+},
+"26558": {
+"region": "Lima",
+"conv": 1
+},
+"26561": {
+"region": "Moquegua",
+"cat": "Terreno",
+"conv": 1
+},
+"26568": {
+"region": "Ica",
+"conv": 1
+},
+"26567": {
+"region": "Ica",
+"cat": "Terreno",
+"conv": 1
 }
 }
