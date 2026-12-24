@@ -1910,5 +1910,35 @@
 "region": "Ica",
 "cat": "Terreno",
 "conv": 1
+},
+"26573": {
+"region": "La Libertad",
+"sem": "amarillo",
+"motivo": "Proviene de una división y partición entre copropietarios: confirma quién ocupa el inmueble.",
+"conv": 1
+},
+"26572": {
+"region": "La Libertad",
+"sem": "amarillo",
+"motivo": "Proviene de una división y partición entre copropietarios: confirma quién ocupa el inmueble.",
+"conv": 1
+},
+"26574": {
+"region": "San Martín",
+"conv": 1
+},
+"23503": {
+"region": "Lima",
+"conv": 1
+},
+"26570": {
+"region": "Lambayeque",
+"conv": 1
+},
+"26571": {
+"region": "Cajamarca",
+"sem": "amarillo",
+"motivo": "REMAJU no indica el monto del embargo: verifica en SUNARP.",
+"conv": 1
 }
 }

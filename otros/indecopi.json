@@ -1,8 +1,144 @@
 {
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-24",
  "fuente": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/tipos/161-catalogo",
  "nota": "Los catálogos de INDECOPI se comunican pocos días antes de cada remate. 'proximos' lleva los remates con fecha de hoy en adelante; cada uno puede traer 'items' (inmuebles leídos del catálogo PDF) y 'pdf_local' (copia del catálogo en /remates/indecopi/catalogos/).",
- "proximos": [],
+ "proximos": [
+  {
+   "fecha_remate": "2026-12-30",
+   "fecha_comunicacion": "2026-12-23",
+   "titulo": "Catálogo Arequipa – primera convocatoria (remate del 30 de diciembre)",
+   "zona": "Arequipa",
+   "convocatoria": "1.ª",
+   "pdf": "https://cdn.www.gob.pe/uploads/document/file/11173432/8969124-catalogo-primera-convocatoria-arequipa%282%29.pdf",
+   "url": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/8969124-remate-de-inmuebles-indecopi-30_12_2026-catalogo-primera-convocatoria-arequipa",
+   "lugar": "Remate del miércoles 30 de diciembre de 2026 por la Unidad de Ejecución Coactiva del INDECOPI; la hora de cada inmueble figura en el catálogo.",
+   "items": [
+    {
+     "n": 1,
+     "titulo": "Casa, A. H. Asoc. Urb. Int. Social Rafael Hoyos Rubio, Mz. R Lote 5, Alto Selva Alegre, Arequipa · 166.88 m² · remate 08:40 h",
+     "region": "Arequipa",
+     "partida": "P06002942",
+     "tasacion": "S/ 1,209,713.00",
+     "base": "S/ 806,475.33",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 2,
+     "titulo": "Terreno, Calle Miguel Grau Mz. D Lote 11, Sector Miguel Grau Chili, Sector Las Rosas «El Cercado», Tiabaya, Arequipa · 145.70 m² · remate 08:45 h",
+     "region": "Arequipa",
+     "partida": "11493008",
+     "tasacion": "S/ 439,851.00",
+     "base": "S/ 293,234.00",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 3,
+     "titulo": "Terreno, Calle Miguel Grau Mz. D Lote 11, Sector Miguel Grau Chili, Sector Las Rosas «El Cercado», Tiabaya, Arequipa · 154.89 m² · remate 08:50 h",
+     "region": "Arequipa",
+     "partida": "11493013",
+     "tasacion": "S/ 467,595.00",
+     "base": "S/ 311,730.00",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    }
+   ]
+  },
+  {
+   "fecha_remate": "2026-12-30",
+   "fecha_comunicacion": "2026-12-23",
+   "titulo": "Catálogo Lima y Arequipa – segunda convocatoria (remate del 30 de diciembre)",
+   "zona": "Lima y Arequipa",
+   "convocatoria": "2.ª",
+   "pdf": "https://cdn.www.gob.pe/uploads/document/file/11173455/8969141-catalogo-segunda-convocatoria-lima-y-arequipa.pdf",
+   "url": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/8969141-remate-de-inmuebles-indecopi-30_12_2026-catalogo-segunda-convocatoria-lima-y-arequipa",
+   "lugar": "Remate del miércoles 30 de diciembre de 2026 por la Unidad de Ejecución Coactiva del INDECOPI; la hora de cada inmueble figura en el catálogo.",
+   "items": [
+    {
+     "n": 1,
+     "titulo": "Terreno rural, U. C. 10034 La Rita, San Juan de Siguas, Arequipa · 37.95 ha (12.50 % de acciones y derechos) · remate 08:55 h",
+     "region": "Arequipa",
+     "partida": "04002079",
+     "tasacion": "S/ 1,344,853.13",
+     "base": "S/ 762,083.44",
+     "cargas": "Se remata el 12.50 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 2,
+     "titulo": "Casa, P. J. Pampa de Polanco Mz. B Lote 21, Sector La Estrella, Alto Selva Alegre, Arequipa · 114.93 m² (25 % de acciones y derechos) · remate 09:00 h",
+     "region": "Arequipa",
+     "partida": "P06010559",
+     "tasacion": "S/ 97,598.00",
+     "base": "S/ 55,305.54",
+     "cargas": "Se remata el 25 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 3,
+     "titulo": "Departamento y azotea, Conjunto Residencial Bellavista Block 14 Sección 9, Urb. Alameda de Salaverry, Miraflores, Arequipa · 50.78 m² y 25.42 m² (50 % de acciones y derechos) · remate 09:05 h",
+     "region": "Arequipa",
+     "partida": "11272799",
+     "tasacion": "S/ 132,435.50",
+     "base": "S/ 75,046.79",
+     "cargas": "Se remata el 50 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 4,
+     "titulo": "Estacionamiento, Mz. E Lote 2 Sección 10E, Asoc. de Viv. Manuel Manrique Don Manuel II Etapa, Mariano Melgar, Arequipa · 12.56 m² · remate 09:10 h",
+     "region": "Arequipa",
+     "partida": "11269900",
+     "tasacion": "S/ 42,099.00",
+     "base": "S/ 23,856.10",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 5,
+     "titulo": "Casa, Urb. Mariano Melgar, Calle Tumbes N.° 215-217 Mz. H Lote 15, Mariano Melgar, Arequipa · 459.94 m² (7.14 % de acciones y derechos) · remate 09:15 h",
+     "region": "Arequipa",
+     "partida": "P06119928",
+     "tasacion": "S/ 67,358.05",
+     "base": "S/ 38,169.57",
+     "cargas": "Se remata el 7.14 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 6,
+     "titulo": "Terreno, predio «Urb. Las Laderas 4», sector Puerto Fiel, km 119-120 de la Panamericana Sur, Cerro Azul, Cañete, Lima · 25.4842 ha · remate 09:30 h",
+     "region": "Lima",
+     "partida": "21331669",
+     "tasacion": "S/ 35,677,980.00",
+     "base": "S/ 20,217,522.00",
+     "cargas": "ver catálogo; verificar en SUNARP"
+    }
+   ]
+  },
+  {
+   "fecha_remate": "2026-12-30",
+   "fecha_comunicacion": "2026-12-23",
+   "titulo": "Catálogo Lima – tercera convocatoria (remate del 30 de diciembre)",
+   "zona": "Lima",
+   "convocatoria": "3.ª",
+   "pdf": "https://cdn.www.gob.pe/uploads/document/file/11173489/8969159-catalogo-tercera-convocatoria-lima.pdf",
+   "url": "https://www.gob.pe/institucion/indecopi/informes-publicaciones/8969159-remate-de-inmuebles-indecopi-30_12_2026-catalogo-tercera-convocatoria-lima",
+   "lugar": "Remate del miércoles 30 de diciembre de 2026 por la Unidad de Ejecución Coactiva del INDECOPI; la hora de cada inmueble figura en el catálogo.",
+   "items": [
+    {
+     "n": 1,
+     "titulo": "Casa, Mz. 4 (hoy letra H), Urb. del Pueblo de San Miguel, San Miguel, Lima · 900.00 m² de terreno (10.2998 % de acciones y derechos) · remate 09:20 h",
+     "region": "Lima",
+     "partida": "49077508",
+     "tasacion": "S/ 360,317.90",
+     "base": "S/ 173,553.12",
+     "cargas": "Se remata el 10.2998 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    },
+    {
+     "n": 2,
+     "titulo": "Terreno eriazo a la altura del km 27 de la vía a Huarochirí, Cieneguilla, Lima · 421,387.00 m² (89.2987 % de acciones y derechos) · remate 09:25 h",
+     "region": "Lima",
+     "partida": "45080552",
+     "tasacion": "S/ 312,620,685.49",
+     "base": "S/ 150,578,963.51",
+     "cargas": "Se remata el 89.2987 % de acciones y derechos; ver catálogo; verificar en SUNARP"
+    }
+   ]
+  }
+ ],
  "historial": [
   {
    "fecha_remate": "2026-12-14",
