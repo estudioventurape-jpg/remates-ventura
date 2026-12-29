@@ -1940,5 +1940,30 @@
 "sem": "amarillo",
 "motivo": "REMAJU no indica el monto del embargo: verifica en SUNARP.",
 "conv": 1
+},
+"26579": {
+"sem": "amarillo",
+"motivo": "REMAJU no informa la partida registral: confírmala en SUNARP."
+},
+"26589": {
+"cat": "Terreno",
+"sem": "amarillo",
+"motivo": "Dos hipotecas que suman más que la tasación, un embargo y un arrendamiento inscrito."
+},
+"26590": {
+"sem": "amarillo",
+"motivo": "Sale de un proceso de indemnización contra los sucesores de la titular: confirma la sucesión en SUNARP."
+},
+"26591": {
+"sem": "amarillo",
+"motivo": "REMAJU no detalla las cargas: revisa la partida y el certificado del expediente."
+},
+"26592": {
+"sem": "amarillo",
+"motivo": "Dos hipotecas que suman más que la tasación y un embargo del SAT."
+},
+"26593": {
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate."
 }
 }
