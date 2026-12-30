@@ -799,5 +799,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>/* 29/12/2026: enlaces /remates/?q=N.°#buscar (alertas, buscador y Nano) bajan al listado ya filtrado */(function(){if(!location.hash)return;var n=0,t=setInterval(function(){var el=document.getElementById(location.hash.slice(1));if(el&&el.offsetHeight>200){el.scrollIntoView();clearInterval(t)}else if(++n>40)clearInterval(t)},150)})();</script>
 </body>
 </html>
