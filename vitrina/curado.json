@@ -1965,5 +1965,148 @@
 "26593": {
 "sem": "verde",
 "motivo": "Solo figura la hipoteca de quien pide el remate."
+},
+"25239": {
+"lugar": "Sullana, Piura",
+"region": "Piura",
+"tipo": "Terreno (zona industrial)",
+"cat": "Terreno",
+"dir": "Calle 02, Mz. J, lote 05, Zona Industrial",
+"cargas": "Hipoteca a favor del BCP hasta US$ 300,000.00 (2017), cedida a una empresa; segunda hipoteca a favor de una empresa hasta S/ 1,842,995.20, conjunta con la partida 05000422 (remate 26603)",
+"sem": "amarillo",
+"motivo": "La deuda fue cedida a otro acreedor y hay una segunda hipoteca que también grava el remate 26603.",
+"conv": 1
+},
+"26594": {
+"lugar": "Lambayeque, Lambayeque",
+"region": "Lambayeque",
+"tipo": "Terreno rústico (predio «Santiago»)",
+"cat": "Terreno",
+"dir": "Predio rústico «Santiago», U.C. 091446, sector Eureca, valle Chancay",
+"cargas": "Hipoteca a favor de la Caja Municipal de Sullana hasta US$ 11,871.36; segunda hipoteca a favor de una empresa arrocera hasta S/ 15,000.00",
+"sem": "amarillo",
+"motivo": "Hay más de una carga inscrita.",
+"conv": 1
+},
+"26595": {
+"lugar": "Aplao (Castilla), Arequipa",
+"region": "Arequipa",
+"tipo": "Terreno de 200 m² (sin edificaciones)",
+"cat": "Terreno",
+"dir": "A. H. Ampliación Alto La Barranca, Mz. L, lote 5, sector I",
+"cargas": "Anotación de COFOPRI: prohibición de transferir el predio por cinco años; embargo a favor de la Caja Municipal de Tacna hasta S/ 23,000.00",
+"sem": "amarillo",
+"motivo": "Hay una prohibición de transferir de COFOPRI y un embargo de otro acreedor.",
+"conv": 1
+},
+"26596": {
+"lugar": "Tarapoto (San Martín), San Martín",
+"region": "San Martín",
+"tipo": "Casa (terreno de 209.83 m², un piso de 110 m²)",
+"cat": "Casa",
+"dir": "Av. Prolongación España C-L, barrio La Hoyada",
+"cargas": "Embargo a favor de un particular hasta S/ 33,991.44, de este mismo proceso",
+"sem": "verde",
+"motivo": "Solo figura el embargo de quien pide el remate.",
+"conv": 1
+},
+"26597": {
+"lugar": "Amarilis (Huánuco), Huánuco",
+"region": "Huánuco",
+"tipo": "Casa",
+"cat": "Casa",
+"dir": "Calle D, Mz. A, lote 05, Urb. Santa Elisa",
+"cargas": "Hipoteca a favor de un particular hasta US$ 22,000.00, más penalidad de US$ 1,000.00",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate.",
+"conv": 1
+},
+"26598": {
+"lugar": "Alto Larán (Chincha), Ica",
+"region": "Ica",
+"tipo": "Casa (119.50 m²)",
+"cat": "Casa",
+"dir": "C. P. Alto Larán, sector San Luis, Mz. 13, lote 03",
+"cargas": "Hipoteca a favor de la Caja Municipal de Huancayo hasta S/ 53,907.31 (asiento rectificado)",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate.",
+"conv": 1
+},
+"26599": {
+"lugar": "Sunampe (Chincha), Ica",
+"region": "Ica",
+"tipo": "Terreno de 1,553.80 m²",
+"cat": "Terreno",
+"dir": "Psje. A, sector La Palma, C. P. Santa Catalina",
+"cargas": "Hipoteca a favor de un particular hasta S/ 60,000.00; garantiza un préstamo de S/ 30,000.00",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate.",
+"conv": 1
+},
+"26600": {
+"lugar": "Callao, Callao",
+"region": "Callao",
+"tipo": "Casa de 3 niveles (en esquina)",
+"cat": "Casa",
+"dir": "Jr. Manso de Velasco N.° 197, esquina con Jr. Pablo de Olavide N.° 396",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 155,124.00 (2021), cedida a una empresa; embargo a favor de una cooperativa hasta S/ 35,000.00 (otro proceso)",
+"sem": "amarillo",
+"motivo": "La deuda fue cedida a otro acreedor y hay un embargo de otro proceso.",
+"conv": 1
+},
+"26601": {
+"lugar": "Sullana, Piura",
+"region": "Piura",
+"tipo": "Local",
+"cat": "Local",
+"dir": "A. H. José Carlos Mariátegui, sector A, Mz. E, lote 38",
+"cargas": "Hipoteca a favor del BCP ampliada hasta US$ 78,706.00, cedida a una empresa; embargo a favor del BBVA hasta S/ 220,000.00 (otro proceso)",
+"sem": "amarillo",
+"motivo": "La deuda fue cedida a otro acreedor y hay un embargo de otro proceso.",
+"conv": 1
+},
+"26602": {
+"lugar": "Locumba (Jorge Basadre), Tacna",
+"region": "Tacna",
+"tipo": "Casa",
+"cat": "Casa",
+"dir": "A. H. Pampa Sitana, Mz. 17, lote 11",
+"cargas": "Embargo a favor de un particular hasta S/ 25,000.00 (este proceso); embargo a favor de la Caja Municipal de Arequipa hasta S/ 27,000.00 (otro proceso)",
+"sem": "amarillo",
+"motivo": "Hay más de una carga inscrita.",
+"conv": 1
+},
+"26603": {
+"lugar": "Sullana, Piura",
+"region": "Piura",
+"tipo": "Terreno (zona industrial)",
+"cat": "Terreno",
+"dir": "Calle 03, Mz. J, lote 06, Zona Industrial",
+"cargas": "Hipoteca a favor del BCP hasta US$ 179,073.00 (2017), cedida a una empresa; segunda hipoteca a favor de una empresa hasta S/ 1,842,995.20, conjunta con la partida 05000421 (remate 25239); embargo coactivo de la Municipalidad Provincial de Sullana hasta S/ 29,932.24 (impuesto predial)",
+"sem": "amarillo",
+"motivo": "La deuda fue cedida, hay una segunda hipoteca y un embargo municipal.",
+"conv": 1
+},
+"26604": {
+"lugar": "Coronel Gregorio Albarracín Lanchipa (Tacna), Tacna",
+"region": "Tacna",
+"tipo": "Sótano (sección 001, área reservada)",
+"cat": "Otro",
+"dir": "Pago Arunta, sub lote A-2, sótano sección 001",
+"cargas": "Embargo a favor de un particular hasta US$ 139,500.00; embargo a favor de la SUNAT hasta S/ 50,000.00",
+"sem": "rojo",
+"motivo": "Es un proceso de resolución de contrato y los embargos superan la tasación: revisa la sentencia y la partida.",
+"conv": 1
+},
+"26605": {
+"lugar": "Chimbote (Santa), Áncash",
+"region": "Áncash",
+"tipo": "Local (tienda 32, cuarto piso)",
+"cat": "Local",
+"dir": "Jr. Manuel Villavicencio N.° 444, cuarto piso, tienda 32, casco urbano",
+"cargas": "Hipoteca a favor de Scotiabank hasta S/ 159,748.00",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate.",
+"conv": 1
 }
 }
