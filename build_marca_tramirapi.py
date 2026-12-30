@@ -36,7 +36,7 @@ def marca(s):
     # Logo nuevo 20/12/2026: Nano animado (ladra) y tarjeta para compartir renovada
     s = s.replace('robotin/nano-og.jpg?v=1', 'robotin/nano-og.jpg?v=2').replace('robotin/robotin.js?v=12', 'robotin/robotin.js?v=13')
     s = s.replace('href="/remates/tramirapi-mascota.webp">', 'href="/remates/tramirapi-mascota.webp?v=2">')
-    s = s.replace("robotin.js?v=13", "robotin.js?v=14")
+    s = s.replace("robotin.js?v=13", "robotin.js?v=14").replace("robotin.js?v=14", "robotin.js?v=15")  # 29/12/2026: enlaces a la vitrina
     if '<link rel="icon"' not in s:
         s = s.replace('</head>', f'<link rel="icon" href="{MASCOTA}">\n</head>', 1)
     if 'apple-touch-icon' not in s:

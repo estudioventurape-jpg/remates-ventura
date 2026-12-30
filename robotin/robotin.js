@@ -69,7 +69,7 @@
   function area(r) { var t = r[2] + ' ' + (r[14] || ''), m = t.match(/([\d,]+(?:\.\d+)?)\s*m(?:²|2)(?![\d])/i); if (m) return parseFloat(m[1].replace(/,/g, '')); m = t.match(/(?:area\s*)?(?:ha|has|hás)\.?\s*:?\s*([\d.]+)/i) || t.match(/([\d.]+)\s*(?:ha|has|hás)\b/i); var v = m ? parseFloat(m[1]) : NaN; return v > 0 ? Math.round(v * 10000) : null; }
   function tipo(r) { var t = norm(r[2]); if (/^(casa|vivienda)/.test(t)) return 'casa'; if (/departamento|dpto|duplex/.test(t)) return 'departamento'; if (/^(local|tienda|oficina)/.test(t)) return 'local'; if (/terreno|lote|fraccion|predio|parcela/.test(t)) return 'terreno'; if (/estacionamiento|cochera/.test(t)) return 'estacionamiento'; return 'otro'; }
   function mon(r) { return r[3].indexOf('US$') === 0 ? 'US$' : 'S/'; }
-  function link(r) { return BASE + r[4] + '/#r' + r[0]; }
+  function link(r) { return r[15] || (BASE + r[4] + '/#r' + r[0]); }
   function fdate(f) { var m = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'], p = f.split('-'); return parseInt(p[2], 10) + ' de ' + m[parseInt(p[1], 10) - 1]; }
   function money(r) { return r[3].replace(/\.00$/, ''); }
   function nf(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -183,7 +183,7 @@
         r[1].split(/[,()]/).forEach(function (raw) { var k = limpio(raw); if (k.length > 2 && g.dep) term(k, { k: 'ciudad', key: k, n: raw.trim(), dep: g.dep }); });
       });
       TERMS = Object.keys(DIC).sort(function (a, b) { return b.length - a.length; });
-      D.ult = d.ediciones.map(function (e) { return e.fecha; }).sort().pop();
+      D.ult = d.remates.map(function (r) { return r[4]; }).sort().pop();
       return D;
     });
     return ready;
@@ -418,7 +418,7 @@
     var u = D.ediciones.filter(function (e) { return e.fecha === D.ult; })[0];
     var ot = D.sunat.length ? ', <b>' + D.sunat.length + ' inmuebles en remate de SUNAT</b>' : '';
     ot += D.inde.length ? ' y <b>' + D.inde.length + ' de INDECOPI</b>' : ' y reviso los catálogos de INDECOPI';
-    say('¡Hola! Soy <b>Nano</b> 🐶, el asistente de remates de <b>Tramirapi</b>. Conozco todo lo publicado en esta página: <b>' + D.remates.length + ' remates del Poder Judicial (REMAJU)</b>' + ot + '. La última edición judicial es del <a href="' + BASE + D.ult + '/">' + fdate(D.ult) + '</a>' + (u ? ' (' + esc(u.resumen.split('·')[0].trim()) + ')' : '') + '.<br><br>Cuéntame con tus palabras qué buscas y dónde, por ejemplo <i>«busco propiedades en Lima»</i> o <i>«una casa en Piura hasta 300 mil soles»</i>. Te mostraré lo que haya en cada entidad, por separado; y si no hay nada exacto, lo más cercano.', 600, CH_INICIO);
+    say('¡Hola! Soy <b>Nano</b> 🐶, el asistente de remates de <b>Tramirapi</b>. Conozco todo lo publicado en esta página: <b>' + D.remates.length + ' remates del Poder Judicial (REMAJU)</b>' + ot + '. Los últimos remates judiciales se publicaron el <a href="' + BASE + '">' + fdate(D.ult) + '</a>' + (u ? ' (' + esc(u.resumen.split('·')[0].trim()) + ')' : '') + '.<br><br>Cuéntame con tus palabras qué buscas y dónde, por ejemplo <i>«busco propiedades en Lima»</i> o <i>«una casa en Piura hasta 300 mil soles»</i>. Te mostraré lo que haya en cada entidad, por separado; y si no hay nada exacto, lo más cercano.', 600, CH_INICIO);
   }
 
   /* ================= respuestas ================= */

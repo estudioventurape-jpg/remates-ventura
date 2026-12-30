@@ -119,8 +119,8 @@ for a in reg.get('alertas', []):
         if pj:
             h.append('<p style="font:bold 13px Arial;color:#fff;background:#20397A;padding:6px 10px;margin:14px 0 0">Poder Judicial (REMAJU) · ' + str(len(pj)) + '</p><table style="width:100%;border-collapse:collapse">')
             for r in pj[:12]:
-                u = f'https://tramirapi.com/remates/{r[4]}/#r{r[0]}'
-                h.append(li(f'<b>N.° {E_(r[0])}</b> · {E_(r[1])} · {E_(r[2])}', u, f'Base {E_(r[3])} · edición del {fcorta(r[4])}'))
+                u = 'https://tramirapi.com' + r[15] if len(r) > 15 and r[15] else f'https://tramirapi.com/remates/{r[4]}/#r{r[0]}'
+                h.append(li(f'<b>N.° {E_(r[0])}</b> · {E_(r[1])} · {E_(r[2])}', u, f'Base {E_(r[3])} · publicado el {fcorta(r[4])}'))
             h.append('</table>' + (f'<p style="font-size:13px;color:#5A6470">y {len(pj) - 12} más en <a href="https://tramirapi.com/remates/buscar/">el buscador</a>.</p>' if len(pj) > 12 else ''))
             for r in pj[:4]: t.append(f'• REMAJU N.° {r[0]} · {r[1]} · {r[2]} · base {r[3]}')
         if su:

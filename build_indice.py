@@ -39,7 +39,17 @@ for d in sorted(glob.glob('20??-??-??'), reverse=True):
     for n, ubic, inm, base in filas:
         c = lambda t: html.unescape(re.sub('<.*?>', '', t)).strip()
         n = c(n)
-        remates.append([n, c(ubic), c(inm), c(base), d, 1 if n in ids else 0] + detalle.get(n, [''] * 9))
+        remates.append([n, c(ubic), c(inm), c(base), d, 1 if n in ids else 0] + detalle.get(n, [''] * 9) + [f'/remates/{d}/' + (f'#r{n}' if n in ids else '')])
+# Desde el 29/12/2026 (decisión de Víctor) ya no hay página diaria: los remates nuevos viven en datos/remaju.json y se
+# muestran solo en la vitrina (tramirapi.com/remates/). Campo 16 de cada fila = enlace a su ficha (página antigua o vitrina).
+vistos_idx = {r[0] for r in remates}
+if os.path.isfile('datos/remaju.json'):
+    for x in json.load(open('datos/remaju.json', encoding='utf-8')).get('remates', []):
+        if x['id'] in vistos_idx: continue
+        vistos_idx.add(x['id'])
+        remates.append([x['id'], x['lugar'], x['tipo'], x['base'], x['publicado'], 0, x['tasacion'], x.get('incremento', ''),
+                        x.get('oblaje', ''), x.get('arancel', ''), x.get('partida', ''), x.get('exp', ''), x.get('res', ''),
+                        x.get('cargas', ''), x.get('dir', ''), f"/remates/?q={x['id']}#buscar"])
 json.dump({'ediciones': ediciones, 'remates': remates}, open('remates.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(ediciones), 'ediciones;', len(remates), 'remates')
 # botón en las páginas (raíz y carpetas)

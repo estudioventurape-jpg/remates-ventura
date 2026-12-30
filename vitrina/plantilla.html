@@ -547,7 +547,7 @@ class Component extends DCLogic {
   datos = (__DATOS__).filter(r => r.cierre >= this.hoy);
   indecopi = __INDECOPI__;
   state = {
-    q: '', region: '', riesgo: '', tipo: '', conv: '', fuente: '', ver: 12, nano: false, nanoQ: '', chat: [], abiertas: {},
+    q: (() => { try { return new URLSearchParams(location.search).get('q') || ''; } catch (e) { return ''; } })(), region: '', riesgo: '', tipo: '', conv: '', fuente: '', ver: 12, nano: false, nanoQ: '', chat: [], abiertas: {},
     calcId: '', oferta: null, faq: 0,
     alerta: { nombre: '', email: '', zona: '', tipo: 'cualquier inmueble', max: '', wa: '', ok: false, err: {}, enviada: false, enviando: false, errSrv: '' },
   };

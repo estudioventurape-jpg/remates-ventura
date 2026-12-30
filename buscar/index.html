@@ -131,7 +131,7 @@ function buscar(){
  vac.classList.add('hide');tb.classList.remove('hide');
  out.slice(0,MAX).forEach(function(o){var r=o.r;
   var tr=document.createElement('tr');tr.className='r';
-  var link='/remates/'+r[4]+'/'+(r[5]?'#r'+r[0]:'');
+  var link=r[15]||('/remates/'+r[4]+'/'+(r[5]?'#r'+r[0]:''));
   var wa='https://wa.me/51927995630?text='+encodeURIComponent('Hola Víctor, quiero apoyo con el remate '+r[0]+' de REMAJU');
   tr.innerHTML='<td class="n">'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b><br><span class="s2">'+esc(r[2])+'</span></td><td class="m">'+esc(r[3])+'</td><td><a href="'+link+'">'+esc(fmt(r[4]))+'</a></td><td><a class="qa" href="'+wa+'">Consultar</a></td>';
   tb.appendChild(tr)})
@@ -152,4 +152,4 @@ fetch('/remates/remates.json',{cache:'no-cache'}).then(function(r){return r.json
  var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;buscar()}
 }).catch(function(){eds.innerHTML='<li>No se pudo cargar el índice de ediciones. Recarga la página.</li>'});
 })();
-</script><!--fab--><script src="/remates/robotin/robotin.js?v=14" defer></script><!--/fab--></body></html>
+</script><!--fab--><script src="/remates/robotin/robotin.js?v=15" defer></script><!--/fab--></body></html>

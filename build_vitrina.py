@@ -6,7 +6,9 @@ a partir de remates.json, del cronograma de cada edición (AAAA-MM-DD/index.html
   __RADAR__ (edición más reciente) e __INDECOPI__.
 - vitrina/curado.json guarda lo revisado a mano por remate (lugar, tipo, cargas resumidas, semáforo y motivo, convocatoria).
   Lo que no esté ahí se calcula con reglas. Si corriges a mano un remate, edítalo en curado.json: manda sobre las reglas.
-- El radar diario de REMAJU sigue en /remates/AAAA-MM-DD/ (el index.html de la raíz pasa a ser esta vitrina).
+- Desde el 29/12/2026 (decisión de Víctor) ya no se crean páginas diarias /AAAA-MM-DD/: los remates nuevos se agregan a
+  datos/remaju.json (agrega_remaju.py) con su cronograma y solo se publican aquí. Las páginas diarias anteriores quedan
+  como archivo (sus remates siguen entrando por remates.json y su cronograma).
 Se ejecuta al final de build_indice.py (después de build_marca_tramirapi.py). Uso manual: python3 build_vitrina.py
 """
 import re, json, html, glob, os, datetime
@@ -132,12 +134,23 @@ idx = json.load(open('remates.json', encoding='utf-8'))
 eds = sorted({r[4] for r in idx['remates']}, reverse=True)
 recientes = [e for e in eds if (HOY - datetime.date.fromisoformat(e)).days <= 25 and os.path.isfile(os.path.join(e, 'index.html'))]
 crono = {e: cronograma(e) for e in recientes}
+# Remates publicados sin página diaria (desde el 29/12/2026): su cronograma está en datos/remaju.json.
+DAT = {}
+if os.path.isfile('datos/remaju.json'):
+    for x in json.load(open('datos/remaju.json', encoding='utf-8')).get('remates', []):
+        oi, of = x['ofertas_ini'], x['ofertas_fin']
+        DAT[x['id']] = (datetime.date.fromisoformat(x['ins_fin']), oi[8:10] + '/' + oi[5:7] + ' al ' + of[8:10] + '/' + of[5:7])
 vistos = set()
 for r in idx['remates']:
     numero, ubic, inm, base, ed = r[0], r[1], r[2], r[3], r[4]
-    if ed not in crono or numero in vistos: continue
-    res, ofe, gen_fin, o_gen = crono[ed]
-    cierre = res.get(numero) or gen_fin
+    if numero in vistos: continue
+    if ed in crono:
+        res, ofe, gen_fin, o_gen = crono[ed]
+        cierre = res.get(numero) or gen_fin
+    elif numero in DAT and not os.path.isfile(os.path.join(ed, 'index.html')):
+        cierre, o_gen = DAT[numero]; ofe = {}
+    else:
+        continue
     if not cierre or cierre < HOY: continue
     vistos.add(numero)
     tas, inc, obl, aran, part, exp, resol, cargas, dire = (r[6:15] + [''] * 9)[:9]
@@ -176,7 +189,8 @@ indecopi = 0
 if os.path.isfile('otros/indecopi.json'):
     indecopi = len(json.load(open('otros/indecopi.json', encoding='utf-8')).get('proximos') or [])
 t = open('vitrina/plantilla.html', encoding='utf-8').read()
-radar = '/remates/%s/' % eds[0] if eds else '/remates/buscar/'
+eds_pag = [e for e in eds if os.path.isfile(os.path.join(e, 'index.html'))]
+radar = '/remates/%s/' % eds_pag[0] if eds_pag else '/remates/buscar/'
 t = (t.replace('__DATOS__', json.dumps(datos, ensure_ascii=False, separators=(',', ':')))
       .replace('__HOY__', HOY.isoformat()).replace('__N__', str(len(datos))).replace('__RADAR__', radar)
       .replace('__INDECOPI__', str(indecopi)))

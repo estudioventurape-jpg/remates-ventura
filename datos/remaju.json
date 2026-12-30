@@ -1,0 +1,4 @@
+{
+"nota": "Remates de REMAJU publicados directamente en la vitrina (tramirapi.com/remates/), sin página diaria (decisión de Víctor del 29/12/2026). Se agregan con: python3 agrega_remaju.py nuevos.json. Sin nombres de jueces, especialistas ni partes.",
+"remates": []
+}
