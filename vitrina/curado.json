@@ -2108,5 +2108,137 @@
 "sem": "verde",
 "motivo": "Solo figura la hipoteca de quien pide el remate.",
 "conv": 1
+},
+"26606": {
+"lugar": "Yura (Arequipa), Arequipa",
+"region": "Arequipa",
+"tipo": "Casa",
+"cat": "Casa",
+"dir": "A.P. Asociación Urbanizadora Ciudad de Dios, Mz. I, lote 12, sector B, zona 2",
+"cargas": "Hipoteca a favor de la Caja Cusco hasta S/ 250,000.00, ratificada y ampliada hasta S/ 300,000.00 (2020)",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate (ratificada y ampliada).",
+"conv": 1
+},
+"26607": {
+"lugar": "Santa Rita de Siguas (Arequipa), Arequipa",
+"region": "Arequipa",
+"tipo": "Casa",
+"cat": "Casa",
+"dir": "Pueblo Joven 24 de Junio, Mz. A, lote 3",
+"cargas": "Embargo a favor de Mibanco hasta S/ 84,000.00; embargo a favor de la Caja Arequipa hasta S/ 54,000.00",
+"sem": "amarillo",
+"motivo": "Hay dos embargos inscritos de acreedores distintos.",
+"conv": 1
+},
+"26608": {
+"lugar": "Moquegua (Mariscal Nieto), Moquegua",
+"region": "Moquegua",
+"tipo": "Casa (50 % de acciones y derechos)",
+"cat": "Casa",
+"dir": "Urb. Virgen de Chapi, Mz. A, lote 11",
+"cargas": "Embargo a favor de Financiera Confianza hasta S/ 40,000.00; embargo a favor de un particular hasta S/ 425,000.00",
+"sem": "rojo",
+"motivo": "Se remata solo el 50 % de acciones y derechos y hay un embargo de un particular que supera la tasación.",
+"conv": 1
+},
+"26609": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Oficina 1601 (418 m², piso 16)",
+"cat": "Local",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de la Municipalidad de San Isidro hasta S/ 101,782.49; embargo coactivo de la SUNAT hasta S/ 50,000.00",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargos coactivos de la municipalidad y la SUNAT.",
+"conv": 1
+},
+"26610": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Estacionamiento 32 (15 m²)",
+"cat": "Estacionamiento",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de SUNAFIL hasta S/ 38,410.25; embargo coactivo de la SUNAT hasta S/ 50,000.00",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargos coactivos de SUNAFIL y la SUNAT.",
+"conv": 1
+},
+"26611": {
+"lugar": "Río Negro (Satipo), Junín",
+"region": "Junín",
+"tipo": "Casa (lote de 200 m²)",
+"cat": "Casa",
+"dir": "Lote S/N, Mz. C, calle sin nombre, a unos 60 m de la Av. Túpac Amaru (lotización informal)",
+"cargas": "Embargo a favor de la Cooperativa Santa María hasta S/ 50,000.00, sobre las acciones y derechos de una copropietaria (la inscripción indica 0.35 %: verificar en SUNARP qué porcentaje se remata)",
+"sem": "amarillo",
+"motivo": "El embargo recae sobre las acciones y derechos de una copropietaria: verifica en SUNARP qué porcentaje se remata.",
+"conv": 1
+},
+"26612": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Estacionamiento 33 (15 m²)",
+"cat": "Estacionamiento",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de SUNAFIL hasta S/ 38,410.25; embargo coactivo de la SUNAT hasta S/ 50,000.00",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargos coactivos de SUNAFIL y la SUNAT.",
+"conv": 1
+},
+"26613": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Estacionamiento 34 (15 m²)",
+"cat": "Estacionamiento",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de SUNAFIL hasta S/ 38,410.25",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargo coactivo de SUNAFIL.",
+"conv": 1
+},
+"26614": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Estacionamiento 35 (15 m²)",
+"cat": "Estacionamiento",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de SUNAFIL hasta S/ 38,410.25",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargo coactivo de SUNAFIL.",
+"conv": 1
+},
+"26615": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Oficina 07 (418 m², noveno piso)",
+"cat": "Local",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de la Municipalidad de San Isidro ampliado hasta S/ 105,842.94; embargo coactivo de la SUNAT hasta S/ 50,000.00",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargos coactivos de la municipalidad y la SUNAT.",
+"conv": 1
+},
+"26616": {
+"lugar": "San Isidro, Lima",
+"region": "Lima",
+"tipo": "Estacionamiento 10 (15 m²)",
+"cat": "Estacionamiento",
+"dir": "Edificio El Senador, Av. Luis Fernán Bedoya Reyes N.° 3245 (antes Av. Paseo de la República)",
+"cargas": "Hipoteca a favor del BBVA hasta US$ 1,000,000.00, conjunta con otros inmuebles; embargo coactivo de SUNAFIL hasta S/ 38,410.25; embargo coactivo de la SUNAT hasta S/ 50,000.00",
+"sem": "amarillo",
+"motivo": "Hipoteca del BBVA conjunta con otros inmuebles y embargos coactivos de SUNAFIL y la SUNAT.",
+"conv": 1
+},
+"26617": {
+"lugar": "Perené (Chanchamayo), Junín",
+"region": "Junín",
+"tipo": "Terreno rural (predio Marcial II)",
+"cat": "Terreno",
+"dir": "Predio Marcial II, sector Pampa Tigre",
+"cargas": "Hipoteca a favor de la Cooperativa Santa María Magdalena hasta S/ 18,500.00",
+"sem": "verde",
+"motivo": "Solo figura la hipoteca de quien pide el remate.",
+"conv": 1
 }
 }
